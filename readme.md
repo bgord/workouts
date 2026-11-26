@@ -1,10 +1,8 @@
 # workouts
 
-[![Deploy](https://github.com/bgord/workouts/actions/workflows/deploy-server.yml/badge.svg)](https://github.com/bgord/workouts/actions/workflows/deploy-server.yml)
+[![Build](https://github.com/bgord/workouts/actions/workflows/server-build.yml/badge.svg)](https://github.com/bgord/workouts/actions/workflows/server-build.yml)
 
 [![Healthcheck](https://github.com/bgord/workouts/actions/workflows/healthcheck.yml/badge.svg)](https://github.com/bgord/workouts/actions/workflows/healthcheck.yml)
-
-[Check status](https://bgord.github.io/statuses/history/workouts)
 
 ## Configuration:
 
