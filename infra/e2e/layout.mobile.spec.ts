@@ -41,32 +41,30 @@ test.describe("Mobile - athlete", () => {
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   });
 
-  test("keeps the pages within the viewport width", async ({ page }) => {
-    const routes = [
-      "/",
-      "/workouts",
-      `/workouts/${fixtures.athlete.scheduledWorkout.id}`,
-      "/catalog",
-      `/catalog/exercise/${fixtures.exercises.superHorizontalBenchPress.id}`,
-      "/plans",
-      `/plans/${fixtures.athlete.plan.id}`,
-      "/measurements",
-      "/measurements/body-weight",
-      "/measurements/body-parts",
-      "/measurements/daily-steps",
-      "/profile",
-    ];
-
-    for (const route of routes) {
+  for (const route of [
+    "/",
+    "/workouts",
+    `/workouts/${fixtures.athlete.scheduledWorkout.id}`,
+    "/catalog",
+    `/catalog/exercise/${fixtures.exercises.superHorizontalBenchPress.id}`,
+    "/plans",
+    `/plans/${fixtures.athlete.plan.id}`,
+    "/measurements",
+    "/measurements/body-weight",
+    "/measurements/body-parts",
+    "/measurements/daily-steps",
+    "/profile",
+  ]) {
+    test(`keeps ${route} within the viewport width`, async ({ page }) => {
       await page.goto(route);
 
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
 
-      expect(overflow, route).toBeLessThanOrEqual(0);
-    }
-  });
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
 
   test("keeps a completed workout within the viewport width", async ({ page }) => {
     await page.goto("/workouts?filter=all_time");
