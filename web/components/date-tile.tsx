@@ -18,7 +18,7 @@ const badges = {
   positive: { "data-bc": "positive-800", "data-bg": "positive-900", "data-color": "positive-400" },
 } as const;
 
-export type DateTileBadgeTone = keyof typeof badges;
+type DateTileBadgeTone = keyof typeof badges;
 
 export function DateTile(props: React.JSX.IntrinsicElements["div"]) {
   const { style, ...rest } = props;

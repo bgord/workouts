@@ -1,4 +1,4 @@
-export type IconButtonTone = "brand" | "danger" | "neutral" | "positive";
+type IconButtonTone = "brand" | "danger" | "neutral" | "positive";
 
 export function IconButton(props: React.JSX.IntrinsicElements["button"] & { tone?: IconButtonTone }) {
   const { tone = "neutral", ...rest } = props;
