@@ -1,6 +1,6 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import type hono from "hono";
+import type * as hono from "hono";
 import * as Exercises from "+exercises";
 import * as Measurements from "+measurements";
 import * as Plans from "+plans";
