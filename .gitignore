@@ -17,4 +17,4 @@ sqlite.db*
 sqlite.e2e.db*
 .auth
 tmp/
-tsconfig.tsbuildinfo
+*.tsbuildinfo
