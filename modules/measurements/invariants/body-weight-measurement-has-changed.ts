@@ -16,7 +16,6 @@ class BodyWeightMeasurementHasChangedFactory extends bg.Invariant<BodyWeightMeas
     );
   }
 
-  // Stryker disable next-line StringLiteral
   message = "body.weight.measurement.has.changed";
   error = BodyWeightMeasurementHasChangedError;
   kind = bg.InvariantFailureKind.forbidden;

@@ -10,7 +10,6 @@ class PlanIsRestorableFactory extends bg.Invariant<PlanIsRestorableConfigType> {
     return VO.PlanStatusEnum.archived === config.status;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.is.restorable";
   error = PlanIsRestorableError;
   kind = bg.InvariantFailureKind.forbidden;

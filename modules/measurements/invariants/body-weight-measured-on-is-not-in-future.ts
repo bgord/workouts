@@ -14,7 +14,6 @@ class BodyWeightMeasuredOnIsNotInFutureFactory extends bg.Invariant<BodyWeightMe
     return config.measuredOn <= config.today;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "body.weight.measured.on.is.not.in.future";
   error = BodyWeightMeasuredOnIsNotInFutureError;
   kind = bg.InvariantFailureKind.forbidden;

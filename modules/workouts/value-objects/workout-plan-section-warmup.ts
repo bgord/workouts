@@ -4,7 +4,6 @@ export const WorkoutPlanSectionWarmupError = { Type: "workout.plan.section.warmu
 
 export const WorkoutPlanSectionWarmup = v.pipe(
   v.string(WorkoutPlanSectionWarmupError.Type),
-  // Stryker disable next-line StringLiteral
   v.brand("WorkoutPlanSectionWarmup"),
 );
 

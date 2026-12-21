@@ -13,7 +13,6 @@ class PlanSectionExerciseInstructionPositionInRangeFactory extends bg.Invariant<
     return config.position < (config.planSection?.exerciseInstructions.length ?? 0);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.section.exercise.instruction.position.in.range";
   error = PlanSectionExerciseInstructionPositionInRangeError;
   kind = bg.InvariantFailureKind.forbidden;

@@ -10,7 +10,6 @@ class WorkoutExistsFactory extends bg.Invariant<WorkoutExistsConfigType> {
     return ![VO.WorkoutStatusEnum.initial, VO.WorkoutStatusEnum.discarded].includes(config.status);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.exists";
   error = WorkoutExistsError;
   kind = bg.InvariantFailureKind.not_found;

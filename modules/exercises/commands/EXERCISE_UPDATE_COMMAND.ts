@@ -5,7 +5,6 @@ import { ExerciseDescription } from "../value-objects/exercise-description";
 import { ExerciseId } from "../value-objects/exercise-id";
 import { ExerciseName } from "../value-objects/exercise-name";
 
-// Stryker disable next-line StringLiteral
 export const EXERCISE_UPDATE_COMMAND = "EXERCISE_UPDATE_COMMAND";
 
 export const ExerciseUpdateCommand = v.object({

@@ -12,7 +12,6 @@ class PlanHasSectionsFactory extends bg.Invariant<PlanHasSectionsConfigType> {
     return config.planSections.length > 0;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.has.sections";
   error = PlanHasSectionsError;
   kind = bg.InvariantFailureKind.forbidden;

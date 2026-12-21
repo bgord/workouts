@@ -13,7 +13,6 @@ class BodyPartDescriptionHasChangedFactory extends bg.Invariant<BodyPartDescript
     return (config.current ?? undefined) !== config.incoming;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "body.part.description.has.changed";
   error = BodyPartDescriptionHasChangedError;
   kind = bg.InvariantFailureKind.forbidden;

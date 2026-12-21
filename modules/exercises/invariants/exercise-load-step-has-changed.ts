@@ -13,7 +13,6 @@ class ExerciseLoadStepHasChangedFactory extends bg.Invariant<ExerciseLoadStepHas
     return config.current !== config.incoming;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "exercise.load.step.has.changed";
   error = ExerciseLoadStepHasChangedError;
   kind = bg.InvariantFailureKind.forbidden;

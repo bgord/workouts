@@ -10,7 +10,6 @@ class PlanNameIsUniqueForOwnerFactory extends bg.Invariant<PlanNameIsUniqueForOw
     return config.count === 0;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.name.is.unique.for.owner";
   error = PlanNameIsUniqueForOwnerError;
   kind = bg.InvariantFailureKind.forbidden;

@@ -13,7 +13,6 @@ class PlanSectionCooldownHasChangedFactory extends bg.Invariant<PlanSectionCoold
     return config.current !== config.incoming;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.section.cooldown.has.changed";
   error = PlanSectionCooldownHasChangedError;
   kind = bg.InvariantFailureKind.forbidden;

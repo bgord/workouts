@@ -10,7 +10,6 @@ class WorkoutExerciseHasNoLoggedSetsFactory extends bg.Invariant<WorkoutExercise
     return config.loggedSets.length === 0;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.exercise.has.no.logged.sets";
   error = WorkoutExerciseHasNoLoggedSetsError;
   kind = bg.InvariantFailureKind.forbidden;

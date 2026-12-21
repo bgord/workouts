@@ -11,7 +11,6 @@ class WorkoutDraftLimitForOwnerFactory extends bg.Invariant<WorkoutDraftLimitFor
     return config.count < WorkoutDraftLimitForOwnerMax;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.draft.limit.for.owner";
   error = WorkoutDraftLimitForOwnerError;
   kind = bg.InvariantFailureKind.forbidden;

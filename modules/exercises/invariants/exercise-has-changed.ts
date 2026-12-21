@@ -16,7 +16,6 @@ class ExerciseHasChangedFactory extends bg.Invariant<ExerciseHasChangedConfigTyp
     );
   }
 
-  // Stryker disable next-line StringLiteral
   message = "exercise.has.changed";
   error = ExerciseHasChangedError;
   kind = bg.InvariantFailureKind.forbidden;

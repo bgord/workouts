@@ -4,7 +4,6 @@ import * as Auth from "+auth";
 import { ExerciseCategoryId } from "../value-objects/exercise-category-id";
 import { ExerciseCategoryName } from "../value-objects/exercise-category-name";
 
-// Stryker disable next-line StringLiteral
 export const EXERCISE_CATEGORY_ADD_COMMAND = "EXERCISE_CATEGORY_ADD_COMMAND";
 
 export const ExerciseCategoryAddCommand = v.object({

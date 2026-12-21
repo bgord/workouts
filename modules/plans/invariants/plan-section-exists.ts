@@ -14,7 +14,6 @@ class PlanSectionExistsFactory extends bg.Invariant<
     return config.section !== undefined;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.section.exists";
   error = PlanSectionExistsError;
   kind = bg.InvariantFailureKind.forbidden;

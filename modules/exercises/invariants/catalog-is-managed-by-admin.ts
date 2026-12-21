@@ -10,7 +10,6 @@ class CatalogIsManagedByAdminFactory extends bg.Invariant<CatalogIsManagedByAdmi
     return config.requesterId === Auth.VO.ADMIN_USER_ID;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "catalog.is.managed.by.admin";
   error = CatalogIsManagedByAdminError;
   kind = bg.InvariantFailureKind.forbidden;

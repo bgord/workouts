@@ -5,7 +5,6 @@ import * as Auth from "+auth";
 import { WorkoutExerciseId } from "../value-objects/workout-exercise-id";
 import { WorkoutId } from "../value-objects/workout-id";
 
-// Stryker disable next-line StringLiteral
 export const WORKOUT_EXERCISE_REMOVE_COMMAND = "WORKOUT_EXERCISE_REMOVE_COMMAND";
 
 export const WorkoutExerciseRemoveCommand = v.object({

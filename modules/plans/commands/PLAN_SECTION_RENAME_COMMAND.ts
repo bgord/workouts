@@ -6,7 +6,6 @@ import { PlanId } from "../value-objects/plan-id";
 import { PlanSectionId } from "../value-objects/plan-section-id";
 import { PlanSectionName } from "../value-objects/plan-section-name";
 
-// Stryker disable next-line StringLiteral
 export const PLAN_SECTION_RENAME_COMMAND = "PLAN_SECTION_RENAME_COMMAND";
 
 export const PlanSectionRenameCommand = v.object({

@@ -12,7 +12,6 @@ class WorkoutInProgressLimitForOwnerFactory extends bg.Invariant<WorkoutInProgre
     return config.count < WorkoutInProgressLimitForOwnerMax;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.in.progress.limit.for.owner";
   error = WorkoutInProgressLimitForOwnerError;
   kind = bg.InvariantFailureKind.forbidden;

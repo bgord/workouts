@@ -5,7 +5,6 @@ import { ExerciseCategoryId } from "../value-objects/exercise-category-id";
 import { ExerciseCategoryRole } from "../value-objects/exercise-category-role";
 import { ExerciseId } from "../value-objects/exercise-id";
 
-// Stryker disable next-line StringLiteral
 export const EXERCISE_ASSIGN_CATEGORY_COMMAND = "EXERCISE_ASSIGN_CATEGORY_COMMAND";
 
 export const ExerciseAssignCategoryCommand = v.object({

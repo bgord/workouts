@@ -5,7 +5,6 @@ import * as Auth from "+auth";
 import { PlanDescription } from "../value-objects/plan-description";
 import { PlanId } from "../value-objects/plan-id";
 
-// Stryker disable next-line StringLiteral
 export const PLAN_DESCRIPTION_SET_COMMAND = "PLAN_DESCRIPTION_SET_COMMAND";
 
 export const PlanDescriptionSetCommand = v.object({

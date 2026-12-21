@@ -8,7 +8,6 @@ export const ExerciseName = v.pipe(
   v.trim(),
   v.minLength(ExerciseNameMin, ExerciseNameError.Invalid),
   v.maxLength(ExerciseNameMax, ExerciseNameError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("ExerciseName"),
 );
 

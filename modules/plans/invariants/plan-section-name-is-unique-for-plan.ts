@@ -15,7 +15,6 @@ class PlanSectionNameIsUniqueForPlanFactory extends bg.Invariant<PlanSectionName
     return !config.planSections.find((section) => section.name.toLowerCase() === name);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.section.name.is.unique.for.plan";
   error = PlanSectionNameIsUniqueForPlanError;
   kind = bg.InvariantFailureKind.forbidden;

@@ -11,7 +11,6 @@ class PlanSectionLimitForPlanFactory extends bg.Invariant<PlanSectionLimitForPla
     return config.count < PlanSectionLimitForPlanMax;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.section.limit.for.plan";
   error = PlanSectionLimitForPlanError;
   kind = bg.InvariantFailureKind.forbidden;

@@ -80,10 +80,8 @@ export class ErrorHandler {
       [
         messages,
         http,
-        // Stryker disable next-line StringLiteral
         new bg.ErrorClassifierWithLoggerStrategy({ operation: "validation" }, { inner: validation, ...deps }),
         new bg.ErrorClassifierWithLoggerStrategy(
-          // Stryker disable next-line StringLiteral
           { operation: "domain_error" },
           { inner: invariants, ...deps },
         ),

@@ -13,7 +13,6 @@ class PlanSectionExerciseInstructionProgressionIsApplicableForRepsFactory extend
     return VO.RepsScheme.allowsProgression(VO.RepsScheme.of(config.reps), config.progression);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.section.exercise.instruction.progression.is.applicable.for.reps";
   error = PlanSectionExerciseInstructionProgressionIsApplicableForRepsError;
   kind = bg.InvariantFailureKind.forbidden;

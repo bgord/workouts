@@ -11,14 +11,12 @@ type Dependencies = {
 };
 
 export class ExerciseDeleter {
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
       EXERCISE_DELETED_EVENT,
       deps.EventHandler.handle(this.onExerciseDeletedEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onExerciseDeletedEvent(event: Exercises.Events.ExerciseDeletedEventType) {
     await this.deps.RemoteFileStorage.delete(event.payload.image);

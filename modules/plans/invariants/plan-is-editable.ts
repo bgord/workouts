@@ -10,7 +10,6 @@ class PlanIsEditableFactory extends bg.Invariant<PlanIsEditableConfigType> {
     return config.status === VO.PlanStatusEnum.draft;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.is.editable";
   error = PlanIsEditableError;
   kind = bg.InvariantFailureKind.forbidden;

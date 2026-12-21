@@ -34,7 +34,6 @@ type Dependencies = {
 };
 
 export class Plan {
-  // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<PlanEventType>({
     [Events.PLAN_CREATED_EVENT]: Events.PlanCreatedEvent,
     [Events.PLAN_SECTION_CREATED_EVENT]: Events.PlanSectionCreatedEvent,
@@ -58,7 +57,6 @@ export class Plan {
       Events.PlanSectionExerciseInstructionExerciseChangedEvent,
     [Events.PLAN_SECTION_EXERCISE_INSTRUCTION_MOVED_EVENT]: Events.PlanSectionExerciseInstructionMovedEvent,
   });
-  // Stryker restore all
 
   readonly id: VO.PlanIdType;
   revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
@@ -480,7 +478,6 @@ export class Plan {
         break;
       }
 
-      // Stryker disable next-line ConditionalExpression
       case Events.PLAN_RESTORED_EVENT: {
         this.status = VO.PlanStatusEnum.draft;
         break;

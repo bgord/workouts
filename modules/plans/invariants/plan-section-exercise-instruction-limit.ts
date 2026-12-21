@@ -12,7 +12,6 @@ class PlanSectionExerciseInstructionLimitFactory extends bg.Invariant<PlanSectio
     return (config.planSection?.exerciseInstructions.length ?? 0) < VO.PlanSectionExerciseInstructionLimitMax;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.section.exercise.instruction.limit";
   error = PlanSectionExerciseInstructionLimitError;
   kind = bg.InvariantFailureKind.forbidden;

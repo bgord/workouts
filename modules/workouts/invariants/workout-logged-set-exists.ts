@@ -14,7 +14,6 @@ class WorkoutLoggedSetExistsFactory extends bg.Invariant<
     return config.loggedSet !== undefined;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.logged.set.exists";
   error = WorkoutLoggedSetExistsError;
   kind = bg.InvariantFailureKind.forbidden;

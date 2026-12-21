@@ -14,7 +14,6 @@ class WorkoutPlanSectionReadyFactory extends bg.Invariant<
     return config.section !== undefined;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.plan.section.ready";
   error = WorkoutPlanSectionReadyError;
   kind = bg.InvariantFailureKind.not_found;

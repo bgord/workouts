@@ -13,7 +13,6 @@ class BodyWeightMeasurementBelongsToUserFactory extends bg.Invariant<BodyWeightM
     return config.userId === config.requesterId;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "body.weight.measurement.belongs.to.user";
   error = BodyWeightMeasurementBelongsToUserError;
   kind = bg.InvariantFailureKind.forbidden;

@@ -8,7 +8,6 @@ import { ExerciseLoadStep } from "../value-objects/exercise-load-step";
 import { ExerciseName } from "../value-objects/exercise-name";
 import { ExerciseResistance } from "../value-objects/exercise-resistance";
 
-// Stryker disable next-line StringLiteral
 export const EXERCISE_ADD_COMMAND = "EXERCISE_ADD_COMMAND";
 
 export const ExerciseAddCommand = v.object({

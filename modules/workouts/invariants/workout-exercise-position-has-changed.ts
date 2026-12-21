@@ -16,7 +16,6 @@ class WorkoutExercisePositionHasChangedFactory extends bg.Invariant<WorkoutExerc
     return current !== config.position;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.exercise.position.has.changed";
   error = WorkoutExercisePositionHasChangedError;
   kind = bg.InvariantFailureKind.forbidden;

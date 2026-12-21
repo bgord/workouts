@@ -14,7 +14,6 @@ class WorkoutRetainsLoggedSetsFactory extends bg.Invariant<WorkoutRetainsLoggedS
     return config.status !== VO.WorkoutStatusEnum.completed || config.count > 1;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.retains.logged.sets";
   error = WorkoutRetainsLoggedSetsError;
   kind = bg.InvariantFailureKind.forbidden;

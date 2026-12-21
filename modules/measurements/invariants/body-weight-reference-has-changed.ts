@@ -13,7 +13,6 @@ class BodyWeightReferenceHasChangedFactory extends bg.Invariant<BodyWeightRefere
     return !config.measurement.reference || config.measurement.goal !== config.goal;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "body.weight.reference.has.changed";
   error = BodyWeightReferenceHasChangedError;
   kind = bg.InvariantFailureKind.forbidden;

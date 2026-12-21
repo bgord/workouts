@@ -4,7 +4,6 @@ import * as Auth from "+auth";
 import { BodyPartDescription } from "../value-objects/body-part-description";
 import { BodyPartId } from "../value-objects/body-part-id";
 
-// Stryker disable next-line StringLiteral
 export const BODY_PART_DESCRIPTION_SET_COMMAND = "BODY_PART_DESCRIPTION_SET_COMMAND";
 
 export const BodyPartDescriptionSetCommand = v.object({

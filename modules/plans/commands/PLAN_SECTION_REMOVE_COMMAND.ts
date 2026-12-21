@@ -5,7 +5,6 @@ import * as Auth from "+auth";
 import { PlanId } from "../value-objects/plan-id";
 import { PlanSectionId } from "../value-objects/plan-section-id";
 
-// Stryker disable next-line StringLiteral
 export const PLAN_SECTION_REMOVE_COMMAND = "PLAN_SECTION_REMOVE_COMMAND";
 
 export const PlanSectionRemoveCommand = v.object({

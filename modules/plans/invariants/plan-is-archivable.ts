@@ -10,7 +10,6 @@ class PlanIsArchivableFactory extends bg.Invariant<PlanIsArchivableConfigType> {
     return [VO.PlanStatusEnum.draft, VO.PlanStatusEnum.finalized].includes(config.status);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.is.archivable";
   error = PlanIsArchivableError;
   kind = bg.InvariantFailureKind.forbidden;

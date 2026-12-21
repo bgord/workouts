@@ -12,7 +12,6 @@ type Dependencies = {
 };
 
 export class PlansProjector {
-  // Stryker disable next-line ArrayDeclaration
   private static readonly CHILD_EVENTS = [
     Plans.Events.PLAN_SECTION_CREATED_EVENT,
     Plans.Events.PLAN_SECTION_REMOVED_EVENT,

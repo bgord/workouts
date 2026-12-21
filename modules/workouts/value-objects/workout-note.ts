@@ -8,7 +8,6 @@ export const WorkoutNote = v.pipe(
   v.trim(),
   v.minLength(WorkoutNoteMin, WorkoutNoteError.Invalid),
   v.maxLength(WorkoutNoteMax, WorkoutNoteError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("WorkoutNote"),
 );
 

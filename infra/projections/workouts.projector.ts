@@ -12,7 +12,6 @@ type Dependencies = {
 };
 
 export class WorkoutsProjector {
-  // Stryker disable next-line ArrayDeclaration
   private static readonly CHILD_EVENTS = [
     Workouts.Events.WORKOUT_EXERCISE_ADDED_EVENT,
     Workouts.Events.WORKOUT_EXERCISE_REMOVED_EVENT,

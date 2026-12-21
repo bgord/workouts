@@ -11,7 +11,6 @@ export const ExerciseCategoryName = v.pipe(
   v.trim(),
   v.minLength(ExerciseCategoryNameMin, ExerciseCategoryNameError.Invalid),
   v.maxLength(ExerciseCategoryNameMax, ExerciseCategoryNameError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("ExerciseCategoryName"),
 );
 

@@ -6,7 +6,6 @@ import { PlanId } from "../value-objects/plan-id";
 import { PlanSectionCooldown } from "../value-objects/plan-section-cooldown";
 import { PlanSectionId } from "../value-objects/plan-section-id";
 
-// Stryker disable next-line StringLiteral
 export const PLAN_SECTION_COOLDOWN_SET_COMMAND = "PLAN_SECTION_COOLDOWN_SET_COMMAND";
 
 export const PlanSectionCooldownSetCommand = v.object({

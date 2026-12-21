@@ -10,7 +10,6 @@ class BodyPartNameIsUniqueFactory extends bg.Invariant<BodyPartNameIsUniqueConfi
     return config.count === 0;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "body.part.name.is.unique";
   error = BodyPartNameIsUniqueError;
   kind = bg.InvariantFailureKind.forbidden;

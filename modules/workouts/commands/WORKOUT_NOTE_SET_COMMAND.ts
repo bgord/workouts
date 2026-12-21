@@ -5,7 +5,6 @@ import * as Auth from "+auth";
 import { WorkoutId } from "../value-objects/workout-id";
 import { WorkoutNote } from "../value-objects/workout-note";
 
-// Stryker disable next-line StringLiteral
 export const WORKOUT_NOTE_SET_COMMAND = "WORKOUT_NOTE_SET_COMMAND";
 
 export const WorkoutNoteSetCommand = v.object({

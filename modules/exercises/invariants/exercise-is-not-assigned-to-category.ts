@@ -15,7 +15,6 @@ class ExerciseIsNotAssignedToCategoryFactory extends bg.Invariant<ExerciseIsNotA
       .includes(config.exerciseCategoryId);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "exercise.is.not.assigned.to.category";
   error = ExerciseIsNotAssignedToCategoryError;
   kind = bg.InvariantFailureKind.forbidden;

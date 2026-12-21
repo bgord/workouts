@@ -5,7 +5,6 @@ import * as Auth from "+auth";
 import * as VO from "+plans/value-objects";
 
 export const PLAN_SECTION_EXERCISE_INSTRUCTION_REMOVE_COMMAND =
-  // Stryker disable next-line StringLiteral
   "PLAN_SECTION_EXERCISE_INSTRUCTION_REMOVE_COMMAND";
 
 export const PlanSectionExerciseInstructionRemoveCommand = v.object({

@@ -31,7 +31,6 @@ type Dependencies = {
 };
 
 export class Workout {
-  // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<WorkoutEventType>({
     [Events.WORKOUT_CREATED_EVENT]: Events.WorkoutCreatedEvent,
     [Events.WORKOUT_EXERCISE_ADDED_EVENT]: Events.WorkoutExerciseAddedEvent,
@@ -47,7 +46,6 @@ export class Workout {
     [Events.WORKOUT_NOTE_SET_EVENT]: Events.WorkoutNoteSetEvent,
     [Events.WORKOUT_RESCHEDULED_EVENT]: Events.WorkoutRescheduledEvent,
   });
-  // Stryker restore all
 
   readonly id: VO.WorkoutIdType;
   revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);

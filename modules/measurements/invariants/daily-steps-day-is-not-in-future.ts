@@ -14,7 +14,6 @@ class DailyStepsDayIsNotInFutureFactory extends bg.Invariant<DailyStepsDayIsNotI
     return config.day <= config.today;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "daily.steps.day.is.not.in.future";
   error = DailyStepsDayIsNotInFutureError;
   kind = bg.InvariantFailureKind.forbidden;

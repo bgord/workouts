@@ -14,7 +14,6 @@ class PlanSectionExerciseInstructionRirIsApplicableForRepsFactory extends bg.Inv
     return VO.RepsScheme.allowsRir(VO.RepsScheme.of(config.reps));
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.section.exercise.instruction.rir.is.applicable.for.reps";
   error = PlanSectionExerciseInstructionRirIsApplicableForRepsError;
   kind = bg.InvariantFailureKind.forbidden;

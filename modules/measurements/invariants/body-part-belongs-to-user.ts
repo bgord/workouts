@@ -13,7 +13,6 @@ class BodyPartBelongsToUserFactory extends bg.Invariant<BodyPartBelongsToUserCon
     return config.userId === config.requesterId;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "body.part.belongs.to.user";
   error = BodyPartBelongsToUserError;
   kind = bg.InvariantFailureKind.forbidden;

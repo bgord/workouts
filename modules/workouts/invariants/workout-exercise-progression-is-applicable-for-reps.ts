@@ -14,7 +14,6 @@ class WorkoutExerciseProgressionIsApplicableForRepsFactory extends bg.Invariant<
     return Plans.VO.RepsScheme.allowsProgression(Plans.VO.RepsScheme.of(config.reps), config.progression);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.exercise.progression.is.applicable.for.reps";
   error = WorkoutExerciseProgressionIsApplicableForRepsError;
   kind = bg.InvariantFailureKind.forbidden;

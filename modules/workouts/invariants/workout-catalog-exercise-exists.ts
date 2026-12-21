@@ -14,7 +14,6 @@ class WorkoutCatalogExerciseExistsFactory extends bg.Invariant<
     return config.exercise !== null;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.catalog.exercise.exists";
   error = WorkoutCatalogExerciseExistsError;
   kind = bg.InvariantFailureKind.forbidden;

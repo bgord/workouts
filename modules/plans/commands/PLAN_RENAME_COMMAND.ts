@@ -5,7 +5,6 @@ import * as Auth from "+auth";
 import { PlanId } from "../value-objects/plan-id";
 import { PlanName } from "../value-objects/plan-name";
 
-// Stryker disable next-line StringLiteral
 export const PLAN_RENAME_COMMAND = "PLAN_RENAME_COMMAND";
 
 export const PlanRenameCommand = v.object({

@@ -21,7 +21,6 @@ class WorkoutScheduledForIsWithinHorizonFactory extends bg.Invariant<WorkoutSche
     return config.scheduledFor >= earliest && config.scheduledFor <= latest;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.scheduled.for.is.within.horizon";
   error = WorkoutScheduledForIsWithinHorizonError;
   kind = bg.InvariantFailureKind.forbidden;

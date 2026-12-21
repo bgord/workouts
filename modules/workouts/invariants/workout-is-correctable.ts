@@ -10,7 +10,6 @@ class WorkoutIsCorrectableFactory extends bg.Invariant<WorkoutIsCorrectableConfi
     return [VO.WorkoutStatusEnum.in_progress, VO.WorkoutStatusEnum.completed].includes(config.status);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.is.correctable";
   error = WorkoutIsCorrectableError;
   kind = bg.InvariantFailureKind.forbidden;

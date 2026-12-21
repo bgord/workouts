@@ -4,7 +4,6 @@ export const WorkoutExerciseNameError = { Type: "workout.exercise.name.type" };
 
 export const WorkoutExerciseName = v.pipe(
   v.string(WorkoutExerciseNameError.Type),
-  // Stryker disable next-line StringLiteral
   v.brand("WorkoutExerciseName"),
 );
 

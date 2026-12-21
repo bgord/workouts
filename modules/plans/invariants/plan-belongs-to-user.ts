@@ -13,7 +13,6 @@ class PlanBelongsToUserFactory extends bg.Invariant<PlanBelongsToUserConfigType>
     return config.userId === config.requesterId;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.belongs.to.user";
   error = PlanBelongsToUserError;
   kind = bg.InvariantFailureKind.forbidden;

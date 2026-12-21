@@ -13,7 +13,6 @@ class PlanSectionWarmupHasChangedFactory extends bg.Invariant<PlanSectionWarmupH
     return config.current !== config.incoming;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.section.warmup.has.changed";
   error = PlanSectionWarmupHasChangedError;
   kind = bg.InvariantFailureKind.forbidden;

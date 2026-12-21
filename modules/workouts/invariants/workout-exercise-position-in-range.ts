@@ -13,7 +13,6 @@ class WorkoutExercisePositionInRangeFactory extends bg.Invariant<WorkoutExercise
     return config.position < config.workoutExercises.length;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.exercise.position.in.range";
   error = WorkoutExercisePositionInRangeError;
   kind = bg.InvariantFailureKind.forbidden;

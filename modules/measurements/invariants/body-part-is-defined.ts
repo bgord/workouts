@@ -10,7 +10,6 @@ class BodyPartIsDefinedFactory extends bg.Invariant<BodyPartIsDefinedConfigType>
     return config.activeCount > 0;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "body.part.is.defined";
   error = BodyPartIsDefinedError;
   kind = bg.InvariantFailureKind.forbidden;

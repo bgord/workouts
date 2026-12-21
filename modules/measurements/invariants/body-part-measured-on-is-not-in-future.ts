@@ -14,7 +14,6 @@ class BodyPartMeasuredOnIsNotInFutureFactory extends bg.Invariant<BodyPartMeasur
     return config.measuredOn <= config.today;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "body.part.measured.on.is.not.in.future";
   error = BodyPartMeasuredOnIsNotInFutureError;
   kind = bg.InvariantFailureKind.forbidden;

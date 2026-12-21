@@ -5,7 +5,6 @@ import * as Plans from "+plans";
 import { WorkoutId } from "../value-objects/workout-id";
 import { WorkoutScheduledFor } from "../value-objects/workout-scheduled-for";
 
-// Stryker disable next-line StringLiteral
 export const WORKOUT_CREATE_COMMAND = "WORKOUT_CREATE_COMMAND";
 
 export const WorkoutCreateCommand = v.object({

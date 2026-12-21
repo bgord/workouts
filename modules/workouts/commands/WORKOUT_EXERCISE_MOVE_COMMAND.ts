@@ -6,7 +6,6 @@ import { WorkoutExerciseId } from "../value-objects/workout-exercise-id";
 import { WorkoutExercisePosition } from "../value-objects/workout-exercise-position";
 import { WorkoutId } from "../value-objects/workout-id";
 
-// Stryker disable next-line StringLiteral
 export const WORKOUT_EXERCISE_MOVE_COMMAND = "WORKOUT_EXERCISE_MOVE_COMMAND";
 
 export const WorkoutExerciseMoveCommand = v.object({

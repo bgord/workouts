@@ -3,7 +3,6 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import { ExerciseId } from "../value-objects/exercise-id";
 
-// Stryker disable next-line StringLiteral
 export const EXERCISE_IMAGE_CHANGE_COMMAND = "EXERCISE_IMAGE_CHANGE_COMMAND";
 
 export const ExerciseImageChangeCommand = v.object({

@@ -11,7 +11,6 @@ export const BodyPartDescription = v.pipe(
   v.trim(),
   v.minLength(BodyPartDescriptionMin, BodyPartDescriptionError.Invalid),
   v.maxLength(BodyPartDescriptionMax, BodyPartDescriptionError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("BodyPartDescription"),
 );
 export type BodyPartDescriptionType = v.InferOutput<typeof BodyPartDescription>;

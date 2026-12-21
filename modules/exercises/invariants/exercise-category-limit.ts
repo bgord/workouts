@@ -10,7 +10,6 @@ class ExerciseCategoryLimitFactory extends bg.Invariant<ExerciseCategoryLimitCon
     return config.exerciseCategories.length < 5;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "exercise.category.limit";
   error = ExerciseCategoryLimitError;
   kind = bg.InvariantFailureKind.forbidden;

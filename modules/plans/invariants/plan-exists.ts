@@ -10,7 +10,6 @@ class PlanExistsFactory extends bg.Invariant<PlanExistsConfigType> {
     return ![VO.PlanStatusEnum.initial, VO.PlanStatusEnum.removed].includes(config.status);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.exists";
   error = PlanExistsError;
   kind = bg.InvariantFailureKind.not_found;

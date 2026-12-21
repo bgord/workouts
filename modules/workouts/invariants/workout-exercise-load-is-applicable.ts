@@ -19,7 +19,6 @@ class WorkoutExerciseLoadIsApplicableFactory extends bg.Invariant<WorkoutExercis
     return accepts[config.resistance](config.load);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.exercise.load.is.applicable";
   error = WorkoutExerciseLoadIsApplicableError;
   kind = bg.InvariantFailureKind.forbidden;

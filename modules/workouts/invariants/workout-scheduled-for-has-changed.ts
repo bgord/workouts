@@ -13,7 +13,6 @@ class WorkoutScheduledForHasChangedFactory extends bg.Invariant<WorkoutScheduled
     return config.current !== config.incoming;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.scheduled.for.has.changed";
   error = WorkoutScheduledForHasChangedError;
   kind = bg.InvariantFailureKind.forbidden;

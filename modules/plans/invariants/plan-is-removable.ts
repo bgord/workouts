@@ -10,7 +10,6 @@ class PlanIsRemovableFactory extends bg.Invariant<PlanIsRemovableConfigType> {
     return [VO.PlanStatusEnum.draft, VO.PlanStatusEnum.archived].includes(config.status);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.is.removable";
   error = PlanIsRemovableError;
   kind = bg.InvariantFailureKind.forbidden;

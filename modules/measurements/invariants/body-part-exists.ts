@@ -11,7 +11,6 @@ class BodyPartExistsFactory extends bg.Invariant<BodyPartExistsConfigType, BodyP
     return config.bodyPart !== null;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "body.part.exists";
   error = BodyPartExistsError;
   kind = bg.InvariantFailureKind.not_found;

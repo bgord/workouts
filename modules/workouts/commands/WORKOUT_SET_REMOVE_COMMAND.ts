@@ -6,7 +6,6 @@ import { LoggedSetId } from "../value-objects/logged-set-id";
 import { WorkoutExerciseId } from "../value-objects/workout-exercise-id";
 import { WorkoutId } from "../value-objects/workout-id";
 
-// Stryker disable next-line StringLiteral
 export const WORKOUT_SET_REMOVE_COMMAND = "WORKOUT_SET_REMOVE_COMMAND";
 
 export const WorkoutSetRemoveCommand = v.object({

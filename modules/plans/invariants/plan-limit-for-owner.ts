@@ -10,7 +10,6 @@ class PlanLimitForOwnerFactory extends bg.Invariant<PlanLimitForOwnerConfigType>
     return config.count < 1;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.limit.for.owner";
   error = PlanLimitForOwnerError;
   kind = bg.InvariantFailureKind.forbidden;

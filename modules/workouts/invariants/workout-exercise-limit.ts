@@ -10,7 +10,6 @@ class WorkoutExerciseLimitFactory extends bg.Invariant<WorkoutExerciseLimitConfi
     return config.workoutExercises.length < VO.WorkoutExerciseLimitMax;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.exercise.limit";
   error = WorkoutExerciseLimitError;
   kind = bg.InvariantFailureKind.forbidden;

@@ -10,7 +10,6 @@ class WorkoutHasExercisesFactory extends bg.Invariant<WorkoutHasExercisesConfigT
     return config.workoutExercises.length > 0;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.has.exercises";
   error = WorkoutHasExercisesError;
   kind = bg.InvariantFailureKind.forbidden;

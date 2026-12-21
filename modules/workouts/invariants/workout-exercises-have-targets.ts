@@ -12,7 +12,6 @@ class WorkoutExercisesHaveTargetsFactory extends bg.Invariant<WorkoutExercisesHa
     return config.workoutExercises.every((exercise) => Boolean(exercise.target));
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.exercises.have.targets";
   error = WorkoutExercisesHaveTargetsError;
   kind = bg.InvariantFailureKind.forbidden;

@@ -13,7 +13,6 @@ class PlanSectionNameHasChangedFactory extends bg.Invariant<PlanSectionNameHasCh
     return config.current !== config.incoming;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.section.name.has.changed";
   error = PlanSectionNameHasChangedError;
   kind = bg.InvariantFailureKind.forbidden;

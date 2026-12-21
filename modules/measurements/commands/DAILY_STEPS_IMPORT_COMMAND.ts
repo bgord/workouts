@@ -6,7 +6,6 @@ import { DailyStepsDay } from "../value-objects/daily-steps-day";
 import { StepsCount } from "../value-objects/steps-count";
 import { StepsSource } from "../value-objects/steps-source";
 
-// Stryker disable next-line StringLiteral
 export const DAILY_STEPS_IMPORT_COMMAND = "DAILY_STEPS_IMPORT_COMMAND";
 
 export const DailyStepsImportCommand = v.object({

@@ -14,7 +14,6 @@ class WorkoutExerciseProgressionIsApplicableFactory extends bg.Invariant<Workout
     return Plans.VO.ProgressionMethodApplicability.isApplicable(config.resistance, config.progression);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.exercise.progression.is.applicable";
   error = WorkoutExerciseProgressionIsApplicableError;
   kind = bg.InvariantFailureKind.forbidden;

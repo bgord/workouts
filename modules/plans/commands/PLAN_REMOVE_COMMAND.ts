@@ -4,7 +4,6 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import { PlanId } from "../value-objects/plan-id";
 
-// Stryker disable next-line StringLiteral
 export const PLAN_REMOVE_COMMAND = "PLAN_REMOVE_COMMAND";
 
 export const PlanRemoveCommand = v.object({

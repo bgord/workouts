@@ -8,7 +8,6 @@ export const BodyPartName = v.pipe(
   v.trim(),
   v.minLength(BodyPartNameMin, BodyPartNameError.Invalid),
   v.maxLength(BodyPartNameMax, BodyPartNameError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("BodyPartName"),
 );
 export type BodyPartNameType = v.InferOutput<typeof BodyPartName>;

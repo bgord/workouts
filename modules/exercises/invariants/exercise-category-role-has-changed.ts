@@ -13,7 +13,6 @@ class ExerciseCategoryRoleHasChangedFactory extends bg.Invariant<ExerciseCategor
     return config.current !== config.incoming;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "exercise.category.role.has.changed";
   error = ExerciseCategoryRoleHasChangedError;
   kind = bg.InvariantFailureKind.forbidden;

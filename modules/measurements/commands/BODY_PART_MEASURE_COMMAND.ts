@@ -7,7 +7,6 @@ import { BodyPartId } from "../value-objects/body-part-id";
 import { BodyPartMeasuredOn } from "../value-objects/body-part-measured-on";
 import { BodyPartMeasurementId } from "../value-objects/body-part-measurement-id";
 
-// Stryker disable next-line StringLiteral
 export const BODY_PART_MEASURE_COMMAND = "BODY_PART_MEASURE_COMMAND";
 
 export const BodyPartMeasureCommand = v.object({

@@ -10,7 +10,6 @@ class WorkoutIsDraftFactory extends bg.Invariant<WorkoutIsDraftConfigType> {
     return config.status === VO.WorkoutStatusEnum.draft;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.is.draft";
   error = WorkoutIsDraftError;
   kind = bg.InvariantFailureKind.forbidden;

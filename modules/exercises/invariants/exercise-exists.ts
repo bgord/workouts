@@ -11,7 +11,6 @@ class ExerciseExistsFactory extends bg.Invariant<ExerciseExistsConfigType, Exerc
     return config.exercise !== null;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "exercise.exists";
   error = ExerciseExistsError;
   kind = bg.InvariantFailureKind.forbidden;

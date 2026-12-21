@@ -6,7 +6,6 @@ export const BodyPartCircumferenceError = { Invalid: "body.part.circumference.in
 export const BodyPartCircumference = v.pipe(
   tools.HeightMillimeters,
   v.check((value) => value > 0, BodyPartCircumferenceError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("BodyPartCircumference"),
 );
 export type BodyPartCircumferenceType = v.InferOutput<typeof BodyPartCircumference>;

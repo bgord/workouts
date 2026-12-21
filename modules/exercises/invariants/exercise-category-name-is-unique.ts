@@ -10,7 +10,6 @@ class ExerciseCategoryNameIsUniqueFactory extends bg.Invariant<ExerciseCategoryN
     return config.count === 0;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "exercise.category.name.is.unique";
   error = ExerciseCategoryNameIsUniqueError;
   kind = bg.InvariantFailureKind.forbidden;

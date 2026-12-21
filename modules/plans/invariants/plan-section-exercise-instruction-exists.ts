@@ -18,7 +18,6 @@ class PlanSectionExerciseInstructionExistsFactory extends bg.Invariant<
     return config.exerciseInstruction !== undefined;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.section.exercise.instruction.exists";
   error = PlanSectionExerciseInstructionExistsError;
   kind = bg.InvariantFailureKind.forbidden;

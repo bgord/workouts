@@ -12,7 +12,6 @@ class WorkoutExerciseRirIsApplicableForRepsFactory extends bg.Invariant<WorkoutE
     return Plans.VO.RepsScheme.allowsRir(Plans.VO.RepsScheme.of(config.reps));
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.exercise.rir.is.applicable.for.reps";
   error = WorkoutExerciseRirIsApplicableForRepsError;
   kind = bg.InvariantFailureKind.forbidden;

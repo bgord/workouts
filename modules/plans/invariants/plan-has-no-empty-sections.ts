@@ -14,7 +14,6 @@ class PlanHasNoEmptySectionsFactory extends bg.Invariant<PlanHasNoEmptySectionsC
     return config.planSections.every((section) => section.exerciseInstructions.length > 0);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.has.no.empty.sections";
   error = PlanHasNoEmptySectionsError;
   kind = bg.InvariantFailureKind.forbidden;

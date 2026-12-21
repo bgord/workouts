@@ -4,7 +4,6 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import { WorkoutId } from "../value-objects/workout-id";
 
-// Stryker disable next-line StringLiteral
 export const WORKOUT_COMPLETE_COMMAND = "WORKOUT_COMPLETE_COMMAND";
 
 export const WorkoutCompleteCommand = v.object({

@@ -11,7 +11,6 @@ export const PlanSectionWarmup = v.pipe(
   v.trim(),
   v.minLength(PlanSectionWarmupMin, PlanSectionWarmupError.Invalid),
   v.maxLength(PlanSectionWarmupMax, PlanSectionWarmupError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("PlanSectionWarmup"),
 );
 

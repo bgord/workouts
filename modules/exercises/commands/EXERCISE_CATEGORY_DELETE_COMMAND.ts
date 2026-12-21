@@ -3,7 +3,6 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import { ExerciseCategoryId } from "../value-objects/exercise-category-id";
 
-// Stryker disable next-line StringLiteral
 export const EXERCISE_CATEGORY_DELETE_COMMAND = "EXERCISE_CATEGORY_DELETE_COMMAND";
 
 export const ExerciseCategoryDeleteCommand = v.object({

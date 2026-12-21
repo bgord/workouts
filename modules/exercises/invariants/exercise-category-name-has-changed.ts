@@ -13,7 +13,6 @@ class ExerciseCategoryNameHasChangedFactory extends bg.Invariant<ExerciseCategor
     return config.current !== config.incoming;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "exercise.category.name.has.changed";
   error = ExerciseCategoryNameHasChangedError;
   kind = bg.InvariantFailureKind.forbidden;

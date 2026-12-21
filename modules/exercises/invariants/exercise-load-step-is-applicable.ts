@@ -13,7 +13,6 @@ class ExerciseLoadStepIsApplicableFactory extends bg.Invariant<ExerciseLoadStepI
     return VO.ExerciseLoadStepApplicability.isApplicable(config.resistance, config.loadStep);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "exercise.load.step.is.applicable";
   error = ExerciseLoadStepIsApplicableError;
   kind = bg.InvariantFailureKind.forbidden;

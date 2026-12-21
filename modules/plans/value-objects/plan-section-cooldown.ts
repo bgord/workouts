@@ -11,7 +11,6 @@ export const PlanSectionCooldown = v.pipe(
   v.trim(),
   v.minLength(PlanSectionCooldownMin, PlanSectionCooldownError.Invalid),
   v.maxLength(PlanSectionCooldownMax, PlanSectionCooldownError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("PlanSectionCooldown"),
 );
 

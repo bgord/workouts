@@ -5,7 +5,6 @@ import { BodyPartDescription } from "../value-objects/body-part-description";
 import { BodyPartId } from "../value-objects/body-part-id";
 import { BodyPartName } from "../value-objects/body-part-name";
 
-// Stryker disable next-line StringLiteral
 export const BODY_PART_DEFINE_COMMAND = "BODY_PART_DEFINE_COMMAND";
 
 export const BodyPartDefineCommand = v.object({

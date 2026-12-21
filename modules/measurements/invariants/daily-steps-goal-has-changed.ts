@@ -13,7 +13,6 @@ class DailyStepsGoalHasChangedFactory extends bg.Invariant<DailyStepsGoalHasChan
     return config.current !== config.goal;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "daily.steps.goal.has.changed";
   error = DailyStepsGoalHasChangedError;
   kind = bg.InvariantFailureKind.forbidden;

@@ -13,7 +13,6 @@ class WorkoutNoteHasChangedFactory extends bg.Invariant<WorkoutNoteHasChangedCon
     return config.current !== config.incoming;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.note.has.changed";
   error = WorkoutNoteHasChangedError;
   kind = bg.InvariantFailureKind.forbidden;

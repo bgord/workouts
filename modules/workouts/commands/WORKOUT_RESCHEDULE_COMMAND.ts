@@ -5,7 +5,6 @@ import * as Auth from "+auth";
 import { WorkoutId } from "../value-objects/workout-id";
 import { WorkoutScheduledFor } from "../value-objects/workout-scheduled-for";
 
-// Stryker disable next-line StringLiteral
 export const WORKOUT_RESCHEDULE_COMMAND = "WORKOUT_RESCHEDULE_COMMAND";
 
 export const WorkoutRescheduleCommand = v.object({

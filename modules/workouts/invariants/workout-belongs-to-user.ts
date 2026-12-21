@@ -13,7 +13,6 @@ class WorkoutBelongsToUserFactory extends bg.Invariant<WorkoutBelongsToUserConfi
     return config.userId === config.requesterId;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "workout.belongs.to.user";
   error = WorkoutBelongsToUserError;
   kind = bg.InvariantFailureKind.forbidden;

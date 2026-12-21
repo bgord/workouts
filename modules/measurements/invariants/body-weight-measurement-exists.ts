@@ -14,7 +14,6 @@ class BodyWeightMeasurementExistsFactory extends bg.Invariant<
     return config.measurement !== null;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "body.weight.measurement.exists";
   error = BodyWeightMeasurementExistsError;
   kind = bg.InvariantFailureKind.not_found;

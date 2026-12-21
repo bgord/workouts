@@ -10,7 +10,6 @@ class ExerciseIsNotUsedFactory extends bg.Invariant<ExerciseIsNotUsedConfigType>
     return config.count === 0;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "exercise.is.not.used";
   error = ExerciseIsNotUsedError;
   kind = bg.InvariantFailureKind.forbidden;

@@ -4,7 +4,6 @@ export const WorkoutPlanSectionCooldownError = { Type: "workout.plan.section.coo
 
 export const WorkoutPlanSectionCooldown = v.pipe(
   v.string(WorkoutPlanSectionCooldownError.Type),
-  // Stryker disable next-line StringLiteral
   v.brand("WorkoutPlanSectionCooldown"),
 );
 

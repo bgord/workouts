@@ -19,7 +19,6 @@ class PlanSectionExerciseInstructionHasChangedFactory extends bg.Invariant<PlanS
     );
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.section.exercise.instruction.has.changed";
   error = PlanSectionExerciseInstructionHasChangedError;
   kind = bg.InvariantFailureKind.forbidden;

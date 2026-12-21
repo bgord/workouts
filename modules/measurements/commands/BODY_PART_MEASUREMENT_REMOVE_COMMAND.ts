@@ -3,7 +3,6 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import { BodyPartMeasurementId } from "../value-objects/body-part-measurement-id";
 
-// Stryker disable next-line StringLiteral
 export const BODY_PART_MEASUREMENT_REMOVE_COMMAND = "BODY_PART_MEASUREMENT_REMOVE_COMMAND";
 
 export const BodyPartMeasurementRemoveCommand = v.object({

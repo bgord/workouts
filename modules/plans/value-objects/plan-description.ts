@@ -8,7 +8,6 @@ export const PlanDescription = v.pipe(
   v.trim(),
   v.minLength(PlanDescriptionMin, PlanDescriptionError.Invalid),
   v.maxLength(PlanDescriptionMax, PlanDescriptionError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("PlanDescription"),
 );
 

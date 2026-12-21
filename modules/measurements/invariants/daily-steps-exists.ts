@@ -10,7 +10,6 @@ class DailyStepsExistsFactory extends bg.Invariant<DailyStepsExistsConfigType> {
     return config.dailySteps !== null;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "daily.steps.exists";
   error = DailyStepsExistsError;
   kind = bg.InvariantFailureKind.not_found;

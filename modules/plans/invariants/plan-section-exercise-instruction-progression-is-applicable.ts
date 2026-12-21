@@ -14,7 +14,6 @@ class PlanSectionExerciseInstructionProgressionIsApplicableFactory extends bg.In
     return VO.ProgressionMethodApplicability.isApplicable(config.resistance, config.progression);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.section.exercise.instruction.progression.is.applicable";
   error = PlanSectionExerciseInstructionProgressionIsApplicableError;
   kind = bg.InvariantFailureKind.forbidden;

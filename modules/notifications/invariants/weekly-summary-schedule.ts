@@ -15,7 +15,6 @@ class WeeklySummaryScheduleFactory extends bg.Invariant<WeeklySummaryScheduleCon
     return hour.equals(sixAM) || hour.isAfter(sixAM);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "weekly.summary.schedule";
   error = WeeklySummaryScheduleError;
   kind = bg.InvariantFailureKind.forbidden;

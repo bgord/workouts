@@ -10,7 +10,6 @@ class PlanIsFinalizedFactory extends bg.Invariant<PlanIsFinalizedConfigType> {
     return config.status === VO.PlanStatusEnum.finalized;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "plan.is.finalized";
   error = PlanIsFinalizedError;
   kind = bg.InvariantFailureKind.forbidden;
