@@ -18,7 +18,7 @@ describe("AccountCreator", async () => {
     using createUser = spyOn(context.internalAdapter, "createUser");
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
 
-    expect(async () => creator.create(mocks.email)).toThrow(AccountCreatorEmailTakenError);
+    await expect(async () => creator.create(mocks.email)).toThrow(AccountCreatorEmailTakenError);
     expect(createUser).not.toHaveBeenCalled();
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
