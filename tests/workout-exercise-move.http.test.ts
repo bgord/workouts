@@ -28,6 +28,7 @@ describe("PATCH /api/workouts/:workoutId/exercise/:workoutExerciseId/position", 
 
   test("validation - incorrect workout id", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using loggerError = spyOn(di.Adapters.System.Logger, "error");
 
     const response = await server.request(
       `/api/workouts/id/exercise/${mocks.workoutExerciseId}/position`,
@@ -36,6 +37,7 @@ describe("PATCH /api/workouts/:workoutId/exercise/:workoutExerciseId/position", 
     );
 
     await testcases.assertErrorResponse(response, 400, "uuid.type");
+    expect(loggerError).toHaveBeenCalledWith(expect.objectContaining({ operation: "validation" }));
   });
 
   test("validation - incorrect workout exercise id", async () => {
@@ -78,6 +80,7 @@ describe("PATCH /api/workouts/:workoutId/exercise/:workoutExerciseId/position", 
     const events = [] as const;
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using loggerError = spyOn(di.Adapters.System.Logger, "error");
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.EventStore, "find")).mockResolvedValue(events);
 
@@ -93,6 +96,7 @@ describe("PATCH /api/workouts/:workoutId/exercise/:workoutExerciseId/position", 
 
     await testcases.assertErrorResponse(response, 404, "workout.exists");
     expect(eventStoreSave).not.toHaveBeenCalled();
+    expect(loggerError).toHaveBeenCalledWith(expect.objectContaining({ operation: "domain_error" }));
   });
 
   test("WorkoutIsEditable - completed", async () => {
@@ -178,6 +182,27 @@ describe("PATCH /api/workouts/:workoutId/exercise/:workoutExerciseId/position", 
         method: "PATCH",
         headers: mocks.revisionHeaders(events.length),
         body: JSON.stringify({ position: mocks.anotherWorkoutExercisePosition }),
+      },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 403, "workout.exercise.position.in.range");
+    expect(eventStoreSave).not.toHaveBeenCalled();
+  });
+
+  test("WorkoutExercisePositionInRange - beyond the end", async () => {
+    const events = mocks.workoutWithExerciseHistory;
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.EventStore, "find")).mockResolvedValue(events);
+
+    const response = await server.request(
+      url,
+      {
+        method: "PATCH",
+        headers: mocks.revisionHeaders(events.length),
+        body: JSON.stringify({ position: mocks.beyondWorkoutExercisePosition }),
       },
       mocks.ip,
     );

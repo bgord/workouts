@@ -49,6 +49,20 @@ describe("ProgressionMethodRepProgressionStrategy", () => {
     });
   });
 
+  test("above range maximum - no progress", () => {
+    const last = v.parse(Workouts.VO.ExerciseTarget, {
+      sets: v.parse(Plans.VO.Sets, 1),
+      reps: v.parse(Workouts.VO.Reps, 13),
+      load: v.parse(Workouts.VO.Load, tools.Weight.fromKilograms(80).get()),
+    });
+    const strategy = new Workouts.Services.ProgressionMethodRepProgressionStrategy({
+      prescription: mocks.exercisePrescription,
+      last,
+    });
+
+    expect(strategy.calculate().progress).toEqual(undefined);
+  });
+
   test("amrap - progress beyond any maximum", () => {
     const last = v.parse(Workouts.VO.ExerciseTarget, {
       sets: v.parse(Plans.VO.Sets, 1),

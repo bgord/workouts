@@ -136,6 +136,16 @@ describe("WorkoutGetActions", () => {
     expect(actions.calculate().reorder).toEqual(mocks.actionUnavailable);
   });
 
+  test("in progress - no exercises", () => {
+    const actions = new Workouts.Services.WorkoutGetActions({
+      status: Workouts.VO.WorkoutStatusEnum.in_progress,
+      exercises: [],
+      inProgressCount: tools.Int.nonNegative(1),
+    });
+
+    expect(actions.calculate().reorder).toEqual(mocks.actionUnavailable);
+  });
+
   test("in progress - no logged sets", () => {
     const actions = new Workouts.Services.WorkoutGetActions({
       status: Workouts.VO.WorkoutStatusEnum.in_progress,

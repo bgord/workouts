@@ -108,6 +108,27 @@ describe("Plan.moveSectionExerciseInstruction", async () => {
     ).toThrow(Plans.Invariants.PlanSectionExerciseInstructionPositionInRange.error);
   });
 
+  test("PlanSectionExerciseInstructionPositionInRange - beyond the end", async () => {
+    const plan = Plans.Aggregates.Plan.build(
+      mocks.planId,
+      [
+        mocks.GenericPlanCreatedEvent,
+        mocks.GenericPlanSectionCreatedEvent,
+        mocks.GenericPlanSectionExerciseInstructionAddedEvent,
+      ],
+      deps,
+    );
+
+    expect(() =>
+      plan.moveSectionExerciseInstruction(
+        mocks.planSectionId,
+        mocks.exerciseInstructionId,
+        mocks.beyondExerciseInstructionPosition,
+        mocks.userId,
+      ),
+    ).toThrow(Plans.Invariants.PlanSectionExerciseInstructionPositionInRange.error);
+  });
+
   test("PlanSectionExerciseInstructionPositionHasChanged", async () => {
     const plan = Plans.Aggregates.Plan.build(
       mocks.planId,

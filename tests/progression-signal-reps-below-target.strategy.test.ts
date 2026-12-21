@@ -22,6 +22,15 @@ describe("ProgressionSignalRepsBelowTargetStrategy", () => {
     expect(strategy.calculate()).toEqual(undefined);
   });
 
+  test("reps above target", () => {
+    const strategy = new Workouts.Services.ProgressionSignalRepsBelowTargetStrategy({
+      prescription: mocks.linearExercisePrescription,
+      reps: v.parse(Workouts.VO.Reps, 6),
+    });
+
+    expect(strategy.calculate()).toEqual(undefined);
+  });
+
   test("reps below target - not linear_progression", () => {
     const strategy = new Workouts.Services.ProgressionSignalRepsBelowTargetStrategy({
       prescription: mocks.exercisePrescription,

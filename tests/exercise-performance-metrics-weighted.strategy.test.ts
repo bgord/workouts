@@ -85,7 +85,7 @@ describe("ExercisePerformanceMetricsWeightedStrategy.records", () => {
       bestEstimate: v.parse(Statistics.VO.OneRepMaxEstimate, 100_000),
     };
 
-    const result = strategy.records([lightest, mocks.calculatedExercisePerformance, heaviest]);
+    const result = strategy.records([lightest, heaviest, mocks.calculatedExercisePerformance]);
 
     expect(result).toEqual({ peak: mocks.calculatedExercisePerformance, total: heaviest });
   });

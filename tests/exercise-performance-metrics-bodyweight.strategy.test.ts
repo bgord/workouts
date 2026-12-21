@@ -77,7 +77,7 @@ describe("ExercisePerformanceMetricsBodyweightStrategy.records", () => {
       totalReps: tools.Int.positive(30),
     };
 
-    const result = strategy.records([lowest, mocks.calculatedRepsExercisePerformance, highest]);
+    const result = strategy.records([lowest, highest, mocks.calculatedRepsExercisePerformance]);
 
     expect(result).toEqual({ peak: mocks.calculatedRepsExercisePerformance, total: highest });
   });

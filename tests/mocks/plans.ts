@@ -51,6 +51,7 @@ export const anotherExerciseInstructionId = v.parse(
 
 export const exerciseInstructionPosition = v.parse(Plans.VO.ExerciseInstructionPosition, 0);
 export const anotherExerciseInstructionPosition = v.parse(Plans.VO.ExerciseInstructionPosition, 1);
+export const beyondExerciseInstructionPosition = v.parse(Plans.VO.ExerciseInstructionPosition, 5);
 
 export const sets = v.parse(Plans.VO.Sets, 3);
 export const anotherSets = v.parse(Plans.VO.Sets, 4);

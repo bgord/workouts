@@ -18,6 +18,32 @@ describe("ExercisePrescriptionMissed", () => {
     expect(missed.calculate()).toEqual(false);
   });
 
+  test("hit - sets above prescription", () => {
+    const missed = new Workouts.Services.ExercisePrescriptionMissed({
+      prescription: {
+        ...mocks.exercisePrescription,
+        sets: v.parse(Plans.VO.Sets, 1),
+        reps: mocks.amrapRepsRange,
+      },
+      performance: mocks.exercisePerformance,
+    });
+
+    expect(missed.calculate()).toEqual(false);
+  });
+
+  test("hit - reps above prescription", () => {
+    const missed = new Workouts.Services.ExercisePrescriptionMissed({
+      prescription: {
+        ...mocks.exercisePrescription,
+        sets: v.parse(Plans.VO.Sets, 2),
+        reps: v.parse(Plans.VO.RepsRange, { min: 3 }),
+      },
+      performance: mocks.exercisePerformance,
+    });
+
+    expect(missed.calculate()).toEqual(false);
+  });
+
   test("missed - skipped", () => {
     const missed = new Workouts.Services.ExercisePrescriptionMissed({
       prescription: mocks.exercisePrescription,

@@ -65,6 +65,19 @@ describe("ExerciseSignalWindow", () => {
     expect(window.sessions()).toEqual(undefined);
   });
 
+  test("break between sessions - well beyond the break", () => {
+    const window = new Workouts.Services.ExerciseSignalWindow({
+      scheduledFor: v.parse(tools.DayIsoId, "2025-01-29"),
+      performances: [
+        { ...mocks.missedExerciseRecentPerformance, scheduledFor: v.parse(tools.DayIsoId, "2025-01-22") },
+        { ...mocks.missedExerciseRecentPerformance, scheduledFor: v.parse(tools.DayIsoId, "2025-01-15") },
+        { ...mocks.missedExerciseRecentPerformance, scheduledFor: v.parse(tools.DayIsoId, "2024-12-01") },
+      ],
+    });
+
+    expect(window.sessions()).toEqual(undefined);
+  });
+
   test("break before the current workout", () => {
     const window = new Workouts.Services.ExerciseSignalWindow({
       scheduledFor: v.parse(tools.DayIsoId, "2025-02-12"),

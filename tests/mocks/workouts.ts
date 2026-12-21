@@ -112,6 +112,7 @@ export const anotherWorkoutExerciseId = v.parse(
 
 export const workoutExercisePosition = v.parse(Workouts.VO.WorkoutExercisePosition, 0);
 export const anotherWorkoutExercisePosition = v.parse(Workouts.VO.WorkoutExercisePosition, 1);
+export const beyondWorkoutExercisePosition = v.parse(Workouts.VO.WorkoutExercisePosition, 5);
 
 export const exercisePrescription = v.parse(Workouts.VO.ExercisePrescription, {
   sets,

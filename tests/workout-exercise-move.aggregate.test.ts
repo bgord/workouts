@@ -72,6 +72,18 @@ describe("Workout.moveExercise", async () => {
     ).toThrow(Workouts.Invariants.WorkoutExercisePositionInRange.error);
   });
 
+  test("WorkoutExercisePositionInRange - beyond the end", async () => {
+    const workout = Workouts.Aggregates.Workout.build(
+      mocks.workoutId,
+      [mocks.GenericWorkoutCreatedEvent, mocks.GenericWorkoutExerciseAddedEvent],
+      deps,
+    );
+
+    expect(() =>
+      workout.moveExercise(mocks.workoutExerciseId, mocks.beyondWorkoutExercisePosition, mocks.userId),
+    ).toThrow(Workouts.Invariants.WorkoutExercisePositionInRange.error);
+  });
+
   test("WorkoutExercisePositionHasChanged", async () => {
     const workout = Workouts.Aggregates.Workout.build(
       mocks.workoutId,
