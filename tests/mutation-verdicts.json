@@ -1,0 +1,670 @@
+{
+  "schema_version": "1",
+  "verdicts": [
+    {
+      "review_key": "6dc12929e11ef629",
+      "verdict": "equivalent",
+      "note": "modules/exercises/commands/EXERCISE_ADD_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "7eb5e95b7d8a2d48",
+      "verdict": "equivalent",
+      "note": "modules/exercises/commands/EXERCISE_ASSIGN_CATEGORY_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "2f350e480fb179e8",
+      "verdict": "equivalent",
+      "note": "modules/exercises/commands/EXERCISE_CATEGORY_ADD_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "8426b0d65fc120f6",
+      "verdict": "equivalent",
+      "note": "modules/exercises/commands/EXERCISE_CATEGORY_DELETE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "a35a175323742933",
+      "verdict": "equivalent",
+      "note": "modules/exercises/commands/EXERCISE_CATEGORY_RENAME_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "0b0384ad49c2616a",
+      "verdict": "equivalent",
+      "note": "modules/exercises/commands/EXERCISE_CATEGORY_ROLE_SET_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "db7666ad2070d998",
+      "verdict": "equivalent",
+      "note": "modules/exercises/commands/EXERCISE_DELETE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "0e7f5ef895b17187",
+      "verdict": "equivalent",
+      "note": "modules/exercises/commands/EXERCISE_IMAGE_CHANGE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "a0aefa5b783b8a23",
+      "verdict": "equivalent",
+      "note": "modules/exercises/commands/EXERCISE_LOAD_STEP_SET_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "d05bd11d36ee1ca8",
+      "verdict": "equivalent",
+      "note": "modules/exercises/commands/EXERCISE_UNASSIGN_CATEGORY_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "65b6d28cf6e74940",
+      "verdict": "equivalent",
+      "note": "modules/exercises/commands/EXERCISE_UPDATE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "72b33756b488b6bf",
+      "verdict": "equivalent",
+      "note": "modules/exercises/invariants/exercise-category-limit.ts - count is blocked at the limit by this very invariant so it can never exceed it, hence < and != are identical"
+    },
+    {
+      "review_key": "ac0d87ac73fca6b2",
+      "verdict": "equivalent",
+      "note": "modules/exercises/services/exercise-get-actions.ts - length/count is never negative, so > 0 and != 0 are identical"
+    },
+    {
+      "review_key": "fc0deb9f39c14e21",
+      "verdict": "equivalent",
+      "note": "modules/exercises/value-objects/exercise-category-id.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "56cf4139f4baad73",
+      "verdict": "equivalent",
+      "note": "modules/exercises/value-objects/exercise-category-name.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "ea31daf432e6564e",
+      "verdict": "equivalent",
+      "note": "modules/exercises/value-objects/exercise-description.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "cdb499aad93849f7",
+      "verdict": "equivalent",
+      "note": "modules/exercises/value-objects/exercise-id.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "36bf375b56c4b916",
+      "verdict": "equivalent",
+      "note": "modules/exercises/value-objects/exercise-load-step-applicability.ts - applicable lists hold 5 and 1 options, never 0, so > 1 and != 1 are identical"
+    },
+    {
+      "review_key": "4944ee4e4e3f4a18",
+      "verdict": "equivalent",
+      "note": "modules/exercises/value-objects/exercise-name.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "4ae197e589fc15d6",
+      "verdict": "equivalent",
+      "note": "modules/measurements/commands/BODY_PART_DEFINE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "b572bcadbc25871f",
+      "verdict": "equivalent",
+      "note": "modules/measurements/commands/BODY_PART_DELETE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "444c6f90a838187f",
+      "verdict": "equivalent",
+      "note": "modules/measurements/commands/BODY_PART_DESCRIPTION_SET_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "10e86cab4a876b0b",
+      "verdict": "equivalent",
+      "note": "modules/measurements/commands/BODY_PART_MEASURE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "50ef04511fd916f3",
+      "verdict": "equivalent",
+      "note": "modules/measurements/commands/BODY_PART_MEASUREMENT_CORRECT_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "68af377bcee75919",
+      "verdict": "equivalent",
+      "note": "modules/measurements/commands/BODY_PART_MEASUREMENT_REMOVE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "7c89a0b095a116c2",
+      "verdict": "equivalent",
+      "note": "modules/measurements/commands/BODY_PART_MEASUREMENTS_IMPORT_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "2aed99301e428266",
+      "verdict": "equivalent",
+      "note": "modules/measurements/commands/BODY_PART_RENAME_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "04f70dd0cd85524d",
+      "verdict": "equivalent",
+      "note": "modules/measurements/commands/BODY_WEIGHT_MEASURE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "a5cbe2b73e71e4cb",
+      "verdict": "equivalent",
+      "note": "modules/measurements/commands/BODY_WEIGHT_MEASUREMENT_CORRECT_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "b187626c55390420",
+      "verdict": "equivalent",
+      "note": "modules/measurements/commands/BODY_WEIGHT_MEASUREMENT_REMOVE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "fe1cd42892e81701",
+      "verdict": "equivalent",
+      "note": "modules/measurements/commands/BODY_WEIGHT_MEASUREMENTS_IMPORT_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "5f8701b539373a2d",
+      "verdict": "equivalent",
+      "note": "modules/measurements/commands/BODY_WEIGHT_REFERENCE_SET_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "11052cfd21d884f1",
+      "verdict": "equivalent",
+      "note": "modules/measurements/commands/DAILY_STEPS_GOAL_SET_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "9137659f86be4ab0",
+      "verdict": "equivalent",
+      "note": "modules/measurements/commands/DAILY_STEPS_IMPORT_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "7f0bbb8f5ffdac7f",
+      "verdict": "equivalent",
+      "note": "modules/measurements/commands/DAILY_STEPS_RECORD_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "c472a19591d4e1e4",
+      "verdict": "equivalent",
+      "note": "modules/measurements/commands/DAILY_STEPS_REMOVE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "7ab756ef2fe751d3",
+      "verdict": "equivalent",
+      "note": "modules/measurements/invariants/body-part-is-defined.ts - length/count is never negative, so > 0 and != 0 are identical"
+    },
+    {
+      "review_key": "d285668dbd5cc28d",
+      "verdict": "equivalent",
+      "note": "modules/measurements/services/body-part-list-actions.ts - length/count is never negative, so > 0 and != 0 are identical"
+    },
+    {
+      "review_key": "69cd5eacf9533a83",
+      "verdict": "equivalent",
+      "note": "modules/measurements/services/body-weight-list-actions.ts - length/count is never negative, so > 0 and != 0 are identical"
+    },
+    {
+      "review_key": "bd55e7587e56d455",
+      "verdict": "equivalent",
+      "note": "modules/measurements/services/daily-steps-list-actions.ts - length/count is never negative, so > 0 and != 0 are identical"
+    },
+    {
+      "review_key": "2724efd1914b9344",
+      "verdict": "equivalent",
+      "note": "modules/measurements/value-objects/body-part-circumference.ts - > 0 vs != 0 on a value already constrained to be non-negative by the preceding pipe step, so identical"
+    },
+    {
+      "review_key": "536f5da660fd33cf",
+      "verdict": "equivalent",
+      "note": "modules/measurements/value-objects/body-part-circumference.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "e4115c383ec579f0",
+      "verdict": "equivalent",
+      "note": "modules/measurements/value-objects/body-part-description.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "0319556cc4978d5e",
+      "verdict": "equivalent",
+      "note": "modules/measurements/value-objects/body-part-id.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "62dcfe134ea6da99",
+      "verdict": "equivalent",
+      "note": "modules/measurements/value-objects/body-part-measured-on.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "0ac71a8dc212e95e",
+      "verdict": "equivalent",
+      "note": "modules/measurements/value-objects/body-part-measurement-id.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "2dd14eec6ef9cfe6",
+      "verdict": "equivalent",
+      "note": "modules/measurements/value-objects/body-part-name.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "205d5d4d1dff6e94",
+      "verdict": "equivalent",
+      "note": "modules/measurements/value-objects/body-weight-measured-on.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "0f70d428753adce4",
+      "verdict": "equivalent",
+      "note": "modules/measurements/value-objects/body-weight-measurement-id.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "c49eb46c28b26569",
+      "verdict": "equivalent",
+      "note": "modules/measurements/value-objects/body-weight.ts - > 0 vs != 0 on a value already constrained to be non-negative by the preceding pipe step, so identical"
+    },
+    {
+      "review_key": "eeb657b2f63ac872",
+      "verdict": "equivalent",
+      "note": "modules/measurements/value-objects/body-weight.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "8679b714f4a66b2b",
+      "verdict": "equivalent",
+      "note": "modules/measurements/value-objects/daily-steps-day.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "a4795ab68a7283d1",
+      "verdict": "equivalent",
+      "note": "modules/measurements/value-objects/daily-steps-goal.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "bf4e9739a41dfcfe",
+      "verdict": "equivalent",
+      "note": "modules/measurements/value-objects/steps-count.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "1a5f151b166cbb37",
+      "verdict": "equivalent",
+      "note": "modules/measurements/value-objects/steps-source.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "0633bbbf030d09be",
+      "verdict": "equivalent",
+      "note": "modules/notifications/invariants/weekly-summary-schedule.ts - invariant is only evaluated via passes() (never enforce), so its message is never thrown or read"
+    },
+    {
+      "review_key": "bcd4a731415b91ac",
+      "verdict": "equivalent",
+      "note": "modules/plans/commands/PLAN_ARCHIVE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "e897b024fb0c7704",
+      "verdict": "equivalent",
+      "note": "modules/plans/commands/PLAN_CREATE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "c52140d674cb253d",
+      "verdict": "equivalent",
+      "note": "modules/plans/commands/PLAN_DESCRIPTION_SET_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "3344b13a676c11f6",
+      "verdict": "equivalent",
+      "note": "modules/plans/commands/PLAN_EDITING_ENABLE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "12133c75626720c1",
+      "verdict": "equivalent",
+      "note": "modules/plans/commands/PLAN_FINALIZE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "97765e2d3f0a03e9",
+      "verdict": "equivalent",
+      "note": "modules/plans/commands/PLAN_REMOVE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "abc067b69f12135c",
+      "verdict": "equivalent",
+      "note": "modules/plans/commands/PLAN_RENAME_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "da48a0a43b35b3a3",
+      "verdict": "equivalent",
+      "note": "modules/plans/commands/PLAN_RESTORE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "16ce8dcc1b36ba5b",
+      "verdict": "equivalent",
+      "note": "modules/plans/commands/PLAN_SECTION_COOLDOWN_SET_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "7920524fb51f5d45",
+      "verdict": "equivalent",
+      "note": "modules/plans/commands/PLAN_SECTION_CREATE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "3c6f6f023df50b9f",
+      "verdict": "equivalent",
+      "note": "modules/plans/commands/PLAN_SECTION_EXERCISE_INSTRUCTION_ADD_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "4b22d87eb3253ba3",
+      "verdict": "equivalent",
+      "note": "modules/plans/commands/PLAN_SECTION_EXERCISE_INSTRUCTION_MOVE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "b17ec189ac06afb5",
+      "verdict": "equivalent",
+      "note": "modules/plans/commands/PLAN_SECTION_EXERCISE_INSTRUCTION_REMOVE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "2d47c9cbf451ad2d",
+      "verdict": "equivalent",
+      "note": "modules/plans/commands/PLAN_SECTION_EXERCISE_INSTRUCTION_UPDATE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "ff2658ca09a9fce4",
+      "verdict": "equivalent",
+      "note": "modules/plans/commands/PLAN_SECTION_REMOVE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "ebd797dbd9aa1d2f",
+      "verdict": "equivalent",
+      "note": "modules/plans/commands/PLAN_SECTION_RENAME_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "6de40498c2196339",
+      "verdict": "equivalent",
+      "note": "modules/plans/commands/PLAN_SECTION_WARMUP_SET_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "6ef14bae7e4e7b6a",
+      "verdict": "equivalent",
+      "note": "modules/plans/invariants/plan-has-no-empty-sections.ts - length/count is never negative, so > 0 and != 0 are identical"
+    },
+    {
+      "review_key": "a119272c5b4bc4d5",
+      "verdict": "equivalent",
+      "note": "modules/plans/invariants/plan-has-sections.ts - length/count is never negative, so > 0 and != 0 are identical"
+    },
+    {
+      "review_key": "8c5c9247d2b861ac",
+      "verdict": "equivalent",
+      "note": "modules/plans/invariants/plan-limit-for-owner.ts - count is blocked at the limit by this very invariant so it can never exceed it, hence < and != are identical"
+    },
+    {
+      "review_key": "a5bcaaf8fc09c8dc",
+      "verdict": "equivalent",
+      "note": "modules/plans/invariants/plan-section-exercise-instruction-limit.ts - count is blocked at the limit by this very invariant so it can never exceed it, hence < and != are identical"
+    },
+    {
+      "review_key": "4f8925def107ec87",
+      "verdict": "equivalent",
+      "note": "modules/plans/invariants/plan-section-limit-for-plan.ts - count is blocked at the limit by this very invariant so it can never exceed it, hence < and != are identical"
+    },
+    {
+      "review_key": "36afc4fa2f8907cc",
+      "verdict": "equivalent",
+      "note": "modules/plans/services/plan-get-actions.ts - per-category exercise totals are counts and never negative, so > 0 and != 0 are identical"
+    },
+    {
+      "review_key": "2ede5d8adede6e59",
+      "verdict": "equivalent",
+      "note": "modules/plans/services/plan-get-exercise-instruction-actions.ts - the targeted item is always part of the list, so its length is never 0 and > 1 equals != 1"
+    },
+    {
+      "review_key": "54ce2ea546469a03",
+      "verdict": "equivalent",
+      "note": "modules/plans/value-objects/exercise-instruction-id.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "15e403adbe1001d3",
+      "verdict": "equivalent",
+      "note": "modules/plans/value-objects/exercise-instruction-position.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "9159858a33f660a2",
+      "verdict": "equivalent",
+      "note": "modules/plans/value-objects/plan-description.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "80d8350845d4c6cd",
+      "verdict": "equivalent",
+      "note": "modules/plans/value-objects/plan-id.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "c39408424e017cbf",
+      "verdict": "equivalent",
+      "note": "modules/plans/value-objects/plan-name.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "655975100ed0fd41",
+      "verdict": "equivalent",
+      "note": "modules/plans/value-objects/plan-section-cooldown.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "b25851250b1c1d1b",
+      "verdict": "equivalent",
+      "note": "modules/plans/value-objects/plan-section-id.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "b2827ad7a6eddb6d",
+      "verdict": "equivalent",
+      "note": "modules/plans/value-objects/plan-section-name.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "2e8d113dffcef8ef",
+      "verdict": "equivalent",
+      "note": "modules/plans/value-objects/plan-section-warmup.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "a762ee450053d8b2",
+      "verdict": "equivalent",
+      "note": "modules/plans/value-objects/reps-range.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "b3d0acec89f25123",
+      "verdict": "equivalent",
+      "note": "modules/plans/value-objects/rir-target.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "0e55a4067a882317",
+      "verdict": "equivalent",
+      "note": "modules/plans/value-objects/sets.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "c05348d33ba97d27",
+      "verdict": "equivalent",
+      "note": "modules/preferences/value-objects/weekly-summary.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "19b521e415e0aa83",
+      "verdict": "equivalent",
+      "note": "modules/preferences/value-objects/weekly-summary.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "d8b99ae8103fd168",
+      "verdict": "equivalent",
+      "note": "modules/statistics/value-objects/one-rep-max-estimate.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "c60106975f1c3845",
+      "verdict": "equivalent",
+      "note": "modules/workouts/commands/WORKOUT_COMPLETE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "9781a119bb09ee0e",
+      "verdict": "equivalent",
+      "note": "modules/workouts/commands/WORKOUT_CREATE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "5628cdeb003ab422",
+      "verdict": "equivalent",
+      "note": "modules/workouts/commands/WORKOUT_DISCARD_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "db8aa3a73122f249",
+      "verdict": "equivalent",
+      "note": "modules/workouts/commands/WORKOUT_EXERCISE_ADD_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "4d8e7d49f42dafd4",
+      "verdict": "equivalent",
+      "note": "modules/workouts/commands/WORKOUT_EXERCISE_MOVE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "dfd63489c5b7e9cb",
+      "verdict": "equivalent",
+      "note": "modules/workouts/commands/WORKOUT_EXERCISE_REMOVE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "99e7ef626eac4791",
+      "verdict": "equivalent",
+      "note": "modules/workouts/commands/WORKOUT_EXERCISE_SET_TARGET_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "8448443e2fb6fb7e",
+      "verdict": "equivalent",
+      "note": "modules/workouts/commands/WORKOUT_NOTE_SET_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "06934f154758d3ee",
+      "verdict": "equivalent",
+      "note": "modules/workouts/commands/WORKOUT_RESCHEDULE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "35b97b2d998ef78a",
+      "verdict": "equivalent",
+      "note": "modules/workouts/commands/WORKOUT_SET_CORRECT_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "6dbba5b6125cfb1e",
+      "verdict": "equivalent",
+      "note": "modules/workouts/commands/WORKOUT_SET_LOG_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "32d3207c8ecf2aba",
+      "verdict": "equivalent",
+      "note": "modules/workouts/commands/WORKOUT_SET_REMOVE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "fd536c91193c3b21",
+      "verdict": "equivalent",
+      "note": "modules/workouts/commands/WORKOUT_START_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
+    },
+    {
+      "review_key": "61390f27f46c3786",
+      "verdict": "equivalent",
+      "note": "modules/workouts/invariants/workout-draft-limit-for-owner.ts - count is blocked at the limit by this very invariant so it can never exceed it, hence < and != are identical"
+    },
+    {
+      "review_key": "9fac0668b1d08c46",
+      "verdict": "equivalent",
+      "note": "modules/workouts/invariants/workout-exercise-limit.ts - count is blocked at the limit by this very invariant so it can never exceed it, hence < and != are identical"
+    },
+    {
+      "review_key": "61de7134acbd92db",
+      "verdict": "equivalent",
+      "note": "modules/workouts/invariants/workout-has-exercises.ts - length/count is never negative, so > 0 and != 0 are identical"
+    },
+    {
+      "review_key": "98f05b99f042e8a3",
+      "verdict": "equivalent",
+      "note": "modules/workouts/invariants/workout-has-logged-sets.ts - length/count is never negative, so > 0 and != 0 are identical"
+    },
+    {
+      "review_key": "912981ee60f71d98",
+      "verdict": "equivalent",
+      "note": "modules/workouts/invariants/workout-in-progress-limit-for-owner.ts - count is blocked at the limit by this very invariant so it can never exceed it, hence < and != are identical"
+    },
+    {
+      "review_key": "17e7aef044dd7102",
+      "verdict": "equivalent",
+      "note": "modules/workouts/invariants/workout-retains-logged-sets.ts - removeSet requires an existing logged set, so count is never 0 and > 1 equals != 1"
+    },
+    {
+      "review_key": "e50820f5155b0c05",
+      "verdict": "equivalent",
+      "note": "modules/workouts/services/exercise-signal-window.ts - window is sliced to at most ExerciseSignalWindowSessions, so its length can never exceed it and < equals !="
+    },
+    {
+      "review_key": "703ccb6c8def439f",
+      "verdict": "equivalent",
+      "note": "modules/workouts/services/workout-get-exercise-actions.ts - the targeted item is always part of the list, so its length is never 0 and > 1 equals != 1"
+    },
+    {
+      "review_key": "f8a0f3095a87b16f",
+      "verdict": "equivalent",
+      "note": "modules/workouts/services/workout-progress.ts - length/count is never negative, so > 0 and != 0 are identical"
+    },
+    {
+      "review_key": "39cc2d4bd753d05e",
+      "verdict": "equivalent",
+      "note": "modules/workouts/value-objects/load.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "227fa71325c4f139",
+      "verdict": "equivalent",
+      "note": "modules/workouts/value-objects/logged-set-id.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "b901c0d5a0a188de",
+      "verdict": "equivalent",
+      "note": "modules/workouts/value-objects/reps.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "baf6ddec3a7675be",
+      "verdict": "equivalent",
+      "note": "modules/workouts/value-objects/rir.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "9f8b494cba42dce7",
+      "verdict": "equivalent",
+      "note": "modules/workouts/value-objects/set-number.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "941968da76dad7ce",
+      "verdict": "equivalent",
+      "note": "modules/workouts/value-objects/workout-exercise-description.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "0b170809bf1453b2",
+      "verdict": "equivalent",
+      "note": "modules/workouts/value-objects/workout-exercise-id.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "b69a0993de834df1",
+      "verdict": "equivalent",
+      "note": "modules/workouts/value-objects/workout-exercise-name.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "86770d28ffb83139",
+      "verdict": "equivalent",
+      "note": "modules/workouts/value-objects/workout-exercise-position.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "d5cce5a45888460d",
+      "verdict": "equivalent",
+      "note": "modules/workouts/value-objects/workout-id.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "21a4c32defcacaf0",
+      "verdict": "equivalent",
+      "note": "modules/workouts/value-objects/workout-note.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "7671dac1e8c9bf22",
+      "verdict": "equivalent",
+      "note": "modules/workouts/value-objects/workout-plan-name.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "59b073b6c2736f93",
+      "verdict": "equivalent",
+      "note": "modules/workouts/value-objects/workout-plan-section-cooldown.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "0e549d64422f49a8",
+      "verdict": "equivalent",
+      "note": "modules/workouts/value-objects/workout-plan-section-name.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "f0cd8b017de6cd1a",
+      "verdict": "equivalent",
+      "note": "modules/workouts/value-objects/workout-plan-section-warmup.ts - v.brand string is a type-level tag only, no runtime effect"
+    },
+    {
+      "review_key": "1130ae0d0537f62d",
+      "verdict": "equivalent",
+      "note": "modules/workouts/value-objects/workout-scheduled-for.ts - v.brand string is a type-level tag only, no runtime effect"
+    }
+  ]
+}
