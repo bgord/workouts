@@ -85,9 +85,32 @@ describe("ExercisePerformanceMetricsWeightedStrategy.records", () => {
       bestEstimate: v.parse(Statistics.VO.OneRepMaxEstimate, 100_000),
     };
 
-    const result = strategy.records([lightest, heaviest, mocks.calculatedExercisePerformance]);
+    const result = strategy.records([lightest, mocks.calculatedExercisePerformance, heaviest]);
 
     expect(result).toEqual({ peak: mocks.calculatedExercisePerformance, total: heaviest });
+  });
+
+  test("happy path - records first", () => {
+    const strategy = new Statistics.Services.ExercisePerformanceMetricsWeightedStrategy({
+      OneRepEstimator: new Statistics.Services.OneRepEstimatorEpley(),
+    });
+    const lightest = {
+      ...mocks.calculatedExercisePerformance,
+      workoutId: mocks.anotherWorkoutId,
+      volume: v.parse(tools.WeightGrams, 500_000),
+      bestEstimate: v.parse(Statistics.VO.OneRepMaxEstimate, 90_000),
+    };
+    const heaviest = {
+      ...mocks.calculatedExercisePerformance,
+      workoutId: mocks.anotherWorkoutId,
+      scheduledFor: mocks.anotherWorkoutScheduledFor,
+      volume: v.parse(tools.WeightGrams, 2_000_000),
+      bestEstimate: v.parse(Statistics.VO.OneRepMaxEstimate, 100_000),
+    };
+
+    const result = strategy.records([heaviest, lightest]);
+
+    expect(result).toEqual({ peak: heaviest, total: heaviest });
   });
 
   test("happy path - ties go to the earliest", () => {

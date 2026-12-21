@@ -77,9 +77,30 @@ describe("ExercisePerformanceMetricsBodyweightStrategy.records", () => {
       totalReps: tools.Int.positive(30),
     };
 
-    const result = strategy.records([lowest, highest, mocks.calculatedRepsExercisePerformance]);
+    const result = strategy.records([lowest, mocks.calculatedRepsExercisePerformance, highest]);
 
     expect(result).toEqual({ peak: mocks.calculatedRepsExercisePerformance, total: highest });
+  });
+
+  test("happy path - records first", () => {
+    const strategy = new Statistics.Services.ExercisePerformanceMetricsBodyweightStrategy();
+    const lowest = {
+      ...mocks.calculatedRepsExercisePerformance,
+      workoutId: mocks.anotherWorkoutId,
+      bestSet: { ...mocks.calculatedRepsExercisePerformance.bestSet, reps: v.parse(Workouts.VO.Reps, 5) },
+      totalReps: tools.Int.positive(10),
+    };
+    const highest = {
+      ...mocks.calculatedRepsExercisePerformance,
+      workoutId: mocks.anotherWorkoutId,
+      scheduledFor: mocks.anotherWorkoutScheduledFor,
+      bestSet: { ...mocks.calculatedRepsExercisePerformance.bestSet, reps: v.parse(Workouts.VO.Reps, 10) },
+      totalReps: tools.Int.positive(30),
+    };
+
+    const result = strategy.records([highest, lowest]);
+
+    expect(result).toEqual({ peak: highest, total: highest });
   });
 
   test("happy path - ties go to the earliest", () => {
