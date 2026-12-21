@@ -36,15 +36,15 @@ class GetWorkoutDashboardQueryDrizzle implements Workouts.Queries.GetWorkoutDash
       ).toIsoId(),
     );
 
-    const [inProgress, nextUp, lastCompleted, month, year, total] = await Promise.all([
-      db.query.workouts.findFirst({
+    const { inProgress, nextUp, lastCompleted, month, year, total } = await Promise.allKeyed({
+      inProgress: db.query.workouts.findFirst({
         columns,
         where: and(
           eq(Schema.workouts.userId, userId),
           eq(Schema.workouts.status, Workouts.VO.WorkoutStatusEnum.in_progress),
         ),
       }),
-      db.query.workouts.findFirst({
+      nextUp: db.query.workouts.findFirst({
         columns,
         where: and(
           eq(Schema.workouts.userId, userId),
@@ -52,7 +52,7 @@ class GetWorkoutDashboardQueryDrizzle implements Workouts.Queries.GetWorkoutDash
         ),
         orderBy: [asc(Schema.workouts.scheduledFor), asc(Schema.workouts.createdAt)],
       }),
-      db.query.workouts.findFirst({
+      lastCompleted: db.query.workouts.findFirst({
         columns,
         where: and(
           eq(Schema.workouts.userId, userId),
@@ -60,7 +60,7 @@ class GetWorkoutDashboardQueryDrizzle implements Workouts.Queries.GetWorkoutDash
         ),
         orderBy: desc(Schema.workouts.scheduledFor),
       }),
-      db.$count(
+      month: db.$count(
         Schema.workouts,
         and(
           eq(Schema.workouts.userId, userId),
@@ -68,7 +68,7 @@ class GetWorkoutDashboardQueryDrizzle implements Workouts.Queries.GetWorkoutDash
           gte(Schema.workouts.scheduledFor, monthStart),
         ),
       ),
-      db.$count(
+      year: db.$count(
         Schema.workouts,
         and(
           eq(Schema.workouts.userId, userId),
@@ -76,14 +76,14 @@ class GetWorkoutDashboardQueryDrizzle implements Workouts.Queries.GetWorkoutDash
           gte(Schema.workouts.scheduledFor, yearStart),
         ),
       ),
-      db.$count(
+      total: db.$count(
         Schema.workouts,
         and(
           eq(Schema.workouts.userId, userId),
           eq(Schema.workouts.status, Workouts.VO.WorkoutStatusEnum.completed),
         ),
       ),
-    ]);
+    });
 
     return {
       inProgress: inProgress ?? null,

@@ -40,8 +40,8 @@ class ListWorkoutsQueryDrizzle implements Workouts.Queries.ListWorkouts {
       config.section ? sql`${Schema.workouts.planSectionId} = ${config.section}` : undefined,
     );
 
-    const [workouts, matching, plan, drafts, sections] = await Promise.all([
-      db.query.workouts.findMany({
+    const { workouts, matching, plan, drafts, sections } = await Promise.allKeyed({
+      workouts: db.query.workouts.findMany({
         columns: {
           id: true,
           planId: true,
@@ -63,10 +63,10 @@ class ListWorkoutsQueryDrizzle implements Workouts.Queries.ListWorkouts {
         orderBy: [desc(Schema.workouts.scheduledFor), desc(Schema.workouts.id)],
         limit: bg.Page.take(config.limit),
       }),
-      db.$count(Schema.workouts, where),
-      GetFinalizedPlanForOwnerQuery.execute(userId),
-      GetWorkoutStatusForOwnerCountQuery.execute(userId, Workouts.VO.WorkoutStatusEnum.draft),
-      db
+      matching: db.$count(Schema.workouts, where),
+      plan: GetFinalizedPlanForOwnerQuery.execute(userId),
+      drafts: GetWorkoutStatusForOwnerCountQuery.execute(userId, Workouts.VO.WorkoutStatusEnum.draft),
+      sections: db
         .select({
           id: Schema.workouts.planSectionId,
           name: Schema.workouts.planSectionName,
@@ -76,7 +76,7 @@ class ListWorkoutsQueryDrizzle implements Workouts.Queries.ListWorkouts {
         .where(period)
         .groupBy(Schema.workouts.planSectionId)
         .orderBy(desc(max(Schema.workouts.createdAt))),
-    ]);
+    });
 
     return {
       data: bg.Page.of(workouts, config.limit, (workout) => ({
