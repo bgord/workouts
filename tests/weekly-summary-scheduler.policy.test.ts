@@ -62,6 +62,19 @@ describe("WeeklySummaryScheduler", async () => {
     });
   });
 
+  test("subscriptions", async () => {
+    using eventBusOn = spyOn(di.Tools.EventBus, "on").mockImplementation(() => {});
+
+    new Notifications.Policies.WeeklySummaryScheduler({
+      ...di.Tools,
+      ...di.Adapters.System,
+      JobDispatcher: di.Tools.JobDispatcher,
+      UserDirectoryOHQ: di.Adapters.Auth.UserDirectoryOHQ,
+    });
+
+    expect(eventBusOn).toHaveBeenCalledWith("HOUR_HAS_PASSED_EVENT", expect.any(Function));
+  });
+
   test("onHourHasPassedEvent - one job per user", async () => {
     using enqueue = spyOn(di.Tools.JobDispatcher, "enqueue");
     using _ = spyOn(di.Adapters.Auth.UserDirectoryOHQ, "listActiveUserIds").mockResolvedValue([
