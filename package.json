@@ -27,7 +27,7 @@
     "csv-parse": "7.0.3",
     "drizzle-orm": "0.45.4",
     "lucide-react": "1.94.0",
-    "nodemailer": "10.6.1",
+    "nodemailer": "10.6.7",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
