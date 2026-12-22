@@ -36,6 +36,7 @@ describe("ExerciseGetActions", () => {
         mocks.exerciseCategory,
         mocks.anotherExerciseCategory,
         mocks.exerciseCategory,
+        mocks.anotherExerciseCategory,
       ],
       assignableCategories: [],
     });

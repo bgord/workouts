@@ -15,7 +15,13 @@ describe("PlanGetSectionActions", () => {
   test("draft - exercise instruction limit", () => {
     const actions = new Plans.Services.PlanGetSectionActions({
       status: Plans.VO.PlanStatusEnum.draft,
-      section: mocks.planSectionAtInstructionLimit,
+      section: {
+        ...mocks.planSectionAtInstructionLimit,
+        exerciseInstructions: [
+          ...mocks.planSectionAtInstructionLimit.exerciseInstructions,
+          ...mocks.planSection.exerciseInstructions,
+        ],
+      },
     });
 
     expect(actions.calculate()).toEqual({

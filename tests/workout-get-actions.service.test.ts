@@ -69,7 +69,7 @@ describe("WorkoutGetActions", () => {
     const actions = new Workouts.Services.WorkoutGetActions({
       status: Workouts.VO.WorkoutStatusEnum.draft,
       exercises: [mocks.workoutExercise],
-      inProgressCount: tools.Int.nonNegative(1),
+      inProgressCount: tools.Int.nonNegative(2),
     });
 
     expect(actions.calculate().start).toEqual({
@@ -96,7 +96,7 @@ describe("WorkoutGetActions", () => {
   test("draft - exercise limit", () => {
     const actions = new Workouts.Services.WorkoutGetActions({
       status: Workouts.VO.WorkoutStatusEnum.draft,
-      exercises: mocks.workoutExercisesAtLimit,
+      exercises: [...mocks.workoutExercisesAtLimit, mocks.workoutExercise],
       inProgressCount: tools.Int.nonNegative(0),
     });
 

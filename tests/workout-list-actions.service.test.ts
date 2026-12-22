@@ -27,7 +27,7 @@ describe("WorkoutListActions", () => {
   test("draft limit for owner", () => {
     const actions = new Workouts.Services.WorkoutListActions({
       plan: mocks.planSummary,
-      draftCount: tools.Int.nonNegative(4),
+      draftCount: tools.Int.nonNegative(5),
     });
 
     expect(actions.calculate()).toEqual({

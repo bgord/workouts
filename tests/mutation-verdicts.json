@@ -57,44 +57,14 @@
       "note": "modules/exercises/commands/EXERCISE_UPDATE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
     },
     {
-      "review_key": "72b33756b488b6bf",
-      "verdict": "equivalent",
-      "note": "modules/exercises/invariants/exercise-category-limit.ts - count is blocked at the limit by this very invariant so it can never exceed it, hence < and != are identical"
-    },
-    {
       "review_key": "ac0d87ac73fca6b2",
       "verdict": "equivalent",
       "note": "modules/exercises/services/exercise-get-actions.ts - length/count is never negative, so > 0 and != 0 are identical"
     },
     {
-      "review_key": "fc0deb9f39c14e21",
-      "verdict": "equivalent",
-      "note": "modules/exercises/value-objects/exercise-category-id.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "56cf4139f4baad73",
-      "verdict": "equivalent",
-      "note": "modules/exercises/value-objects/exercise-category-name.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "ea31daf432e6564e",
-      "verdict": "equivalent",
-      "note": "modules/exercises/value-objects/exercise-description.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "cdb499aad93849f7",
-      "verdict": "equivalent",
-      "note": "modules/exercises/value-objects/exercise-id.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
       "review_key": "36bf375b56c4b916",
       "verdict": "equivalent",
       "note": "modules/exercises/value-objects/exercise-load-step-applicability.ts - applicable lists hold 5 and 1 options, never 0, so > 1 and != 1 are identical"
-    },
-    {
-      "review_key": "4944ee4e4e3f4a18",
-      "verdict": "equivalent",
-      "note": "modules/exercises/value-objects/exercise-name.ts - v.brand string is a type-level tag only, no runtime effect"
     },
     {
       "review_key": "4ae197e589fc15d6",
@@ -207,74 +177,9 @@
       "note": "modules/measurements/value-objects/body-part-circumference.ts - > 0 vs != 0 on a value already constrained to be non-negative by the preceding pipe step, so identical"
     },
     {
-      "review_key": "536f5da660fd33cf",
-      "verdict": "equivalent",
-      "note": "modules/measurements/value-objects/body-part-circumference.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "e4115c383ec579f0",
-      "verdict": "equivalent",
-      "note": "modules/measurements/value-objects/body-part-description.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "0319556cc4978d5e",
-      "verdict": "equivalent",
-      "note": "modules/measurements/value-objects/body-part-id.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "62dcfe134ea6da99",
-      "verdict": "equivalent",
-      "note": "modules/measurements/value-objects/body-part-measured-on.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "0ac71a8dc212e95e",
-      "verdict": "equivalent",
-      "note": "modules/measurements/value-objects/body-part-measurement-id.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "2dd14eec6ef9cfe6",
-      "verdict": "equivalent",
-      "note": "modules/measurements/value-objects/body-part-name.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "205d5d4d1dff6e94",
-      "verdict": "equivalent",
-      "note": "modules/measurements/value-objects/body-weight-measured-on.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "0f70d428753adce4",
-      "verdict": "equivalent",
-      "note": "modules/measurements/value-objects/body-weight-measurement-id.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
       "review_key": "c49eb46c28b26569",
       "verdict": "equivalent",
       "note": "modules/measurements/value-objects/body-weight.ts - > 0 vs != 0 on a value already constrained to be non-negative by the preceding pipe step, so identical"
-    },
-    {
-      "review_key": "eeb657b2f63ac872",
-      "verdict": "equivalent",
-      "note": "modules/measurements/value-objects/body-weight.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "8679b714f4a66b2b",
-      "verdict": "equivalent",
-      "note": "modules/measurements/value-objects/daily-steps-day.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "a4795ab68a7283d1",
-      "verdict": "equivalent",
-      "note": "modules/measurements/value-objects/daily-steps-goal.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "bf4e9739a41dfcfe",
-      "verdict": "equivalent",
-      "note": "modules/measurements/value-objects/steps-count.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "1a5f151b166cbb37",
-      "verdict": "equivalent",
-      "note": "modules/measurements/value-objects/steps-source.ts - v.brand string is a type-level tag only, no runtime effect"
     },
     {
       "review_key": "0633bbbf030d09be",
@@ -377,21 +282,6 @@
       "note": "modules/plans/invariants/plan-has-sections.ts - length/count is never negative, so > 0 and != 0 are identical"
     },
     {
-      "review_key": "8c5c9247d2b861ac",
-      "verdict": "equivalent",
-      "note": "modules/plans/invariants/plan-limit-for-owner.ts - count is blocked at the limit by this very invariant so it can never exceed it, hence < and != are identical"
-    },
-    {
-      "review_key": "a5bcaaf8fc09c8dc",
-      "verdict": "equivalent",
-      "note": "modules/plans/invariants/plan-section-exercise-instruction-limit.ts - count is blocked at the limit by this very invariant so it can never exceed it, hence < and != are identical"
-    },
-    {
-      "review_key": "4f8925def107ec87",
-      "verdict": "equivalent",
-      "note": "modules/plans/invariants/plan-section-limit-for-plan.ts - count is blocked at the limit by this very invariant so it can never exceed it, hence < and != are identical"
-    },
-    {
       "review_key": "36afc4fa2f8907cc",
       "verdict": "equivalent",
       "note": "modules/plans/services/plan-get-actions.ts - per-category exercise totals are counts and never negative, so > 0 and != 0 are identical"
@@ -400,81 +290,6 @@
       "review_key": "2ede5d8adede6e59",
       "verdict": "equivalent",
       "note": "modules/plans/services/plan-get-exercise-instruction-actions.ts - the targeted item is always part of the list, so its length is never 0 and > 1 equals != 1"
-    },
-    {
-      "review_key": "54ce2ea546469a03",
-      "verdict": "equivalent",
-      "note": "modules/plans/value-objects/exercise-instruction-id.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "15e403adbe1001d3",
-      "verdict": "equivalent",
-      "note": "modules/plans/value-objects/exercise-instruction-position.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "9159858a33f660a2",
-      "verdict": "equivalent",
-      "note": "modules/plans/value-objects/plan-description.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "80d8350845d4c6cd",
-      "verdict": "equivalent",
-      "note": "modules/plans/value-objects/plan-id.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "c39408424e017cbf",
-      "verdict": "equivalent",
-      "note": "modules/plans/value-objects/plan-name.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "655975100ed0fd41",
-      "verdict": "equivalent",
-      "note": "modules/plans/value-objects/plan-section-cooldown.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "b25851250b1c1d1b",
-      "verdict": "equivalent",
-      "note": "modules/plans/value-objects/plan-section-id.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "b2827ad7a6eddb6d",
-      "verdict": "equivalent",
-      "note": "modules/plans/value-objects/plan-section-name.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "2e8d113dffcef8ef",
-      "verdict": "equivalent",
-      "note": "modules/plans/value-objects/plan-section-warmup.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "a762ee450053d8b2",
-      "verdict": "equivalent",
-      "note": "modules/plans/value-objects/reps-range.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "b3d0acec89f25123",
-      "verdict": "equivalent",
-      "note": "modules/plans/value-objects/rir-target.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "0e55a4067a882317",
-      "verdict": "equivalent",
-      "note": "modules/plans/value-objects/sets.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "c05348d33ba97d27",
-      "verdict": "equivalent",
-      "note": "modules/preferences/value-objects/weekly-summary.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "19b521e415e0aa83",
-      "verdict": "equivalent",
-      "note": "modules/preferences/value-objects/weekly-summary.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "d8b99ae8103fd168",
-      "verdict": "equivalent",
-      "note": "modules/statistics/value-objects/one-rep-max-estimate.ts - v.brand string is a type-level tag only, no runtime effect"
     },
     {
       "review_key": "c60106975f1c3845",
@@ -542,16 +357,6 @@
       "note": "modules/workouts/commands/WORKOUT_START_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
     },
     {
-      "review_key": "61390f27f46c3786",
-      "verdict": "equivalent",
-      "note": "modules/workouts/invariants/workout-draft-limit-for-owner.ts - count is blocked at the limit by this very invariant so it can never exceed it, hence < and != are identical"
-    },
-    {
-      "review_key": "9fac0668b1d08c46",
-      "verdict": "equivalent",
-      "note": "modules/workouts/invariants/workout-exercise-limit.ts - count is blocked at the limit by this very invariant so it can never exceed it, hence < and != are identical"
-    },
-    {
       "review_key": "61de7134acbd92db",
       "verdict": "equivalent",
       "note": "modules/workouts/invariants/workout-has-exercises.ts - length/count is never negative, so > 0 and != 0 are identical"
@@ -560,11 +365,6 @@
       "review_key": "98f05b99f042e8a3",
       "verdict": "equivalent",
       "note": "modules/workouts/invariants/workout-has-logged-sets.ts - length/count is never negative, so > 0 and != 0 are identical"
-    },
-    {
-      "review_key": "912981ee60f71d98",
-      "verdict": "equivalent",
-      "note": "modules/workouts/invariants/workout-in-progress-limit-for-owner.ts - count is blocked at the limit by this very invariant so it can never exceed it, hence < and != are identical"
     },
     {
       "review_key": "17e7aef044dd7102",
@@ -585,86 +385,6 @@
       "review_key": "f8a0f3095a87b16f",
       "verdict": "equivalent",
       "note": "modules/workouts/services/workout-progress.ts - length/count is never negative, so > 0 and != 0 are identical"
-    },
-    {
-      "review_key": "39cc2d4bd753d05e",
-      "verdict": "equivalent",
-      "note": "modules/workouts/value-objects/load.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "227fa71325c4f139",
-      "verdict": "equivalent",
-      "note": "modules/workouts/value-objects/logged-set-id.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "b901c0d5a0a188de",
-      "verdict": "equivalent",
-      "note": "modules/workouts/value-objects/reps.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "baf6ddec3a7675be",
-      "verdict": "equivalent",
-      "note": "modules/workouts/value-objects/rir.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "9f8b494cba42dce7",
-      "verdict": "equivalent",
-      "note": "modules/workouts/value-objects/set-number.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "941968da76dad7ce",
-      "verdict": "equivalent",
-      "note": "modules/workouts/value-objects/workout-exercise-description.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "0b170809bf1453b2",
-      "verdict": "equivalent",
-      "note": "modules/workouts/value-objects/workout-exercise-id.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "b69a0993de834df1",
-      "verdict": "equivalent",
-      "note": "modules/workouts/value-objects/workout-exercise-name.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "86770d28ffb83139",
-      "verdict": "equivalent",
-      "note": "modules/workouts/value-objects/workout-exercise-position.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "d5cce5a45888460d",
-      "verdict": "equivalent",
-      "note": "modules/workouts/value-objects/workout-id.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "21a4c32defcacaf0",
-      "verdict": "equivalent",
-      "note": "modules/workouts/value-objects/workout-note.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "7671dac1e8c9bf22",
-      "verdict": "equivalent",
-      "note": "modules/workouts/value-objects/workout-plan-name.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "59b073b6c2736f93",
-      "verdict": "equivalent",
-      "note": "modules/workouts/value-objects/workout-plan-section-cooldown.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "0e549d64422f49a8",
-      "verdict": "equivalent",
-      "note": "modules/workouts/value-objects/workout-plan-section-name.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "f0cd8b017de6cd1a",
-      "verdict": "equivalent",
-      "note": "modules/workouts/value-objects/workout-plan-section-warmup.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "1130ae0d0537f62d",
-      "verdict": "equivalent",
-      "note": "modules/workouts/value-objects/workout-scheduled-for.ts - v.brand string is a type-level tag only, no runtime effect"
     }
   ]
 }

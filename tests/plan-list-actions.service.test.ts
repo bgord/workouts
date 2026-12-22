@@ -11,7 +11,7 @@ describe("PlanListActions", () => {
   });
 
   test("active plan limit reached", () => {
-    const actions = new Plans.Services.PlanListActions({ activeCount: tools.Int.nonNegative(1) });
+    const actions = new Plans.Services.PlanListActions({ activeCount: tools.Int.nonNegative(2) });
 
     expect(actions.calculate()).toEqual({
       create: { available: true, enabled: false, hints: ["plan.limit.for.owner"] },

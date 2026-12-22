@@ -62,7 +62,7 @@ describe("PlanGetActions", () => {
   test("draft - section limit", () => {
     const actions = new Plans.Services.PlanGetActions({
       status: Plans.VO.PlanStatusEnum.draft,
-      sections: mocks.planSectionsAtLimit,
+      sections: [...mocks.planSectionsAtLimit, mocks.planSection],
       activeCount: tools.Int.nonNegative(0),
       coverage: mocks.planCategoryCoverage,
     });
