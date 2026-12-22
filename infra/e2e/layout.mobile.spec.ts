@@ -241,6 +241,21 @@ test.describe("Mobile - active", () => {
     await expect(dialog).toBeHidden();
   });
 
+  test("fits the complete dialog on the screen", async ({ page }) => {
+    const dialog = page.getByRole("dialog", { name: "Complete workout" });
+
+    await page.goto(`/workouts/${fixtures.active.workout.id}`);
+
+    await page.getByRole("button", { name: "Complete" }).tap();
+
+    await expect(dialog.getByRole("button", { name: "Complete", exact: true })).toBeInViewport();
+    await expect(dialog.getByRole("button", { name: "Cancel", exact: true })).toBeInViewport();
+
+    await dialog.getByRole("button", { name: "Cancel", exact: true }).tap();
+
+    await expect(dialog).toBeHidden();
+  });
+
   test("fits the discard dialog on the screen", async ({ page }) => {
     const dialog = page.getByRole("dialog", { name: "Discard workout" });
 

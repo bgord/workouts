@@ -474,6 +474,10 @@ test.describe("Workouts - athlete-mutation", () => {
       .click();
     await page.keyboard.press("Escape");
     await page.getByRole("button", { name: "Complete" }).click();
+    await page
+      .getByRole("dialog", { name: "Complete workout" })
+      .getByRole("button", { name: "Complete", exact: true })
+      .click();
 
     await expect(page.getByRole("img", { name: "Completed" })).toBeVisible();
   });
@@ -1021,6 +1025,10 @@ test.describe("Workouts - active-mutation", () => {
     await page.goto(`/workouts/${fixtures.activeMutation.workout.id}`);
 
     await page.getByRole("button", { name: "Complete" }).click();
+    await page
+      .getByRole("dialog", { name: "Complete workout" })
+      .getByRole("button", { name: "Complete", exact: true })
+      .click();
 
     await expect(page.getByRole("img", { name: "Completed" })).toBeVisible();
   });
@@ -1164,6 +1172,10 @@ test.describe("Workouts - hanger", () => {
   test("copies the completed bodyweight workout", async ({ page }) => {
     await page.goto(`/workouts/${fixtures.hanger.scheduledWorkout.id}`);
     await page.getByRole("button", { name: "Complete" }).click();
+    await page
+      .getByRole("dialog", { name: "Complete workout" })
+      .getByRole("button", { name: "Complete", exact: true })
+      .click();
 
     await page.getByRole("button", { name: "More actions" }).click();
     await page.getByRole("menuitem", { name: "Copy workout" }).click();

@@ -942,11 +942,33 @@ test.describe("Workout - active", () => {
     await expect(row.getByRole("button", { name: "Remove set 4" })).toBeVisible();
   });
 
+  test("keeps the workout in progress when completing is cancelled", async ({ page }) => {
+    const dialog = page.getByRole("dialog", { name: "Complete workout" });
+
+    await page.goto(`/workouts/${fixtures.active.workout.id}`);
+
+    await page.getByRole("button", { name: "Complete" }).click();
+
+    await expect(dialog).toBeVisible();
+
+    await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
+
+    await expect(dialog).toBeHidden();
+
+    await page.reload();
+
+    await expect(page.getByText("In progress", { exact: true })).toBeVisible();
+  });
+
   test("shows the error when completing the workout fails", async ({ page }) => {
     await page.route("**/api/workouts/*/complete", (route) => route.fulfill({ status: 500 }));
     await page.goto(`/workouts/${fixtures.active.workout.id}`);
 
     await page.getByRole("button", { name: "Complete" }).click();
+    await page
+      .getByRole("dialog", { name: "Complete workout" })
+      .getByRole("button", { name: "Complete", exact: true })
+      .click();
 
     await expect(page.getByText("Could not complete the workout")).toBeVisible();
 

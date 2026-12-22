@@ -140,6 +140,10 @@ test.describe("Mobile - pocket", () => {
     await page.goto(`/workouts/${fixtures.pocket.scheduledWorkout.id}`);
 
     await page.getByRole("button", { name: "Complete" }).tap();
+    await page
+      .getByRole("dialog", { name: "Complete workout" })
+      .getByRole("button", { name: "Complete", exact: true })
+      .tap();
 
     await expect(page.getByRole("img", { name: "Completed" })).toBeVisible();
 

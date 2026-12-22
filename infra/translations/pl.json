@@ -456,6 +456,8 @@
   "workout.has.logged.sets": "Najpierw zapisz choć jedną serię",
   "workout.complete.cta": "Zakończ",
   "workout.complete.error": "Nie udało się zakończyć treningu",
+  "workout.complete.header": "Zakończ trening",
+  "workout.complete.info": "Zakończenie {{name}} blokuje zapisywanie nowych serii. Zapisane serie nadal można poprawić.",
   "workout.cooldown.label": "Schłodzenie",
   "workout.cooldown.toggle": "Pokaż lub ukryj schłodzenie",
   "workout.copy.cta": "Kopiuj trening",

@@ -9,6 +9,8 @@ export function WorkoutComplete() {
   const router = useRouter();
   const { workout } = workoutRoute.useLoaderData();
 
+  const workoutComplete = bg.useToggle({ name: "workout-complete" });
+
   const mutation = bg.useMutation({
     perform: () =>
       fetch(`/api/workouts/${workout.data.id}/complete`, {
@@ -16,36 +18,53 @@ export function WorkoutComplete() {
         credentials: "include",
         headers: bg.WeakETag.fromRevision(workout.data.revision),
       }),
-    onSuccess: () => router.invalidate({ filter: (match) => match.routeId === workoutRoute.id, sync: true }),
+    onSuccess: async () => {
+      workoutComplete.disable();
+      await router.invalidate({ filter: (match) => match.routeId === workoutRoute.id, sync: true });
+    },
   });
 
   if (!workout.actions.complete.available) return null;
 
+  const name = t("workout.title", { plan: workout.data.planName, section: workout.data.planSectionName });
+
   return (
-    <form
-      aria-busy={mutation.isLoading}
-      data-md-basis="0"
-      data-md-grow="1"
-      data-stack="y"
-      onSubmit={mutation.handleSubmit}
-      {...ui.Gap.cluster}
-    >
+    <div data-md-basis="0" data-md-grow="1" data-stack="y">
       <button
+        aria-haspopup="dialog"
         className="c-button"
         data-variant="secondary"
-        disabled={!workout.actions.complete.enabled || mutation.isLoading}
-        type="submit"
+        disabled={!workout.actions.complete.enabled}
+        onClick={workoutComplete.enable}
+        type="button"
         {...ui.describedByHint(workout.actions.complete, "workout-complete-hint")}
       >
         <Check data-size="sm" />
         {t("workout.complete.cta")}
       </button>
 
-      {mutation.isError && (
-        <output aria-live="assertive" data-tone="danger">
-          {t("workout.complete.error")}
-        </output>
-      )}
-    </form>
+      <ui.Dialog {...workoutComplete}>
+        <ui.DialogHeader>{t("workout.complete.header")}</ui.DialogHeader>
+
+        <ui.DialogBody>
+          <ui.DialogInfo>{t("workout.complete.info", { name })}</ui.DialogInfo>
+        </ui.DialogBody>
+
+        <form
+          aria-busy={mutation.isLoading}
+          data-stack="y"
+          onSubmit={mutation.handleSubmit}
+          {...ui.Gap.stack}
+        >
+          {mutation.isError && <ui.DialogError>{t("workout.complete.error")}</ui.DialogError>}
+
+          <ui.DialogFooter disabled={mutation.isLoading} onCancel={workoutComplete.disable}>
+            <button className="c-button" data-variant="primary" disabled={mutation.isLoading} type="submit">
+              {t("workout.complete.cta")}
+            </button>
+          </ui.DialogFooter>
+        </form>
+      </ui.Dialog>
+    </div>
   );
 }

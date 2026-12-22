@@ -456,6 +456,8 @@
   "workout.has.logged.sets": "Log at least one set first",
   "workout.complete.cta": "Complete",
   "workout.complete.error": "Could not complete the workout",
+  "workout.complete.header": "Complete workout",
+  "workout.complete.info": "Completing {{name}} ends logging. Logged sets can still be corrected.",
   "workout.cooldown.label": "Cool-down",
   "workout.cooldown.toggle": "Toggle cool-down",
   "workout.copy.cta": "Copy workout",
