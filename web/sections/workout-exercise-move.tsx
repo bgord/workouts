@@ -37,6 +37,8 @@ export function WorkoutExerciseMove(props: {
   const busy = up.isLoading || down.isLoading;
   const moveUp = props.exercise.actions.moveUp;
   const moveDown = props.exercise.actions.moveDown;
+  const downHint = ui.hintOf(moveDown);
+  const upHint = ui.hintOf(moveUp);
 
   return (
     <div data-cross="center" data-shrink="0" data-stack="y">
@@ -46,9 +48,7 @@ export function WorkoutExerciseMove(props: {
         disabled={!moveUp.enabled || busy}
         onClick={() => up.mutate()}
         title={
-          moveUp.hints[0]
-            ? t(moveUp.hints[0])
-            : t("workout.exercise.move.up.title", { name: props.exercise.exerciseName })
+          upHint ? t(upHint) : t("workout.exercise.move.up.title", { name: props.exercise.exerciseName })
         }
         {...bg.Rhythm().times(2).style.height}
       >
@@ -63,8 +63,8 @@ export function WorkoutExerciseMove(props: {
         disabled={!moveDown.enabled || busy}
         onClick={() => down.mutate()}
         title={
-          moveDown.hints[0]
-            ? t(moveDown.hints[0])
+          downHint
+            ? t(downHint)
             : t("workout.exercise.move.down.title", { name: props.exercise.exerciseName })
         }
         {...bg.Rhythm().times(2).style.height}

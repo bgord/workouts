@@ -611,6 +611,7 @@ modules/
     │   ├── workout-plan-section-ready.ts
     │   ├── workout-retains-logged-sets.ts
     │   ├── workout-scheduled-for-has-changed.ts
+    │   ├── workout-scheduled-for-is-not-in-future.ts
     │   └── workout-scheduled-for-is-within-horizon.ts
     ├── open-host-queries
     ├── ports

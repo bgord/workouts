@@ -95,7 +95,10 @@ function PlanHistoryRow(props: PlanHistoryEntry & { first: boolean }) {
 
   const { planName, sectionName, exerciseName, prescription, position, text } = props.details;
 
-  const key = text === null ? `plan.history.${props.name}.cleared` : `plan.history.${props.name}`;
+  const key: bg.TranslationsKeyType =
+    text === null
+      ? (`plan.history.${props.name}.cleared` as bg.TranslationsKeyType)
+      : `plan.history.${props.name}`;
 
   const value = prescription
     ? [

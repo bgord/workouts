@@ -89,7 +89,7 @@ function RepsHistoryRowMetrics(props: {
 }
 
 export const ExerciseStatisticsBodyweight = {
-  recordLabel: "statistics.exercise.max_reps",
+  recordLabel: "statistics.exercise.max_reps" as const,
   Tiles: RepsTiles,
   progress: {
     Label: RepsProgressLabel,

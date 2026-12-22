@@ -130,7 +130,7 @@ function LoadHistorySetExtra(props: { set: WeightedExercisePerformanceStatistics
 }
 
 export const ExerciseStatisticsWeighted = {
-  recordLabel: "statistics.exercise.one_rep_max_estimate",
+  recordLabel: "statistics.exercise.one_rep_max_estimate" as const,
   Tiles: LoadTiles,
   progress: {
     Label: LoadProgressLabel,

@@ -3,10 +3,14 @@ import * as bg from "@bgord/ui";
 import { Info } from "../icons";
 import { Gap } from "./gap";
 
+export function hintOf(action: Pick<ActionState, "hints">) {
+  return action.hints[0] as bg.TranslationsKeyType | undefined;
+}
+
 export function ActionHint(props: ActionState & React.JSX.IntrinsicElements["small"] & { icon?: boolean }) {
   const { hints, available, enabled, icon = true, ...rest } = props;
   const t = bg.useTranslations();
-  const hint = hints[0];
+  const hint = hintOf({ hints });
 
   if (!hint) return null;
 

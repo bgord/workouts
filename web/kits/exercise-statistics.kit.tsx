@@ -6,7 +6,7 @@ import { ExerciseStatisticsBodyweight } from "./exercise-statistics-bodyweight.k
 import { ExerciseStatisticsWeighted } from "./exercise-statistics-weighted.kit";
 
 type ExerciseStatisticsKitStrategy<P extends ExercisePerformanceStatistics> = {
-  recordLabel: string;
+  recordLabel: bg.TranslationsKeyType;
   Tiles(props: { records: ExerciseRecords<P> }): React.ReactNode;
   progress: {
     Label(): React.ReactNode;

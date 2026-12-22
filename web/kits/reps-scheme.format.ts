@@ -1,10 +1,11 @@
+import type * as bg from "@bgord/ui";
 import type { RepsRangeType } from "../../modules/plans/value-objects/reps-range";
 import { RepsSchemeOptions } from "../../modules/plans/value-objects/reps-scheme-options";
 
 type RepsSchemeFormatStrategy = {
   prescription: (reps: Pick<RepsRangeType, "min" | "max">) => string;
   target: (reps: number) => string;
-  targetField: { label: string; unit: string | undefined };
+  targetField: { label: bg.TranslationsKeyType; unit: string | undefined };
 };
 
 export const RepsSchemeFormat = {

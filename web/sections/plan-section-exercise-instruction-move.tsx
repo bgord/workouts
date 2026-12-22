@@ -41,6 +41,8 @@ export function PlanSectionExerciseInstructionMove(props: {
   const busy = up.isLoading || down.isLoading;
   const moveUp = props.exerciseInstruction.actions.moveUp;
   const moveDown = props.exerciseInstruction.actions.moveDown;
+  const downHint = ui.hintOf(moveDown);
+  const upHint = ui.hintOf(moveUp);
 
   return (
     <div data-cross="center" data-shrink="0" data-stack="y">
@@ -52,8 +54,8 @@ export function PlanSectionExerciseInstructionMove(props: {
         disabled={!moveUp.enabled || busy}
         onClick={() => up.mutate()}
         title={
-          moveUp.hints[0]
-            ? t(moveUp.hints[0])
+          upHint
+            ? t(upHint)
             : t("plan.section.exercise.move.up.title", { name: props.exerciseInstruction.exercise.name })
         }
         {...bg.Rhythm().times(2).style.height}
@@ -71,8 +73,8 @@ export function PlanSectionExerciseInstructionMove(props: {
         disabled={!moveDown.enabled || busy}
         onClick={() => down.mutate()}
         title={
-          moveDown.hints[0]
-            ? t(moveDown.hints[0])
+          downHint
+            ? t(downHint)
             : t("plan.section.exercise.move.down.title", { name: props.exerciseInstruction.exercise.name })
         }
         {...bg.Rhythm().times(2).style.height}
