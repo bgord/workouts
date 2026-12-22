@@ -13,6 +13,7 @@ type Dependencies = {
   Clock: bg.ClockPort;
   IdProvider: bg.IdProviderPort;
   CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
+  Logger: bg.LoggerPort;
   Mailer: bg.MailerPort;
   TranslationsProvider: bg.TranslationsProviderPort;
   EventStore: bg.EventStorePort<
@@ -53,18 +54,22 @@ export async function createJobQueue(
 
   const JobDispatcher: bg.JobDispatcherPort<AcceptedJob> = { enqueue: (job) => JobQueue.enqueue(job) };
 
+  const JobHandler = new bg.HandlerWithLoggerStrategy(deps);
+
   const registry = new bg.JobRegistryAdapter<AcceptedJob>({
     [bg.System.Jobs.SEND_EMAIL_JOB]: {
       schema: bg.System.Jobs.SendEmailJobSchema,
       retry,
-      handler: bg.System.JobHandlers.SendEmailJobHandler(deps),
+      handler: JobHandler.handle(bg.System.JobHandlers.SendEmailJobHandler(deps)),
     },
     [Notifications.Jobs.WEEKLY_SUMMARY_COMPOSE_JOB]: {
       schema: Notifications.Jobs.WeeklySummaryComposeJobSchema,
       retry,
-      handler: Notifications.JobHandlers.WeeklySummaryComposeJobHandler(
-        { EMAIL_FROM: Env.EMAIL_FROM, BETTER_AUTH_URL: Env.BETTER_AUTH_URL },
-        { ...deps, JobDispatcher, WeeklySummaryEmailRenderer },
+      handler: JobHandler.handle(
+        Notifications.JobHandlers.WeeklySummaryComposeJobHandler(
+          { EMAIL_FROM: Env.EMAIL_FROM, BETTER_AUTH_URL: Env.BETTER_AUTH_URL },
+          { ...deps, JobDispatcher, WeeklySummaryEmailRenderer },
+        ),
       ),
     },
   });
