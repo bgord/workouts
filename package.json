@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@bgord/bun": "1.25.0",
-    "@bgord/design": "2.1.12",
+    "@bgord/design": "2.1.13",
     "@bgord/ui": "0.10.28",
     "@tanstack/react-router": "1.171.0",
     "better-auth": "1.7.31",
