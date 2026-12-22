@@ -36,6 +36,7 @@ class GetWorkoutDashboardQueryDrizzle implements Workouts.Queries.GetWorkoutDash
       ).toIsoId(),
     );
 
+    // eslint-disable-next-line promise/spec-only
     const { inProgress, nextUp, lastCompleted, month, year, total } = await Promise.allKeyed({
       inProgress: db.query.workouts.findFirst({
         columns,

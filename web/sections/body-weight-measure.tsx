@@ -30,6 +30,7 @@ function BodyWeightMeasureForm(props: { latest: BodyWeightMeasurement | undefine
   bg.useShortcuts({
     [ShortcutDefinitions.LogBodyWeight.trigger]: (event) => {
       event.preventDefault();
+      // eslint-disable-next-line unicorn/prefer-query-selector
       document.getElementById(weight.input.props.id)?.focus();
     },
   });

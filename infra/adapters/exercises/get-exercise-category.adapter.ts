@@ -7,7 +7,7 @@ class GetExerciseCategoryQueryDrizzle implements Exercises.Queries.GetExerciseCa
   async execute(
     exerciseCategoryId: Exercises.VO.ExerciseCategoryIdType,
   ): Promise<Exercises.VO.ExerciseCategory | null> {
-    const exerciseCategory = await db
+    const exerciseCategory = db
       .select({ id: Schema.exerciseCategories.id, name: Schema.exerciseCategories.name })
       .from(Schema.exerciseCategories)
       .where(eq(Schema.exerciseCategories.id, exerciseCategoryId))

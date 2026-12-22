@@ -30,23 +30,26 @@ export function PlanSectionExerciseInstructionEdit(props: {
     name: `plan-section-exercise-instruction-pick-${exerciseInstruction.id}`,
   });
 
-  const exerciseId = bg.useTextField<string>({
+  const exerciseId = bg.useTextField({
     name: `${Form.exerciseId.field.name}-${exerciseInstruction.id}`,
     defaultValue: exerciseInstruction.exercise.id,
   });
 
   const query = bg.useTextField({ name: `${Form.query.field.name}-${exerciseInstruction.id}` });
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-arguments
   const sets = bg.useNumberField<number>({
     name: `${Form.sets.field.name}-${exerciseInstruction.id}`,
     defaultValue: exerciseInstruction.sets,
   });
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-arguments
   const repsMin = bg.useNumberField<number>({
     name: `${Form.repsMin.field.name}-${exerciseInstruction.id}`,
     defaultValue: exerciseInstruction.reps.min,
   });
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-arguments
   const repsMax = bg.useNumberField<number>({
     name: `${Form.repsMax.field.name}-${exerciseInstruction.id}`,
     defaultValue: exerciseInstruction.reps.max ?? Form.repsMax.field.defaultValue,
@@ -62,6 +65,7 @@ export function PlanSectionExerciseInstructionEdit(props: {
     defaultValue: exerciseInstruction.progression,
   });
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-arguments
   const rir = bg.useNumberField<number>({
     name: `${Form.rir.field.name}-${exerciseInstruction.id}`,
     defaultValue: exerciseInstruction.rir ?? undefined,

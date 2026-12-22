@@ -412,7 +412,7 @@ export const exerciseTargetProgression: Workouts.VO.ExerciseTargetProgression = 
 export const exerciseTargetDiff: Workouts.VO.ExerciseTargetDiff = {
   sets: v.parse(tools.Integer, 1),
   reps: v.parse(tools.Integer, 4),
-  load: v.parse(tools.Integer, -tools.Weight.fromKilograms(10).get()),
+  load: v.parse(tools.Integer, tools.Weight.fromKilograms(10).get() * -1),
 };
 
 const exercisePreviousPerformance: Workouts.Queries.ExercisePreviousPerformance = {

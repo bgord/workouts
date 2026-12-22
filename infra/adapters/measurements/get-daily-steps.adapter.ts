@@ -9,7 +9,7 @@ class GetDailyStepsQueryDrizzle implements Measurements.Queries.GetDailySteps {
     userId: Auth.VO.UserIdType,
     day: Measurements.VO.DailyStepsDayType,
   ): Promise<Measurements.VO.DailySteps | null> {
-    const dailySteps = await db
+    const dailySteps = db
       .select()
       .from(Schema.dailySteps)
       .where(and(eq(Schema.dailySteps.userId, userId), eq(Schema.dailySteps.day, day)))

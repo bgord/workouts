@@ -34,7 +34,7 @@ export function PlanHistory() {
         aria-haspopup="dialog"
         onClick={() => {
           planHistory.enable();
-          if (history.entries.length === 0) history.more();
+          if (history.entries.length === 0) void history.more();
         }}
       >
         <History data-size="sm" />

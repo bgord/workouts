@@ -5,7 +5,7 @@ import * as Schema from "+infra/schema";
 
 class GetExerciseQueryDrizzle implements Exercises.Queries.GetExercise {
   async execute(exerciseId: Exercises.VO.ExerciseIdType): Promise<Exercises.VO.Exercise | null> {
-    const exercise = await db
+    const exercise = db
       .select({
         id: Schema.exercises.id,
         name: Schema.exercises.name,

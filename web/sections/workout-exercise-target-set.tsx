@@ -21,19 +21,23 @@ export function WorkoutExerciseTargetSet(props: { exercise: WorkoutExercise } & 
   const Resistance = ResistanceKit[props.exercise.resistance];
   const repsField = RepsSchemeFormat[RepsScheme.of(props.exercise.prescription.reps)].targetField;
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-arguments
   const sets = bg.useNumberField<number>({
     name: `sets-${props.exercise.id}`,
     defaultValue: props.exercise.target?.sets ?? progression?.last.sets ?? props.exercise.prescription.sets,
   });
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-arguments
   const reps = bg.useNumberField<number>({
     name: `reps-${props.exercise.id}`,
     defaultValue:
       props.exercise.target?.reps ?? progression?.last.reps ?? props.exercise.prescription.reps.min,
   });
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-arguments
   const load = bg.useNumberField<number>({
     name: `load-${props.exercise.id}`,
+    // eslint-disable-next-line no-nested-ternary
     defaultValue: props.exercise.target
       ? WeightFormat.kilograms(props.exercise.target.load)
       : progression

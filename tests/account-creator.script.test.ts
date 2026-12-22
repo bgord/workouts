@@ -34,9 +34,9 @@ describe("AccountCreator", async () => {
       userId: mocks.userId,
       providerId: "credential",
       accountId: mocks.userId,
-      // biome-ignore lint: lint/style/noRestrictedGlobals
+      // eslint-disable-next-line no-restricted-globals
       createdAt: new Date(),
-      // biome-ignore lint: lint/style/noRestrictedGlobals
+      // eslint-disable-next-line no-restricted-globals
       updatedAt: new Date(),
     });
     using hash = spyOn(context.password, "hash").mockResolvedValue("hashed");

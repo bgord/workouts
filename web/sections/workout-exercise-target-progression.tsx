@@ -11,9 +11,9 @@ import { ResistanceKit } from "../kits/resistance.kit";
 import { WeightFormat } from "../services/weight-format";
 
 type Fields = {
-  sets: bg.UseNumberFieldReturnType<number>;
-  reps: bg.UseNumberFieldReturnType<number>;
-  load: bg.UseNumberFieldReturnType<number>;
+  sets: bg.UseNumberFieldReturnType;
+  reps: bg.UseNumberFieldReturnType;
+  load: bg.UseNumberFieldReturnType;
 };
 
 export function WorkoutExerciseTargetProgression(

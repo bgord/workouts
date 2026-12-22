@@ -90,7 +90,7 @@ export function ExerciseAdd() {
 
   const goTo = (next: ExerciseAddStep) => () => setStep(next);
 
-  const advance = (next: ExerciseAddStep) => (event: React.FormEvent<HTMLFormElement>) => {
+  const advance = (next: ExerciseAddStep) => (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     setStep(next);
   };

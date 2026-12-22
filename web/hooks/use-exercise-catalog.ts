@@ -14,7 +14,7 @@ export function useExerciseCatalog() {
     if (request.current) return;
 
     request.current = Plans.exerciseCatalog(null);
-    request.current.then((response) => setLoaded(response.data));
+    void request.current.then((response) => setLoaded(response.data));
     setExercises(request.current);
   };
 

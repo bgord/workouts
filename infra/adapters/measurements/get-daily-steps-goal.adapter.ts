@@ -6,7 +6,7 @@ import * as Schema from "+infra/schema";
 
 class GetDailyStepsGoalQueryDrizzle implements Measurements.Queries.GetDailyStepsGoal {
   async execute(userId: Auth.VO.UserIdType): Promise<Measurements.VO.DailyStepsGoalType | null> {
-    const row = await db
+    const row = db
       .select({ goal: Schema.dailyStepsGoals.goal })
       .from(Schema.dailyStepsGoals)
       .where(eq(Schema.dailyStepsGoals.userId, userId))

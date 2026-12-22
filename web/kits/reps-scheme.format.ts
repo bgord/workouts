@@ -10,7 +10,7 @@ type RepsSchemeFormatStrategy = {
 export const RepsSchemeFormat = {
   [RepsSchemeOptions.range]: {
     prescription: (reps) => (reps.min === reps.max ? String(reps.min) : `${reps.min}-${reps.max}`),
-    target: (reps) => String(reps),
+    target: String,
     targetField: { label: "workout.target.reps.label", unit: undefined },
   },
   [RepsSchemeOptions.amrap]: {

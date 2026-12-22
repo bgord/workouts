@@ -21,11 +21,13 @@ export function WorkoutSetCorrect(
   const Resistance = ResistanceKit[props.exercise.resistance];
   const bodyweight = props.exercise.resistance === ExerciseResistanceOptions.bodyweight;
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-arguments
   const reps = bg.useNumberField<number>({
     name: `corrected-reps-${props.loggedSet.id}`,
     defaultValue: props.loggedSet.reps,
   });
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-arguments
   const load = bg.useNumberField<number>({
     name: `corrected-load-${props.loggedSet.id}`,
     defaultValue: WeightFormat.kilograms(props.loggedSet.load),

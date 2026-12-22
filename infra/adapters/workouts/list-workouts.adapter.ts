@@ -40,6 +40,7 @@ class ListWorkoutsQueryDrizzle implements Workouts.Queries.ListWorkouts {
       config.section ? sql`${Schema.workouts.planSectionId} = ${config.section}` : undefined,
     );
 
+    // eslint-disable-next-line promise/spec-only
     const { workouts, matching, plan, drafts, sections } = await Promise.allKeyed({
       workouts: db.query.workouts.findMany({
         columns: {

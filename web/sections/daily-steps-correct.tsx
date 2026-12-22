@@ -12,6 +12,7 @@ export function DailyStepsCorrect(props: { entry: DailySteps } & bg.UseToggleRet
 
   const { toggle } = bg.extractUseToggle(props);
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-arguments
   const count = bg.useNumberField<number>({
     name: `corrected-daily-steps-count-${props.entry.day}`,
     defaultValue: props.entry.count,

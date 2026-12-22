@@ -10,7 +10,7 @@ class GetWeeklySummaryStatusQueryDrizzle implements Notifications.Queries.GetWee
     userId: Auth.VO.UserIdType,
     weekIsoId: tools.WeekIsoIdType,
   ): Promise<Notifications.VO.WeeklySummaryStatusEnum | null> {
-    const row = await db
+    const row = db
       .select({ status: Schema.weeklySummaries.status })
       .from(Schema.weeklySummaries)
       .where(and(eq(Schema.weeklySummaries.userId, userId), eq(Schema.weeklySummaries.weekIsoId, weekIsoId)))

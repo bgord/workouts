@@ -29,7 +29,7 @@ const styles = {
 type ShellProps = { preview?: string; signature: string; children: React.ReactNode };
 
 export function Shell(props: ShellProps) {
-  const preview = props.preview?.substring(0, PREVIEW_MAX_LENGTH);
+  const preview = props.preview?.slice(0, PREVIEW_MAX_LENGTH);
 
   return (
     <html dir="ltr" lang="en">

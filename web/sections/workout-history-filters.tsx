@@ -21,7 +21,7 @@ export function WorkoutHistoryFilters() {
         onChange={(event) => {
           const filter = event.currentTarget.value as WorkoutListFilterOptions;
 
-          navigate({
+          void navigate({
             search: {
               section: search.section,
               filter: filter === WorkoutListFilterOptions.last_week ? undefined : filter,

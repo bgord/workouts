@@ -4,7 +4,7 @@ import { Gap } from "./gap";
 import { RirDot } from "./rir-badge";
 import { RirOptions } from "./rir-options";
 
-export function RirTargetPicker(props: { field: bg.UseNumberFieldReturnType<number>; disabled?: boolean }) {
+export function RirTargetPicker(props: { field: bg.UseNumberFieldReturnType; disabled?: boolean }) {
   const t = bg.useTranslations();
 
   const options = [undefined, ...RirOptions];

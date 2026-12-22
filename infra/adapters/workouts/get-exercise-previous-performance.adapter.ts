@@ -11,7 +11,7 @@ class GetExercisePreviousPerformanceQueryDrizzle implements Workouts.Queries.Get
     exerciseId: Exercises.VO.ExerciseIdType,
     workout: Workouts.Queries.ExercisePreviousPerformanceReference,
   ): Promise<Pick<Workouts.Queries.ExercisePerformance, "scheduledFor" | "sets"> | null> {
-    const previous = await db
+    const previous = db
       .select({ scheduledFor: Schema.workouts.scheduledFor, workoutExerciseId: Schema.workoutExercises.id })
       .from(Schema.workouts)
       .innerJoin(Schema.workoutExercises, eq(Schema.workoutExercises.workoutId, Schema.workouts.id))

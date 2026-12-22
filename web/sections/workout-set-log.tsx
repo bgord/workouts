@@ -19,11 +19,13 @@ export function WorkoutSetLog(props: {
   const action = props.exercise.actions.setLog;
   const Resistance = ResistanceKit[props.exercise.resistance];
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-arguments
   const reps = bg.useNumberField<number>({
     name: `logged-reps-${props.exercise.id}`,
     defaultValue: props.exercise.target?.reps,
   });
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-arguments
   const load = bg.useNumberField<number>({
     name: `logged-load-${props.exercise.id}`,
     defaultValue: props.exercise.target
@@ -48,7 +50,7 @@ export function WorkoutSetLog(props: {
     onSuccess: () => router.invalidate({ filter: (match) => match.routeId === workoutRoute.id, sync: true }),
   });
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const request = mutation.mutate(event.currentTarget);
 

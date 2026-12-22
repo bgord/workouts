@@ -92,6 +92,7 @@ export async function seedAthlete(di: BootstrapType, persona: typeof fixtures.at
           exercise.prescription.progression === Plans.VO.ProgressionMethodOptions.double_progression &&
           sessions.length % 4 === 3;
         const missed = exercise.exerciseId === persona.stalledExercise.id && daysAgo <= 21;
+        // eslint-disable-next-line no-nested-ternary
         const lastReps = missed ? exercise.prescription.reps.min - 1 : stall ? target.reps - 1 : target.reps;
 
         await logSets(

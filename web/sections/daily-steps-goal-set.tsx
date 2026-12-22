@@ -10,6 +10,7 @@ export function DailyStepsGoalSet(props: bg.UseToggleReturnType) {
   const { goal: currentGoal } = dailyStepsRoute.useLoaderData();
   const { toggle } = bg.extractUseToggle(props);
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-arguments
   const goal = bg.useNumberField<number>({
     name: "daily-steps-goal",
     defaultValue: currentGoal ?? undefined,

@@ -24,6 +24,7 @@ export function ExerciseProgressChart() {
         <h2>{t("statistics.exercise.progress")}</h2>
 
         <h3 data-stack="x">
+          {/* eslint-disable-next-line react/jsx-pascal-case */}
           <Statistics.progress.Label />
         </h3>
       </div>

@@ -5,7 +5,7 @@ import * as Schema from "+infra/schema";
 
 class GetBodyPartQueryDrizzle implements Measurements.Queries.GetBodyPart {
   async execute(id: Measurements.VO.BodyPartIdType): Promise<Measurements.VO.BodyPart | null> {
-    const bodyPart = await db.select().from(Schema.bodyParts).where(eq(Schema.bodyParts.id, id)).get();
+    const bodyPart = db.select().from(Schema.bodyParts).where(eq(Schema.bodyParts.id, id)).get();
 
     return bodyPart ?? null;
   }

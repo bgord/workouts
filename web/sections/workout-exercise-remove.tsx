@@ -14,7 +14,7 @@ export function WorkoutExerciseRemove(props: WorkoutExercise) {
   const workoutExerciseRemove = bg.useToggle({ name: `workout-exercise-remove-${props.id}` });
   const guarded = props.loggedSets.length > 0;
 
-  const confirm = (event: React.FormEvent<HTMLFormElement>) => {
+  const confirm = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     workoutExerciseRemove.enable();
   };

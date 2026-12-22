@@ -22,6 +22,7 @@ function DailyStepsRecordForm(props: { latest: DailySteps | undefined }) {
   const today = bg.useToday();
 
   const day = bg.useDateField({ name: "daily-steps-day", defaultValue: today.toString() });
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-arguments
   const count = bg.useNumberField<number>({
     name: "daily-steps-count",
     defaultValue: props.latest?.count,
@@ -30,6 +31,7 @@ function DailyStepsRecordForm(props: { latest: DailySteps | undefined }) {
   bg.useShortcuts({
     [ShortcutDefinitions.LogDailySteps.trigger]: (event) => {
       event.preventDefault();
+      // eslint-disable-next-line unicorn/prefer-query-selector
       document.getElementById(count.input.props.id)?.focus();
     },
   });

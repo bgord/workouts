@@ -23,7 +23,7 @@ export function ExerciseCatalog() {
   bg.useShortcuts({
     [ShortcutDefinitions.OpenExercise.trigger]: () => {
       if (matching[0]) {
-        navigate({ params: { exerciseId: matching[0].id }, to: "/catalog/exercise/$exerciseId" });
+        void navigate({ params: { exerciseId: matching[0].id }, to: "/catalog/exercise/$exerciseId" });
       }
     },
   });

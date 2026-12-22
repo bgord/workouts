@@ -5,7 +5,7 @@ import { BodyweightBadge, BodyweightGlyph, BodyweightMarker } from "../component
 import { Stepper } from "../components/stepper";
 import { WeightFormat } from "../services/weight-format";
 
-type LoadField = bg.UseNumberFieldReturnType<number>;
+type LoadField = bg.UseNumberFieldReturnType;
 
 type LoadFieldProps = {
   "aria-label": string;

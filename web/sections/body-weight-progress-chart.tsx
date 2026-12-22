@@ -40,7 +40,7 @@ export function BodyWeightProgressChart() {
           onChange={(event) => {
             const granularity = event.currentTarget.value as BodyWeightChartGranularityOptions;
 
-            navigate({
+            void navigate({
               resetScroll: false,
               search: {
                 month: search.month,
@@ -67,7 +67,11 @@ export function BodyWeightProgressChart() {
           data-md-disp="flex"
           disabled={pristine}
           onClick={() =>
-            navigate({ resetScroll: false, search: { month: search.month }, to: "/measurements/body-weight" })
+            void navigate({
+              resetScroll: false,
+              search: { month: search.month },
+              to: "/measurements/body-weight",
+            })
           }
           title={t("app.clear")}
         >
@@ -103,6 +107,7 @@ export function BodyWeightProgressChart() {
                 cy={coordinates.y}
                 data-hover-opacity="full"
                 data-opacity="none"
+                // eslint-disable-next-line react/no-array-index-key
                 key={index}
                 r="4"
               >

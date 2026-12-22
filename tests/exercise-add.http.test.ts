@@ -378,12 +378,12 @@ describe(`POST ${url}`, async () => {
       maxSide: 540,
       strategy: "in_place",
       to: "webp",
-      // @ts-expect-error
+      // @ts-expect-error Asymmetric matcher
       input: expect.any(tools.FilePathAbsolute),
     });
     expect(remoteFileStoragePutFromPath).toHaveBeenCalledWith({
       key: mocks.exerciseImageKey,
-      // @ts-expect-error
+      // @ts-expect-error Asymmetric matcher
       path: expect.any(tools.FilePathAbsolute),
     });
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericExerciseAddedEvent]);

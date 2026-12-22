@@ -36,6 +36,7 @@ export function RowBody(props: React.JSX.IntrinsicElements["div"]) {
 }
 
 export function RowTitle(props: React.JSX.IntrinsicElements["h2"]) {
+  // eslint-disable-next-line jsx-a11y/heading-has-content
   return <h2 data-transform="truncate" {...props} />;
 }
 

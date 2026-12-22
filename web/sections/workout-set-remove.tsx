@@ -16,7 +16,7 @@ export function WorkoutSetRemove(props: { exercise: WorkoutExercise; loggedSet: 
 
   const guarded = workout.data.status === WorkoutStatusEnum.completed;
 
-  const confirm = (event: React.FormEvent<HTMLFormElement>) => {
+  const confirm = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     workoutSetRemove.enable();
   };

@@ -7,7 +7,7 @@ class GetBodyPartMeasurementQueryDrizzle implements Measurements.Queries.GetBody
   async execute(
     id: Measurements.VO.BodyPartMeasurementIdType,
   ): Promise<Measurements.VO.BodyPartMeasurement | null> {
-    const measurement = await db
+    const measurement = db
       .select()
       .from(Schema.bodyPartMeasurements)
       .where(eq(Schema.bodyPartMeasurements.id, id))

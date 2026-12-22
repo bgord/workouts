@@ -42,7 +42,7 @@ export function DailyStepsProgressChart() {
           onChange={(event) => {
             const granularity = event.currentTarget.value as DailyStepsChartGranularityOptions;
 
-            navigate({
+            void navigate({
               resetScroll: false,
               search: {
                 month: search.month,
@@ -69,7 +69,11 @@ export function DailyStepsProgressChart() {
           data-md-disp="flex"
           disabled={pristine}
           onClick={() =>
-            navigate({ resetScroll: false, search: { month: search.month }, to: "/measurements/daily-steps" })
+            void navigate({
+              resetScroll: false,
+              search: { month: search.month },
+              to: "/measurements/daily-steps",
+            })
           }
           title={t("app.clear")}
         >
@@ -108,6 +112,7 @@ export function DailyStepsProgressChart() {
                 cy={coordinates.y}
                 data-hover-opacity="full"
                 data-opacity="none"
+                // eslint-disable-next-line react/no-array-index-key
                 key={index}
                 r="4"
               >

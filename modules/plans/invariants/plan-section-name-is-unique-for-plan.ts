@@ -12,7 +12,7 @@ class PlanSectionNameIsUniqueForPlanFactory extends bg.Invariant<PlanSectionName
   passes(config: PlanSectionNameLimitForPlanConfigType) {
     const name = config.planSectionName.toLowerCase();
 
-    return !config.planSections.find((section) => section.name.toLowerCase() === name);
+    return !config.planSections.some((section) => section.name.toLowerCase() === name);
   }
 
   message = "plan.section.name.is.unique.for.plan";

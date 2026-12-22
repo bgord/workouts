@@ -27,7 +27,7 @@ export function WorkoutLogPanelRail() {
       ArrowLeft: buttons[Math.max(index - 1, 0)],
       ArrowRight: buttons[Math.min(index + 1, buttons.length - 1)],
       Home: buttons[0],
-      End: buttons[buttons.length - 1],
+      End: buttons.at(-1),
     }[event.key];
 
     if (!target) return;
@@ -37,6 +37,7 @@ export function WorkoutLogPanelRail() {
   };
 
   return (
+    // eslint-disable-next-line jsx-a11y/interactive-supports-focus
     <div
       aria-label={t("workout.log_panel.exercises")}
       aria-orientation="horizontal"

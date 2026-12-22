@@ -11,7 +11,7 @@ export function WorkoutExerciseRecentPerformances(
   const t = bg.useTranslations();
   const { toggle } = bg.extractUseToggle(props);
   const { exercise } = props;
-  const performances = [...exercise.recentPerformances].reverse();
+  const performances = exercise.recentPerformances.toReversed();
   const title = t("workout.recent_performances.title", { sessions: exercise.recentPerformances.length });
 
   if (toggle.off || exercise.recentPerformances.length < 2) return null;

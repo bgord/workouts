@@ -33,7 +33,7 @@ export function WorkoutHistory() {
   bg.useShortcuts({
     [ShortcutDefinitions.OpenWorkout.trigger]: () => {
       if (list.entries[0]) {
-        navigate({ params: { workoutId: list.entries[0].id }, search, to: "/workouts/$workoutId" });
+        void navigate({ params: { workoutId: list.entries[0].id }, search, to: "/workouts/$workoutId" });
       }
     },
   });

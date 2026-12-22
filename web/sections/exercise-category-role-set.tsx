@@ -64,7 +64,7 @@ export function ExerciseCategoryRoleSet(props: ExerciseCategoryAssignment & bg.U
         {...field.input.props}
         onChange={(event) => {
           field.handleChange(event);
-          mutation.mutate();
+          void mutation.mutate();
         }}
       >
         {options.map((option) => (

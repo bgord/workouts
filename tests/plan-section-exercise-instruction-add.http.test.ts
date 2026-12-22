@@ -101,7 +101,7 @@ describe("POST /api/plans/:planId/section/:planSectionId/exercise-instruction", 
     await testcases.assertErrorResponse(response, 400, "reps.range.type");
   });
 
-  test("validation - sets - invalid", async () => {
+  test("validation - reps - invalid", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const response = await server.request(
@@ -116,7 +116,7 @@ describe("POST /api/plans/:planId/section/:planSectionId/exercise-instruction", 
     await testcases.assertErrorResponse(response, 400, "integer.positive.invalid");
   });
 
-  test("validation - sets - range", async () => {
+  test("validation - reps - range", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const response = await server.request(

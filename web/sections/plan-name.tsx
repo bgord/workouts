@@ -61,6 +61,7 @@ export function PlanName(props: bg.UseToggleReturnType) {
   }
 
   return (
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <form
       aria-busy={mutation.isLoading}
       data-stack="y"

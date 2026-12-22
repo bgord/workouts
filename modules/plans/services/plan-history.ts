@@ -70,15 +70,15 @@ export class PlanHistory {
       case Events.PLAN_SECTION_CREATED_EVENT:
       case Events.PLAN_SECTION_RENAMED_EVENT:
       case Events.PLAN_SECTION_REMOVED_EVENT:
-        return { sectionName: state.sections.get(event.payload.planSectionId) as VO.PlanSectionNameType };
+        return { sectionName: state.sections.get(event.payload.planSectionId) };
       case Events.PLAN_SECTION_WARMUP_SET_EVENT:
         return {
-          sectionName: state.sections.get(event.payload.planSectionId) as VO.PlanSectionNameType,
+          sectionName: state.sections.get(event.payload.planSectionId),
           text: event.payload.warmup ?? null,
         };
       case Events.PLAN_SECTION_COOLDOWN_SET_EVENT:
         return {
-          sectionName: state.sections.get(event.payload.planSectionId) as VO.PlanSectionNameType,
+          sectionName: state.sections.get(event.payload.planSectionId),
           text: event.payload.cooldown ?? null,
         };
       case Events.PLAN_SECTION_EXERCISE_INSTRUCTION_ADDED_EVENT:
@@ -86,25 +86,25 @@ export class PlanHistory {
         const { id, sets, reps, progression, rir } = event.payload.exerciseInstruction;
 
         return {
-          sectionName: state.sections.get(event.payload.planSectionId) as VO.PlanSectionNameType,
+          sectionName: state.sections.get(event.payload.planSectionId),
           exerciseName: this.exerciseName(id, state),
           prescription: { sets, reps, progression, rir },
         };
       }
       case Events.PLAN_SECTION_EXERCISE_INSTRUCTION_EXERCISE_CHANGED_EVENT:
         return {
-          sectionName: state.sections.get(event.payload.planSectionId) as VO.PlanSectionNameType,
+          sectionName: state.sections.get(event.payload.planSectionId),
           exerciseName: this.exerciseName(event.payload.exerciseInstruction.id, state),
         };
       case Events.PLAN_SECTION_EXERCISE_INSTRUCTION_MOVED_EVENT:
         return {
-          sectionName: state.sections.get(event.payload.planSectionId) as VO.PlanSectionNameType,
+          sectionName: state.sections.get(event.payload.planSectionId),
           exerciseName: this.exerciseName(event.payload.exerciseInstructionId, state),
           position: event.payload.position,
         };
       case Events.PLAN_SECTION_EXERCISE_INSTRUCTION_REMOVED_EVENT:
         return {
-          sectionName: state.sections.get(event.payload.planSectionId) as VO.PlanSectionNameType,
+          sectionName: state.sections.get(event.payload.planSectionId),
           exerciseName: this.exerciseName(event.payload.exerciseInstructionId, state),
         };
       default:

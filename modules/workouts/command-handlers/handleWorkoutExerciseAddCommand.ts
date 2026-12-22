@@ -1,4 +1,3 @@
-// biome-ignore-all lint: lint/style/noNonNullAssertion
 import type * as bg from "@bgord/bun";
 import * as v from "valibot";
 import type * as Exercises from "+exercises";

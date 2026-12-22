@@ -37,6 +37,7 @@ export function SetDots(
 
         return (
           <span
+            // eslint-disable-next-line no-nested-ternary
             data-bg={extra ? undefined : index < sets.length ? tone : "neutral-700"}
             data-br="circle"
             key={index}

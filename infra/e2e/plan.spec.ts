@@ -40,7 +40,7 @@ test.describe("Plan - builder", () => {
 
   test("shows the error when copying the plan outline fails", async ({ page }) => {
     await page.addInitScript(() => {
-      navigator.clipboard.writeText = () => Promise.reject(new Error());
+      navigator.clipboard.writeText = () => Promise.reject(new Error("clipboard.unavailable"));
     });
     await page.goto(`/plans/${fixtures.builder.plan.id}`);
 

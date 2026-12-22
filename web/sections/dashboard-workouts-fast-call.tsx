@@ -13,7 +13,7 @@ export function DashboardWorkoutsFastCall() {
   bg.useShortcuts({
     [ShortcutDefinitions.OpenUpcomingWorkout.trigger]: () => {
       if (upcoming) {
-        navigate({
+        void navigate({
           params: { workoutId: upcoming.id },
           to: "/workouts/$workoutId",
         });

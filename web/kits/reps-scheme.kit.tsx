@@ -3,7 +3,7 @@ import { RepsSchemeOptions } from "../../modules/plans/value-objects/reps-scheme
 import { Separator } from "../components/separator";
 import { Stepper } from "../components/stepper";
 
-type RepsField = bg.UseNumberFieldReturnType<number>;
+type RepsField = bg.UseNumberFieldReturnType;
 
 type MaxRepsFieldProps = {
   "aria-label": string;
