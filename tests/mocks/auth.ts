@@ -3,7 +3,6 @@ import * as tools from "@bgord/tools";
 import type { Session, User } from "better-auth";
 import * as v from "valibot";
 import * as Auth from "+auth";
-import { commit, correlationId, expectAnyId, T0 } from "./shared";
 
 export const userId = v.parse(bg.UUID, "592ddbc7-9d8f-4677-9f7c-14d88800eea7");
 export const anotherUserId = v.parse(bg.UUID, "c9371ccb-b4dd-4f4c-a03e-3bd9fcba816a");
@@ -12,20 +11,8 @@ export const email = v.parse(tools.Email, "user@example.com");
 const anotherEmail = "another@example.com";
 
 export const userStream = v.parse(bg.EventStream, `user_${userId}`);
-const accountStream = v.parse(bg.EventStream, `account_${userId}`);
 
-export const GenericAccountCreatedEvent = {
-  id: expectAnyId,
-  correlationId,
-  createdAt: T0.ms,
-  stream: accountStream,
-  version: 1,
-  commit,
-  name: "ACCOUNT_CREATED_EVENT",
-  payload: { userId, timestamp: T0.ms },
-} satisfies Auth.Events.AccountCreatedEventType;
-
-export const user = {
+const user = {
   name: email,
   email,
   emailVerified: false,
