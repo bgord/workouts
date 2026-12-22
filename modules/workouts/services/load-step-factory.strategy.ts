@@ -1,10 +1,10 @@
 import * as tools from "@bgord/tools";
 import * as Exercises from "+exercises";
 import * as VO from "+workouts/value-objects";
-import type { LoadStepStrategy } from "./load-step.strategy";
 import { LoadStepIncrementStrategy } from "./load-step-increment.strategy";
 import { LoadStepLockedStrategy } from "./load-step-locked.strategy";
 import { LoadStepRackStrategy } from "./load-step-rack.strategy";
+import type { LoadStepStrategy } from "./load-step.strategy";
 
 export class LoadStepStrategyFactory {
   static for(loadStep: Exercises.VO.ExerciseLoadStepType): LoadStepStrategy {

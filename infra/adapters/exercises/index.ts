@@ -1,9 +1,9 @@
-import { GetExerciseQuery } from "./get-exercise.adapter";
-import { GetExerciseCategoryQuery } from "./get-exercise-category.adapter";
 import { GetExerciseCategoryNameCountQuery } from "./get-exercise-category-name-count.adapter";
+import { GetExerciseCategoryQuery } from "./get-exercise-category.adapter";
 import { GetExerciseNameCountQuery } from "./get-exercise-name-count.adapter";
 import { GetExerciseUsageCountQuery } from "./get-exercise-usage-count.adapter";
 import { GetExerciseWithCategoriesQuery } from "./get-exercise-with-categories.adapter";
+import { GetExerciseQuery } from "./get-exercise.adapter";
 import { ListCategoriesAssignedToExerciseQuery } from "./list-categories-assigned-to-exercise.adapter";
 import { ListExerciseCategoriesQuery } from "./list-exercise-categories.adapter";
 import { ListExercisesWithCategoriesQuery } from "./list-exercises-with-categories.adapter";

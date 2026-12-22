@@ -1,7 +1,7 @@
 import type * as bg from "@bgord/bun";
 import * as v from "valibot";
-import { WeeklySummaryDefault } from "./weekly-summary.validation";
 import { WeeklySummaryOptions } from "./weekly-summary-options";
+import { WeeklySummaryDefault } from "./weekly-summary.validation";
 
 export const WeeklySummaryError = { invalid: "weekly.summary.invalid" };
 

@@ -3,7 +3,10 @@ import type * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Workouts from "+workouts";
 
-export type WorkoutListCount = { matching: tools.IntegerNonNegativeType; total: tools.IntegerNonNegativeType };
+export type WorkoutListCount = {
+  matching: tools.IntegerNonNegativeType;
+  total: tools.IntegerNonNegativeType;
+};
 
 export type WorkoutListResponse = {
   data: Workouts.Queries.WorkoutListPage;
