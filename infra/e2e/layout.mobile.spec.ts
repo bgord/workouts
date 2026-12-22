@@ -145,6 +145,23 @@ test.describe("Mobile - athlete", () => {
     await expect(page.getByRole("button", { name: "Log", exact: true })).toBeInViewport();
   });
 
+  for (const route of ["/measurements/body-weight?chart=daily", "/measurements/daily-steps?chart=daily"]) {
+    test(`scrubs the progress chart with a tap on ${route}`, async ({ page }) => {
+      const chart = page.getByRole("img", { name: "Progress" });
+      const scrubber = page.getByRole("slider", { name: "Progress" });
+
+      await page.goto(route);
+      const { height } = (await chart.boundingBox())!;
+
+      await chart.tap({ position: { x: 1, y: height / 2 } });
+
+      await expect(scrubber).toHaveValue("0");
+      await expect(
+        page.getByText((await scrubber.getAttribute("aria-valuetext")) ?? "", { exact: true }),
+      ).toBeVisible();
+    });
+  }
+
   test("fits the set target form on the screen", async ({ page }) => {
     const row = page.getByRole("listitem", { name: fixtures.exercises.pullUp.name, exact: true });
 

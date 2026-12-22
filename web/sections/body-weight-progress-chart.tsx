@@ -7,8 +7,6 @@ import { bodyWeightRoute } from "../router";
 import { LineChartMath } from "../services/line-chart";
 import { BodyWeightDecimals, WeightFormat } from "../services/weight-format";
 
-const POINT_HIT_RADIUS = 8;
-
 export function BodyWeightProgressChart() {
   const t = bg.useTranslations();
   const language = bg.useLanguage();
@@ -25,6 +23,17 @@ export function BodyWeightProgressChart() {
   );
 
   const reference = layout.points[chart.findIndex((point) => point.reference)];
+
+  const readouts = chart.map((point) => {
+    const weight = WeightFormat.kilograms(point.weight, BodyWeightDecimals).toLocaleString(language);
+
+    return point.count === 1
+      ? { date: format.full(point.from), value: t("measurements.body_weight.value", { weight }) }
+      : {
+          date: format.range(point.from, point.to),
+          value: t("measurements.body_weight.progress.week", { weight, count: point.count }),
+        };
+  });
 
   const pristine = BodyWeightChartForm.Form.isDefault(search);
 
@@ -79,10 +88,12 @@ export function BodyWeightProgressChart() {
         </ui.IconButton>
       </div>
 
-      <ui.LineChart
-        aria-label={t("measurements.body_weight.progress")}
+      <ui.LineChartScrubber
         end={format.full(chart.at(-1)!.to)}
+        key={search.chart}
+        label={t("measurements.body_weight.progress")}
         layout={layout}
+        readouts={readouts}
         start={format.full(chart[0]!.from)}
       >
         {reference && (
@@ -95,39 +106,7 @@ export function BodyWeightProgressChart() {
         )}
 
         <ui.LineChartArea layout={layout} />
-
-        <g data-color="brand-300" fill="currentColor" stroke="transparent" strokeWidth={POINT_HIT_RADIUS}>
-          {layout.points.map((coordinates, index) => {
-            const point = chart[index]!;
-            const weight = WeightFormat.kilograms(point.weight, BodyWeightDecimals).toLocaleString(language);
-
-            return (
-              <circle
-                cx={coordinates.x}
-                cy={coordinates.y}
-                data-hover-opacity="full"
-                data-opacity="none"
-                // eslint-disable-next-line react/no-array-index-key
-                key={index}
-                r="4"
-              >
-                <title>
-                  {point.count === 1
-                    ? t("measurements.body_weight.progress.point", {
-                        date: format.full(point.from),
-                        weight,
-                      })
-                    : t("measurements.body_weight.progress.week", {
-                        range: format.range(point.from, point.to),
-                        weight,
-                        count: point.count,
-                      })}
-                </title>
-              </circle>
-            );
-          })}
-        </g>
-      </ui.LineChart>
+      </ui.LineChartScrubber>
     </div>
   );
 }

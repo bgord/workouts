@@ -58,6 +58,19 @@ test.describe("Body weight - athlete", () => {
     await expect(page.getByRole("combobox", { name: "Group by" })).toHaveValue("daily");
   });
 
+  test("scrubs the progress chart with the keyboard", async ({ page }) => {
+    const scrubber = page.getByRole("slider", { name: "Progress" });
+
+    await page.goto("/measurements/body-weight?chart=daily");
+    const latest = (await scrubber.getAttribute("aria-valuetext")) ?? "";
+    await expect(page.getByText(latest, { exact: true })).toBeVisible();
+
+    await scrubber.press("Home");
+
+    await expect(scrubber).toHaveValue("0");
+    await expect(page.getByText(latest, { exact: true })).toBeHidden();
+  });
+
   test("falls back to weekly granularity for an invalid chart", async ({ page }) => {
     await page.goto("/measurements/body-weight?chart=no-such-granularity");
 

@@ -37,6 +37,7 @@ export * from "./language-selector";
 export * from "./length-delta";
 export * from "./length-value";
 export * from "./line-chart";
+export * from "./line-chart-scrubber";
 export * from "./logo";
 export * from "./logo-mark";
 export * from "./logout";

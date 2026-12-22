@@ -45,6 +45,12 @@ export const LineChartMath = {
       y: toY(value),
     }));
 
+    const nearest = (position: number) => {
+      const index = Math.round(((position * WIDTH - plot.left) / plot.width) * (points.length - 1));
+
+      return Math.min(Math.max(index, 0), points.length - 1);
+    };
+
     const first = points[0]!;
     const last = points.at(-1)!;
     const line = points.map((point) => `${point.x},${point.y}`).join(" ");
@@ -54,6 +60,7 @@ export const LineChartMath = {
       toY,
       gridLines,
       points,
+      nearest,
       line,
       area: `${first.x},${plot.bottom} ${line} ${last.x},${plot.bottom}`,
     };

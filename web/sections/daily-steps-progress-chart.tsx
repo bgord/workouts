@@ -6,7 +6,6 @@ import { X } from "../icons";
 import { dailyStepsRoute } from "../router";
 import { LineChartMath } from "../services/line-chart";
 
-const POINT_HIT_RADIUS = 8;
 const STEPS_IN_THOUSAND = 1000;
 
 export function DailyStepsProgressChart() {
@@ -26,6 +25,18 @@ export function DailyStepsProgressChart() {
     chart.map((point) => point.steps / STEPS_IN_THOUSAND),
     (thousands) => (thousands * STEPS_IN_THOUSAND).toLocaleString(language),
     goal === null ? [] : [goal / STEPS_IN_THOUSAND],
+  );
+
+  const readouts = chart.map((point) =>
+    point.count === 1
+      ? { date: format.full(point.from), value: steps(point.steps) }
+      : {
+          date: format.range(point.from, point.to),
+          value: t("measurements.daily_steps.progress.week", {
+            steps: steps(point.steps),
+            count: point.count,
+          }),
+        },
   );
 
   const pristine = DailyStepsChartForm.Form.isDefault(search);
@@ -81,10 +92,12 @@ export function DailyStepsProgressChart() {
         </ui.IconButton>
       </div>
 
-      <ui.LineChart
-        aria-label={t("measurements.daily_steps.progress")}
+      <ui.LineChartScrubber
         end={format.full(chart.at(-1)!.to)}
+        key={search.chart}
+        label={t("measurements.daily_steps.progress")}
         layout={layout}
+        readouts={readouts}
         start={format.full(chart[0]!.from)}
       >
         {goal !== null && (
@@ -101,38 +114,7 @@ export function DailyStepsProgressChart() {
         )}
 
         <ui.LineChartArea layout={layout} />
-
-        <g data-color="brand-300" fill="currentColor" stroke="transparent" strokeWidth={POINT_HIT_RADIUS}>
-          {layout.points.map((coordinates, index) => {
-            const point = chart[index]!;
-
-            return (
-              <circle
-                cx={coordinates.x}
-                cy={coordinates.y}
-                data-hover-opacity="full"
-                data-opacity="none"
-                // eslint-disable-next-line react/no-array-index-key
-                key={index}
-                r="4"
-              >
-                <title>
-                  {point.count === 1
-                    ? t("measurements.daily_steps.progress.point", {
-                        date: format.full(point.from),
-                        steps: steps(point.steps),
-                      })
-                    : t("measurements.daily_steps.progress.week", {
-                        range: format.range(point.from, point.to),
-                        steps: steps(point.steps),
-                        count: point.count,
-                      })}
-                </title>
-              </circle>
-            );
-          })}
-        </g>
-      </ui.LineChart>
+      </ui.LineChartScrubber>
     </div>
   );
 }

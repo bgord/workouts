@@ -192,3 +192,6 @@ body:has([data-log-panel]) {
 .line-chart-dates {
   grid-column: 2;
 }
+.line-chart > [data-scrub] {
+  touch-action: pan-y;
+}
