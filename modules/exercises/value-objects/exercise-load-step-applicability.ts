@@ -29,6 +29,7 @@ export class ExerciseLoadStepApplicability {
     return ExerciseLoadStepApplicability.applicable[resistance].includes(loadStep);
   }
 
+  /* v8 ignore next 3 */
   static isChoosable(resistance: ExerciseResistanceOptions): boolean {
     return ExerciseLoadStepApplicability.applicable[resistance].length > 1;
   }

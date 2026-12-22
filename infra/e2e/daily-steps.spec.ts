@@ -77,6 +77,15 @@ test.describe("Daily steps - athlete", () => {
     await expect(page.getByRole("combobox", { name: "Group by" })).toHaveValue("daily");
   });
 
+  test("clears the progress chart granularity", async ({ page }) => {
+    await page.goto("/measurements/daily-steps?chart=daily");
+
+    await page.getByRole("button", { name: "Clear", exact: true, disabled: false }).click();
+
+    await expect(page).toHaveURL("/measurements/daily-steps");
+    await expect(page.getByRole("combobox", { name: "Group by" })).toHaveValue("weekly");
+  });
+
   test("scrubs the progress chart with the keyboard", async ({ page }) => {
     const scrubber = page.getByRole("slider", { name: "Progress" });
 

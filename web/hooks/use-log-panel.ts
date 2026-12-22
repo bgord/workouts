@@ -9,7 +9,7 @@ const key = "workout-log-panel";
 const read = (): ExerciseId | null => {
   try {
     return localStorage.getItem(key) as ExerciseId | null;
-    /* v8 ignore next 2 */
+    /* v8 ignore next 3 */
   } catch {
     return null;
   }

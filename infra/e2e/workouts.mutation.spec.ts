@@ -155,7 +155,7 @@ test.describe("Workouts - athlete-mutation", () => {
     await scheduledFor.fill(date);
     await page.getByRole("button", { name: "Save", exact: true }).click();
 
-    await expect(page.getByRole("button", { name: /^Change date/ })).toBeVisible();
+    await expect(scheduledFor).toBeHidden();
 
     await page.reload();
     await page.getByRole("button", { name: /^Change date/ }).click();

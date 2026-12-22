@@ -58,6 +58,15 @@ test.describe("Body weight - athlete", () => {
     await expect(page.getByRole("combobox", { name: "Group by" })).toHaveValue("daily");
   });
 
+  test("clears the progress chart granularity", async ({ page }) => {
+    await page.goto("/measurements/body-weight?chart=daily");
+
+    await page.getByRole("button", { name: "Clear", exact: true, disabled: false }).click();
+
+    await expect(page).toHaveURL("/measurements/body-weight");
+    await expect(page.getByRole("combobox", { name: "Group by" })).toHaveValue("weekly");
+  });
+
   test("scrubs the progress chart with the keyboard", async ({ page }) => {
     const scrubber = page.getByRole("slider", { name: "Progress" });
 
@@ -90,6 +99,15 @@ test.describe("Body weight - athlete", () => {
 
     await expect(page).toHaveURL("/measurements/body-weight?month=all");
     await expect(page.getByRole("combobox", { name: "Month" })).toHaveValue("all");
+  });
+
+  test("clears the history month", async ({ page }) => {
+    await page.goto("/measurements/body-weight?month=all");
+
+    await page.getByRole("button", { name: "Clear", exact: true, disabled: false }).click();
+
+    await expect(page).toHaveURL("/measurements/body-weight");
+    await expect(page.getByRole("combobox", { name: "Month" })).not.toHaveValue("all");
   });
 
   test("falls back to the default month for an invalid month", async ({ page }) => {

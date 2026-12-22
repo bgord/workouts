@@ -246,6 +246,21 @@ test.describe("Exercise - admin", () => {
     await expect(page.getByText("Seated fly on the machine, squeeze at the front.")).toBeHidden();
   });
 
+  test("shows the error when changing the load step fails", async ({ page }) => {
+    await page.route("**/api/exercises/*/load-step", (route) => route.fulfill({ status: 500 }));
+    await page.goto(`/catalog/exercise/${fixtures.exercises.pecDeck.id}`);
+
+    await page.getByRole("button", { name: /^Change load step/ }).click();
+    await page.getByRole("group", { name: "Load step" }).getByText("Dumbbells", { exact: true }).click();
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+
+    await expect(page.getByText("Could not change the load step", { exact: true })).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("button", { name: "Change load step: Dumbbells" })).toBeHidden();
+  });
+
   test("shows the error when changing the image fails", async ({ page }) => {
     const image = page.getByRole("img", { name: fixtures.exercises.pecDeck.name });
 

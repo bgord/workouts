@@ -36,6 +36,7 @@ test.describe("Plan - builder", () => {
     expect(copied).toContain(
       `- ${fixtures.exercises.overheadPressSeatedDumbbells.name}: 3 x 8-10, double progression`,
     );
+    await expect(page.getByRole("menuitem", { name: "Copied" })).toBeHidden();
   });
 
   test("shows the error when copying the plan outline fails", async ({ page }) => {

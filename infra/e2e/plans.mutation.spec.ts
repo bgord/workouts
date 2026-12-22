@@ -320,6 +320,17 @@ test.describe("Plans - drafter", () => {
     await expect(page.getByText("Chest and lat stretch, 2 minutes each")).toBeHidden();
   });
 
+  test("shows the cleared cool-down in the plan history", async ({ page }) => {
+    const dialog = page.getByRole("dialog", { name: "Plan history" });
+
+    await page.goto(`/plans/${fixtures.drafter.plan.id}`);
+
+    await page.getByRole("button", { name: "More actions" }).click();
+    await page.getByRole("menuitem", { name: "History" }).click();
+
+    await expect(dialog.getByText("Cleared the cool-down in Push A", { exact: true })).toBeVisible();
+  });
+
   test("rejects an exercise instruction with invalid sets and reps range", async ({ page }) => {
     await page.goto(`/plans/${fixtures.drafter.plan.id}`);
     await page.getByRole("button", { name: "Details: Push A", exact: true }).click();
@@ -737,6 +748,14 @@ test.describe("Plans - archivist-mutation", () => {
       .click();
 
     await expect(page).toHaveURL("/plans");
+    await expect(page.getByRole("link", { name: fixtures.archivistMutation.plan.name })).toBeHidden();
+    await expect
+      .poll(async () => {
+        const requests = await page.requests();
+
+        return requests.filter((request) => request.url().endsWith("/api/plans/list")).length;
+      })
+      .toEqual(2);
 
     await page.reload();
 

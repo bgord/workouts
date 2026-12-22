@@ -246,6 +246,19 @@ test.describe("Body parts - athlete", () => {
     ).toBeVisible();
   });
 
+  test("shows the change since the latest measurement", async ({ page }) => {
+    const dialog = page.getByRole("dialog", { name: `Measure ${fixtures.athlete.bodyParts.waist.name}` });
+
+    await page.goto("/measurements/body-parts");
+
+    await page.getByRole("button", { name: `Measure ${fixtures.athlete.bodyParts.waist.name}` }).click();
+    await page.getByRole("spinbutton", { name: "Circumference" }).fill("150");
+
+    await expect(dialog.getByRole("img", { name: "Increase" })).toBeVisible();
+    await expect(dialog.getByText("since", { exact: true })).toBeVisible();
+    await expect(dialog.getByText("No change since", { exact: true })).toBeHidden();
+  });
+
   test("shows the error when measuring a body part fails", async ({ page }) => {
     await page.route("**/api/measurements/body-part/*/measure", (route) => route.fulfill({ status: 500 }));
     await page.goto("/measurements/body-parts");

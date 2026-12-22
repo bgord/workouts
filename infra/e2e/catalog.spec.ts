@@ -166,6 +166,24 @@ test.describe("Catalog - admin", () => {
     await expect(page.getByRole("button", { name: "Categories", exact: true })).toBeEnabled();
   });
 
+  test("shows the empty state without categories", async ({ page }) => {
+    const dialog = page.getByRole("dialog", { name: "Categories" });
+
+    await page.goto("/");
+    await page.route("**/api/exercises/category/list", async (route) => {
+      const response = await route.fetch();
+      const json = await response.json();
+
+      await route.fulfill({ response, json: { ...json, data: [] } });
+    });
+
+    await page.getByRole("navigation").getByRole("link", { name: "Catalog" }).click();
+    await page.getByRole("button", { name: "Categories", exact: true }).click();
+
+    await expect(dialog.getByText("No categories yet", { exact: true })).toBeVisible();
+    await expect(dialog.getByText("Add one above to group your exercises", { exact: true })).toBeVisible();
+  });
+
   test("lists the categories with their exercises", async ({ page }) => {
     const dialog = page.getByRole("dialog", { name: "Categories" });
     const biceps = dialog.getByRole("listitem", { name: fixtures.categories.biceps.name });
@@ -254,6 +272,27 @@ test.describe("Catalog - admin", () => {
 
     await expect(categoryDelete).toBeHidden();
     await expect(categories).toBeVisible();
+  });
+
+  test("keeps the chosen load step while it applies to the resistance", async ({ page }) => {
+    const dialog = page.getByRole("dialog", { name: "New exercise" });
+    const loadStep = page.getByRole("group", { name: "Load step" });
+
+    await page.goto("/catalog");
+
+    await page.getByRole("button", { name: "New exercise" }).click();
+    await page.getByLabel("Exercise name").fill("Neck curl");
+    await page
+      .getByLabel("Description")
+      .fill("Lie on your back, curl the head up with a plate on the forehead.");
+    await page.getByRole("button", { name: "Next", exact: true }).click();
+    await loadStep.getByText("10 kg", { exact: true }).click();
+
+    await expect(loadStep.getByRole("radio", { name: "10 kg", exact: true })).toBeChecked();
+
+    await dialog.getByText("Bodyweight", { exact: true }).click();
+
+    await expect(loadStep).toBeHidden();
   });
 
   test("shows the error when adding an exercise fails", async ({ page }) => {

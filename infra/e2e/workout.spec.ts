@@ -90,6 +90,34 @@ test.describe("Workout - athlete", () => {
     ).toBeVisible();
   });
 
+  test("marks the skipped sessions after opening the history", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: fixtures.athlete.skippedExercise.name, exact: true });
+    const note = row.getByRole("note", { name: "Last 3 sessions in this section", exact: true });
+
+    await page.goto(`/workouts/${fixtures.athlete.scheduledWorkout.id}`);
+
+    await row.getByRole("button", { name: "Set target", exact: true }).click();
+    await row.getByRole("button", { name: "History", exact: true }).click();
+
+    await expect(note.getByText("skipped", { exact: true })).toHaveCount(3);
+  });
+
+  test("toggles the exercise description", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: fixtures.exercises.pullUp.name, exact: true });
+    const toggle = row.getByRole("button", { name: "Description", exact: true });
+    const description = row.getByText(fixtures.exercises.pullUp.description, { exact: true });
+
+    await page.goto(`/workouts/${fixtures.athlete.scheduledWorkout.id}`);
+
+    await toggle.click();
+
+    await expect(description).toBeVisible();
+
+    await toggle.click();
+
+    await expect(description).toBeHidden();
+  });
+
   test("shows the error when changing the date fails", async ({ page }) => {
     const scheduledFor = page.getByLabel("Scheduled for");
 
@@ -245,6 +273,26 @@ test.describe("Workout - active", () => {
     await expect(head.getByText("3 of 6", { exact: true })).toBeVisible();
     await expect(head.getByText("3×8 25 kg", { exact: true })).toBeVisible();
     await expect(head.getByRole("img", { name: "0 / 3" })).toBeVisible();
+  });
+
+  test("shows the exercise deleted from the catalog in the log panel head", async ({ page }) => {
+    const panel = page.getByRole("dialog", { name: "Logging panel" });
+    const head = panel.getByRole("group", { name: fixtures.exercises.tricepsPushDownBar.name, exact: true });
+
+    await page.goto("/workouts?filter=all_time");
+    await page.route(`**/api/workouts/${fixtures.active.workout.id}`, async (route) => {
+      const response = await route.fetch();
+      const json = await response.json();
+
+      for (const exercise of json.data.exercises) exercise.actions.catalogView.available = false;
+
+      await route.fulfill({ response, json });
+    });
+    await page.getByTestId(`workout-${fixtures.active.workout.id}`).click();
+    await page.getByRole("button", { name: "Continue" }).click();
+
+    await expect(head.getByText(fixtures.exercises.tricepsPushDownBar.name, { exact: true })).toBeVisible();
+    await expect(head.getByRole("link")).toHaveCount(0);
   });
 
   test("goes back from the exercise to the workout it was opened from in the log panel", async ({ page }) => {
@@ -834,6 +882,25 @@ test.describe("Workout - active", () => {
     await expect(
       page.getByRole("link", { name: fixtures.exercises.overheadPressSeatedDumbbells.name, exact: true }),
     ).toBeVisible();
+  });
+
+  test("shows the error when removing an exercise without logged sets fails", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: fixtures.exercises.tricepsPushDownBar.name, exact: true });
+
+    await page.route("**/api/workouts/*/exercise/*", (route) =>
+      route.request().method() === "DELETE" ? route.fulfill({ status: 500 }) : route.continue(),
+    );
+    await page.goto(`/workouts/${fixtures.active.workout.id}`);
+
+    await row
+      .getByRole("button", { name: `Remove ${fixtures.exercises.tricepsPushDownBar.name}`, exact: true })
+      .click();
+
+    await expect(row.getByText("Could not remove the exercise", { exact: true })).toBeVisible();
+
+    await page.reload();
+
+    await expect(row).toBeVisible();
   });
 
   test("shows the error when logging a set fails", async ({ page }) => {
