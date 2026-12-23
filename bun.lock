@@ -6,8 +6,8 @@
       "name": "workouts",
       "dependencies": {
         "@bgord/bun": "1.26.0",
-        "@bgord/design": "2.1.14",
-        "@bgord/ui": "0.10.31",
+        "@bgord/design": "2.1.15",
+        "@bgord/ui": "0.10.32",
         "@tanstack/react-router": "1.171.0",
         "better-auth": "1.7.31",
         "csv-parse": "7.0.3",
@@ -52,11 +52,11 @@
 
     "@bgord/bun": ["@bgord/bun@1.26.0", "", { "dependencies": { "@bgord/tools": "1.8.1", "@hono/bun": "1.0.2", "hono": "5.0.3" }, "peerDependencies": { "better-auth": "1.7.31", "nodemailer": "10.6.7" }, "optionalPeers": ["better-auth", "nodemailer"] }, "sha512-mgtaLUr2pykuDHWvzHrxCVeMLDLw7ATEXGcI8Hz8vNk1H9codvb0mTjyxFapVdjTQOI9eF9cTaYOm2src9AX9g=="],
 
-    "@bgord/design": ["@bgord/design@2.1.14", "", { "bin": { "bgord-css-purge": "dist/css-purge.js" } }, "sha512-LM3Tj1zJYOMch/eG6MnoH2wgEws6zUeye9dXB/FIWw6km5b9JiAW3qcSWwkjaz8aWMmlKAUIHtWSKKz7PqEUxQ=="],
+    "@bgord/design": ["@bgord/design@2.1.15", "", { "bin": { "bgord-css-purge": "dist/css-purge.js" } }, "sha512-3qECAWwcyFCGBTq/feAoXWlnlz+7TRKy/h6kpfKe/E/ROYnmGz1HrEDOeRcmKU6t2dE8JlSZIzic8k0t/FenSw=="],
 
     "@bgord/tools": ["@bgord/tools@1.8.1", "", { "dependencies": { "valibot": "1.6.0" } }, "sha512-7/RSQLFSmlQBAjp5nW3qgFMIz/TUjRQp6sM+emGJxCzUc1wTtkdzJLiYQlvqVPtuOc42crK6UQA1uVYRgYlVkw=="],
 
-    "@bgord/ui": ["@bgord/ui@0.10.31", "", { "dependencies": { "tinykeys": "4.0.1" }, "peerDependencies": { "react": "19.3.1", "react-dom": "19.3.1" } }, "sha512-jU38tnZ6qUGSQoMmVoEySx6R6dcyJDXj1HK1O9Z0E+neNo6A7lMK7vuJUXBH38Sszl4FzjQDi4ZQsHKUxUUmgw=="],
+    "@bgord/ui": ["@bgord/ui@0.10.32", "", { "dependencies": { "tinykeys": "4.0.1" }, "peerDependencies": { "react": "19.3.1", "react-dom": "19.3.1" } }, "sha512-nL86r4pkQWBI+FcWvxscSLNhnbn4AZ2hmczYJWBFF63wbL1W6Hx7klzShuE+1Zvy0O0d/fT00ACqmOJjfkM15g=="],
 
     "@drizzle-team/brocli": ["@drizzle-team/brocli@0.10.2", "", {}, "sha512-z33Il7l5dKjUgGULTqBsQBQwckHh5AbIuxhdsIxDDiZAzBOrZO6q9ogcWC65kU382AfynTfgNumVcNIjuIua6w=="],
 

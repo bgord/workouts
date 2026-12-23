@@ -17,8 +17,8 @@
   },
   "dependencies": {
     "@bgord/bun": "1.26.0",
-    "@bgord/design": "2.1.14",
-    "@bgord/ui": "0.10.31",
+    "@bgord/design": "2.1.15",
+    "@bgord/ui": "0.10.32",
     "@tanstack/react-router": "1.171.0",
     "better-auth": "1.7.31",
     "csv-parse": "7.0.3",
