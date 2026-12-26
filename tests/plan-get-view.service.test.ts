@@ -12,22 +12,27 @@ describe("PlanGetView", () => {
         sections: [
           {
             ...mocks.planSection,
-            exerciseInstructions: [
+            movements: [
               {
-                id: mocks.exerciseInstruction.id,
-                sets: mocks.exerciseInstruction.sets,
-                reps: mocks.exerciseInstruction.reps,
-                progression: mocks.progression,
-                rir: null,
-                exercise: {
-                  ...mocks.exercise,
-                  categoryAssignments: [
-                    {
-                      role: Exercises.VO.ExerciseCategoryRoleOptions.primary,
-                      category: mocks.exerciseCategory,
+                ...mocks.movementSnapshot,
+                exerciseInstructions: [
+                  {
+                    id: mocks.exerciseInstruction.id,
+                    sets: mocks.exerciseInstruction.sets,
+                    reps: mocks.exerciseInstruction.reps,
+                    progression: mocks.progression,
+                    rir: null,
+                    exercise: {
+                      ...mocks.exercise,
+                      categoryAssignments: [
+                        {
+                          role: Exercises.VO.ExerciseCategoryRoleOptions.primary,
+                          category: mocks.exerciseCategory,
+                        },
+                      ],
                     },
-                  ],
-                },
+                  },
+                ],
               },
             ],
           },
@@ -43,28 +48,33 @@ describe("PlanGetView", () => {
         sections: [
           {
             ...mocks.planSection,
-            exerciseInstructions: [
+            movements: [
               {
-                id: mocks.exerciseInstruction.id,
-                sets: mocks.exerciseInstruction.sets,
-                reps: mocks.exerciseInstruction.reps,
-                progression: mocks.progression,
-                rir: null,
-                exercise: {
-                  ...mocks.exercise,
-                  progressionMethods: [
-                    Plans.VO.ProgressionMethodOptions.double_progression,
-                    Plans.VO.ProgressionMethodOptions.linear_progression,
-                    Plans.VO.ProgressionMethodOptions.rep_progression,
-                    Plans.VO.ProgressionMethodOptions.none,
-                  ],
-                },
-                actions: {
-                  update: mocks.actionAvailable,
-                  moveUp: mocks.actionUnavailable,
-                  moveDown: mocks.actionUnavailable,
-                  remove: mocks.actionAvailable,
-                },
+                ...mocks.movementSnapshot,
+                exerciseInstructions: [
+                  {
+                    id: mocks.exerciseInstruction.id,
+                    sets: mocks.exerciseInstruction.sets,
+                    reps: mocks.exerciseInstruction.reps,
+                    progression: mocks.progression,
+                    rir: null,
+                    exercise: {
+                      ...mocks.exercise,
+                      progressionMethods: [
+                        Plans.VO.ProgressionMethodOptions.double_progression,
+                        Plans.VO.ProgressionMethodOptions.linear_progression,
+                        Plans.VO.ProgressionMethodOptions.rep_progression,
+                        Plans.VO.ProgressionMethodOptions.none,
+                      ],
+                    },
+                    actions: {
+                      update: mocks.actionAvailable,
+                      moveUp: mocks.actionUnavailable,
+                      moveDown: mocks.actionUnavailable,
+                      remove: mocks.actionAvailable,
+                    },
+                  },
+                ],
               },
             ],
             actions: { exerciseInstructionAdd: mocks.actionAvailable },
@@ -97,14 +107,19 @@ describe("PlanGetView", () => {
         sections: [
           {
             ...mocks.planSection,
-            exerciseInstructions: [
+            movements: [
               {
-                id: mocks.exerciseInstruction.id,
-                sets: mocks.exerciseInstruction.sets,
-                reps: mocks.exerciseInstruction.reps,
-                progression: mocks.progression,
-                rir: null,
-                exercise: { ...mocks.exercise, categoryAssignments: [] },
+                ...mocks.movementSnapshot,
+                exerciseInstructions: [
+                  {
+                    id: mocks.exerciseInstruction.id,
+                    sets: mocks.exerciseInstruction.sets,
+                    reps: mocks.exerciseInstruction.reps,
+                    progression: mocks.progression,
+                    rir: null,
+                    exercise: { ...mocks.exercise, categoryAssignments: [] },
+                  },
+                ],
               },
             ],
           },

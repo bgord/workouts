@@ -20,7 +20,7 @@ class GetPlanQueryDrizzle implements Plans.Queries.GetPlan {
             orderBy: asc(Schema.planSections.createdAt),
             with: {
               movements: {
-                columns: {},
+                columns: { id: true, name: true },
                 orderBy: asc(Schema.planSectionMovements.position),
                 with: {
                   exerciseInstructions: {
@@ -62,16 +62,7 @@ class GetPlanQueryDrizzle implements Plans.Queries.GetPlan {
 
     if (!plan) return null;
 
-    const sections = plan.sections.map(({ movements, ...section }) => ({
-      ...section,
-      exerciseInstructions: movements.flatMap((movement) => movement.exerciseInstructions),
-    }));
-
-    return new Plans.Services.PlanGetView({
-      plan: { ...plan, sections },
-      activeCount,
-      categories,
-    }).calculate();
+    return new Plans.Services.PlanGetView({ plan, activeCount, categories }).calculate();
   }
 }
 

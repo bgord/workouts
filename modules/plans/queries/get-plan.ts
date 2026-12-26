@@ -16,8 +16,12 @@ export type PlanExerciseInstruction = Omit<VO.ExerciseInstructionSnapshot, "exer
   actions: ExerciseInstructionActions;
 };
 
-export type PlanSection = Omit<VO.PlanSectionSnapshot, "exerciseInstructions"> & {
+export type PlanMovement = Omit<VO.MovementSnapshot, "exerciseInstructions"> & {
   exerciseInstructions: Array<PlanExerciseInstruction>;
+};
+
+export type PlanSection = Omit<VO.PlanSectionSnapshot, "movements"> & {
+  movements: Array<PlanMovement>;
   actions: PlanSectionActions;
 };
 

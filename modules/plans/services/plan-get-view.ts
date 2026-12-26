@@ -16,8 +16,12 @@ type PlanGetViewExerciseInstruction = Omit<VO.ExerciseInstructionSnapshot, "exer
   };
 };
 
-type PlanGetViewSection = Omit<VO.PlanSectionSnapshot, "exerciseInstructions"> & {
+type PlanGetViewMovement = Omit<VO.MovementSnapshot, "exerciseInstructions"> & {
   exerciseInstructions: Array<PlanGetViewExerciseInstruction>;
+};
+
+type PlanGetViewSection = Omit<VO.PlanSectionSnapshot, "movements"> & {
+  movements: Array<PlanGetViewMovement>;
 };
 
 type PlanGetViewFacts = {
@@ -34,38 +38,50 @@ export class PlanGetView {
 
     const data = {
       ...plan,
-      sections: plan.sections.map((section) => ({
-        ...section,
-        exerciseInstructions: section.exerciseInstructions.map((exerciseInstruction) => {
-          const { categoryAssignments, ...exercise } = exerciseInstruction.exercise;
+      sections: plan.sections.map((section) => {
+        const exerciseInstructions = section.movements.flatMap((movement) => movement.exerciseInstructions);
 
-          return {
-            ...exerciseInstruction,
-            exercise: {
-              ...exercise,
-              progressionMethods: VO.ProgressionMethodApplicability.options(exercise.resistance),
-            },
-            actions: new PlanGetExerciseInstructionActions({
-              status: plan.status,
-              section,
-              exerciseInstructionId: exerciseInstruction.id,
-            }).calculate(),
-          };
-        }),
-        actions: new PlanGetSectionActions({ status: plan.status, section }).calculate(),
-      })),
+        return {
+          ...section,
+          movements: section.movements.map((movement) => ({
+            ...movement,
+            exerciseInstructions: movement.exerciseInstructions.map((exerciseInstruction) => {
+              const { categoryAssignments, ...exercise } = exerciseInstruction.exercise;
+
+              return {
+                ...exerciseInstruction,
+                exercise: {
+                  ...exercise,
+                  progressionMethods: VO.ProgressionMethodApplicability.options(exercise.resistance),
+                },
+                actions: new PlanGetExerciseInstructionActions({
+                  status: plan.status,
+                  section: { exerciseInstructions },
+                  exerciseInstructionId: exerciseInstruction.id,
+                }).calculate(),
+              };
+            }),
+          })),
+          actions: new PlanGetSectionActions({
+            status: plan.status,
+            section: { exerciseInstructions },
+          }).calculate(),
+        };
+      }),
     };
 
     const coverage = new PlanCategoryCoverage({
       categories,
       instructions: plan.sections.flatMap((section) =>
-        section.exerciseInstructions.map((exerciseInstruction) => ({
-          sets: exerciseInstruction.sets,
-          categories: exerciseInstruction.exercise.categoryAssignments.map((assignment) => ({
-            ...assignment.category,
-            role: assignment.role,
+        section.movements
+          .flatMap((movement) => movement.exerciseInstructions)
+          .map((exerciseInstruction) => ({
+            sets: exerciseInstruction.sets,
+            categories: exerciseInstruction.exercise.categoryAssignments.map((assignment) => ({
+              ...assignment.category,
+              role: assignment.role,
+            })),
           })),
-        })),
       ),
     }).calculate();
 

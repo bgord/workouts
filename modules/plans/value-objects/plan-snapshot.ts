@@ -1,6 +1,8 @@
 import type * as tools from "@bgord/tools";
 import type * as Exercises from "+exercises";
 import type { ExerciseInstructionIdType } from "./exercise-instruction-id";
+import type { MovementIdType } from "./movement-id";
+import type { MovementNameType } from "./movement-name";
 import type { PlanDescriptionType } from "./plan-description";
 import type { PlanIdType } from "./plan-id";
 import type { PlanNameType } from "./plan-name";
@@ -23,12 +25,18 @@ export type ExerciseInstructionSnapshot = {
   rir: RirTargetType | null;
 };
 
+export type MovementSnapshot = {
+  id: MovementIdType;
+  name: MovementNameType;
+  exerciseInstructions: Array<ExerciseInstructionSnapshot>;
+};
+
 export type PlanSectionSnapshot = {
   id: PlanSectionIdType;
   name: PlanSectionNameType;
   warmup: PlanSectionWarmupType | null;
   cooldown: PlanSectionCooldownType | null;
-  exerciseInstructions: Array<ExerciseInstructionSnapshot>;
+  movements: Array<MovementSnapshot>;
 };
 
 export type PlanSnapshot = {

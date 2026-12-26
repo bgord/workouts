@@ -6,7 +6,7 @@ describe("PlanGetExerciseInstructionActions", () => {
   test("draft - first", () => {
     const actions = new Plans.Services.PlanGetExerciseInstructionActions({
       status: Plans.VO.PlanStatusEnum.draft,
-      section: mocks.planSectionWithTwoExerciseInstructions,
+      section: mocks.movementWithTwoExercises,
       exerciseInstructionId: mocks.exerciseInstruction.id,
     });
 
@@ -25,8 +25,8 @@ describe("PlanGetExerciseInstructionActions", () => {
   test("draft - last", () => {
     const actions = new Plans.Services.PlanGetExerciseInstructionActions({
       status: Plans.VO.PlanStatusEnum.draft,
-      section: mocks.planSectionWithTwoExerciseInstructions,
-      exerciseInstructionId: mocks.otherExerciseInstruction.id,
+      section: mocks.movementWithTwoExercises,
+      exerciseInstructionId: mocks.otherExerciseInstructionWithAnotherExercise.id,
     });
 
     expect(actions.calculate()).toEqual({
@@ -44,7 +44,7 @@ describe("PlanGetExerciseInstructionActions", () => {
   test("draft - single", () => {
     const actions = new Plans.Services.PlanGetExerciseInstructionActions({
       status: Plans.VO.PlanStatusEnum.draft,
-      section: mocks.planSection,
+      section: mocks.movement,
       exerciseInstructionId: mocks.exerciseInstruction.id,
     });
 
@@ -59,7 +59,7 @@ describe("PlanGetExerciseInstructionActions", () => {
   test("finalized", () => {
     const actions = new Plans.Services.PlanGetExerciseInstructionActions({
       status: Plans.VO.PlanStatusEnum.finalized,
-      section: mocks.planSectionWithTwoExerciseInstructions,
+      section: mocks.movementWithTwoExercises,
       exerciseInstructionId: mocks.exerciseInstruction.id,
     });
 

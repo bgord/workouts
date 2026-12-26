@@ -198,60 +198,67 @@ export const planSummary: Plans.VO.PlanSummary = {
   updatedAt: T0.ms,
   sections: tools.Int.nonNegative(2),
 };
+const exerciseInstructionSnapshot: Plans.VO.ExerciseInstructionSnapshot = {
+  id: exerciseInstruction.id,
+  exercise,
+  sets: exerciseInstruction.sets,
+  reps: exerciseInstruction.reps,
+  progression,
+  rir: null,
+};
+
+const otherExerciseInstructionSnapshot: Plans.VO.ExerciseInstructionSnapshot = {
+  id: otherExerciseInstruction.id,
+  exercise,
+  sets: otherExerciseInstruction.sets,
+  reps: otherExerciseInstruction.reps,
+  progression,
+  rir: null,
+};
+
+export const movementSnapshot: Plans.VO.MovementSnapshot = {
+  id: movementId,
+  name: movementName,
+  exerciseInstructions: [exerciseInstructionSnapshot],
+};
+
+const anotherMovementSnapshot: Plans.VO.MovementSnapshot = {
+  id: anotherMovementId,
+  name: anotherMovementName,
+  exerciseInstructions: [otherExerciseInstructionSnapshot],
+};
+
 export const planSection: Plans.VO.PlanSectionSnapshot = {
   id: planSectionId,
   name: planSectionName,
   warmup: planSectionWarmup,
   cooldown: planSectionCooldown,
-  exerciseInstructions: [
-    {
-      id: exerciseInstruction.id,
-      exercise,
-      sets: exerciseInstruction.sets,
-      reps: exerciseInstruction.reps,
-      progression,
-      rir: null,
-    },
-  ],
+  movements: [movementSnapshot],
 };
 const anotherPlanSection: Plans.VO.PlanSectionSnapshot = {
   id: anotherPlanSectionId,
   name: anotherPlanSectionName,
   warmup: null,
   cooldown: null,
-  exerciseInstructions: [
-    {
-      id: otherExerciseInstruction.id,
-      exercise,
-      sets: otherExerciseInstruction.sets,
-      reps: otherExerciseInstruction.reps,
-      progression,
-      rir: null,
-    },
-  ],
+  movements: [anotherMovementSnapshot],
 };
 
-export const planSectionAtInstructionLimit: Plans.VO.PlanSectionSnapshot = {
+const planSectionAtInstructionLimit: Plans.VO.PlanSectionSnapshot = {
   id: planSectionId,
   name: planSectionName,
   warmup: null,
   cooldown: null,
-  exerciseInstructions: Array.from({ length: Plans.VO.PlanSectionExerciseInstructionLimitMax }, () => ({
-    id: v.parse(Plans.VO.ExerciseInstructionId, crypto.randomUUID()),
-    exercise,
-    sets: exerciseInstruction.sets,
-    reps: exerciseInstruction.reps,
-    progression,
-    rir: null,
-  })),
-};
+  movements: Array.from({ length: Plans.VO.PlanSectionExerciseInstructionLimitMax }, () => {
+    const id = crypto.randomUUID();
 
-export const planSectionWithTwoExerciseInstructions: Plans.VO.PlanSectionSnapshot = {
-  id: planSectionId,
-  name: planSectionName,
-  warmup: null,
-  cooldown: null,
-  exerciseInstructions: [...planSection.exerciseInstructions, ...anotherPlanSection.exerciseInstructions],
+    return {
+      id: v.parse(Plans.VO.MovementId, id),
+      name: movementName,
+      exerciseInstructions: [
+        { ...exerciseInstructionSnapshot, id: v.parse(Plans.VO.ExerciseInstructionId, id) },
+      ],
+    };
+  }),
 };
 
 export const planSectionEmpty: Plans.VO.PlanSectionSnapshot = {
@@ -259,7 +266,7 @@ export const planSectionEmpty: Plans.VO.PlanSectionSnapshot = {
   name: anotherPlanSectionName,
   warmup: null,
   cooldown: null,
-  exerciseInstructions: [],
+  movements: [],
 };
 
 export const planSectionsAtLimit: ReadonlyArray<Plans.VO.PlanSectionSnapshot> = Array.from(
@@ -282,15 +289,8 @@ export const planWithRir: Plans.VO.PlanSnapshot = {
   sections: [
     {
       ...planSection,
-      exerciseInstructions: [
-        {
-          id: exerciseInstruction.id,
-          exercise,
-          sets: exerciseInstruction.sets,
-          reps: exerciseInstruction.reps,
-          progression,
-          rir: rirTarget,
-        },
+      movements: [
+        { ...movementSnapshot, exerciseInstructions: [{ ...exerciseInstructionSnapshot, rir: rirTarget }] },
       ],
     },
   ],
@@ -305,15 +305,18 @@ export const planWithSectionActions: Plans.Queries.PlanGetResponse["data"] = {
   ...plan,
   sections: plan.sections.map((section) => ({
     ...section,
-    exerciseInstructions: section.exerciseInstructions.map((exerciseInstruction) => ({
-      ...exerciseInstruction,
-      exercise: { ...exerciseInstruction.exercise, progressionMethods: exerciseProgressionMethods },
-      actions: {
-        update: { available: true, enabled: true, hints: [] },
-        moveUp: { available: true, enabled: true, hints: [] },
-        moveDown: { available: true, enabled: true, hints: [] },
-        remove: { available: true, enabled: true, hints: [] },
-      },
+    movements: section.movements.map((movement) => ({
+      ...movement,
+      exerciseInstructions: movement.exerciseInstructions.map((exerciseInstruction) => ({
+        ...exerciseInstruction,
+        exercise: { ...exerciseInstruction.exercise, progressionMethods: exerciseProgressionMethods },
+        actions: {
+          update: { available: true, enabled: true, hints: [] },
+          moveUp: { available: true, enabled: true, hints: [] },
+          moveDown: { available: true, enabled: true, hints: [] },
+          remove: { available: true, enabled: true, hints: [] },
+        },
+      })),
     })),
     actions: { exerciseInstructionAdd: { available: true, enabled: true, hints: [] } },
   })),

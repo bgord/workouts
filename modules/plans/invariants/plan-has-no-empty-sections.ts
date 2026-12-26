@@ -5,13 +5,13 @@ class PlanHasNoEmptySectionsError extends Error {}
 
 type PlanHasNoEmptySectionsConfigType = {
   planSections: ReadonlyArray<{
-    exerciseInstructions: ReadonlyArray<Pick<VO.ExerciseInstructionType, "id">>;
+    movements: ReadonlyArray<Pick<VO.Movement, "id">>;
   }>;
 };
 
 class PlanHasNoEmptySectionsFactory extends bg.Invariant<PlanHasNoEmptySectionsConfigType> {
   passes(config: PlanHasNoEmptySectionsConfigType) {
-    return config.planSections.every((section) => section.exerciseInstructions.length > 0);
+    return config.planSections.every((section) => section.movements.length > 0);
   }
 
   message = "plan.has.no.empty.sections";

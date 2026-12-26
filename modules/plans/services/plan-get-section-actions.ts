@@ -6,7 +6,7 @@ import { PlanSectionExerciseInstructionLimit } from "../invariants/plan-section-
 
 type PlanGetSectionActionsFacts = {
   status: VO.PlanStatusEnum;
-  section: VO.PlanSectionSnapshot;
+  section: { exerciseInstructions: ReadonlyArray<Pick<VO.ExerciseInstructionSnapshot, "id">> };
 };
 
 export class PlanGetSectionActions {

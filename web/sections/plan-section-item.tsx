@@ -34,9 +34,9 @@ export function PlanSectionItem(props: { section: PlanSection; first: boolean; l
 
         {planSectionRename.off && (
           <small data-shrink="0">
-            {props.section.exerciseInstructions.length === 0
+            {props.section.movements.length === 0
               ? t("plan.section.exercise.list.empty")
-              : t("plan.section.exercise.count", { count: props.section.exerciseInstructions.length })}
+              : t("plan.section.exercise.count", { count: props.section.movements.length })}
           </small>
         )}
         {planSectionRename.off && <PlanSectionRemove {...props.section} />}

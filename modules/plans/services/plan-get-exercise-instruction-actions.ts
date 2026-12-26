@@ -8,7 +8,7 @@ import { PlanSectionExerciseInstructionPositionInRange } from "../invariants/pla
 
 type PlanGetExerciseInstructionActionsFacts = {
   status: VO.PlanStatusEnum;
-  section: VO.PlanSectionSnapshot;
+  section: { exerciseInstructions: ReadonlyArray<Pick<VO.ExerciseInstructionSnapshot, "id">> };
   exerciseInstructionId: VO.ExerciseInstructionIdType;
 };
 

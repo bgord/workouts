@@ -101,7 +101,7 @@ export function PlanSectionExerciseInstructionAdd(props: PlanSection) {
           )}
           {...planSectionExerciseInstructionAdd.props.controller}
         >
-          <ui.RowIndex aria-hidden>{props.exerciseInstructions.length + 1}</ui.RowIndex>
+          <ui.RowIndex aria-hidden>{props.movements.length + 1}</ui.RowIndex>
 
           <ui.AddPlaceholder />
 

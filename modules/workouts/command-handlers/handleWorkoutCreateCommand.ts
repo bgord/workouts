@@ -56,7 +56,7 @@ export const handleWorkoutCreateCommand =
       deps,
     );
 
-    for (const instruction of section.exerciseInstructions) {
+    for (const instruction of section.movements.flatMap((movement) => movement.exerciseInstructions)) {
       workout.addExercise(
         v.parse(WorkoutExerciseId, deps.IdProvider.generate()),
         instruction.exercise.id,

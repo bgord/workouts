@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import * as tools from "@bgord/tools";
 import * as Plans from "+plans";
 import * as mocks from "./mocks";
 
@@ -6,7 +7,7 @@ describe("PlanGetSectionActions", () => {
   test("draft", () => {
     const actions = new Plans.Services.PlanGetSectionActions({
       status: Plans.VO.PlanStatusEnum.draft,
-      section: mocks.planSectionEmpty,
+      section: { exerciseInstructions: [] },
     });
 
     expect(actions.calculate()).toEqual({ exerciseInstructionAdd: mocks.actionAvailable });
@@ -15,13 +16,7 @@ describe("PlanGetSectionActions", () => {
   test("draft - exercise instruction limit", () => {
     const actions = new Plans.Services.PlanGetSectionActions({
       status: Plans.VO.PlanStatusEnum.draft,
-      section: {
-        ...mocks.planSectionAtInstructionLimit,
-        exerciseInstructions: [
-          ...mocks.planSectionAtInstructionLimit.exerciseInstructions,
-          ...mocks.planSection.exerciseInstructions,
-        ],
-      },
+      section: { exerciseInstructions: tools.repeat(mocks.exerciseInstruction, 20) },
     });
 
     expect(actions.calculate()).toEqual({
@@ -36,7 +31,7 @@ describe("PlanGetSectionActions", () => {
   test("finalized", () => {
     const actions = new Plans.Services.PlanGetSectionActions({
       status: Plans.VO.PlanStatusEnum.finalized,
-      section: mocks.planSectionAtInstructionLimit,
+      section: { exerciseInstructions: tools.repeat(mocks.exerciseInstruction, 20) },
     });
 
     expect(actions.calculate()).toEqual({ exerciseInstructionAdd: mocks.actionUnavailable });
