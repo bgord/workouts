@@ -179,12 +179,12 @@ describe("Plan.moveSectionExerciseInstruction", async () => {
       {
         id: mocks.anotherPlanSectionId,
         name: mocks.anotherPlanSectionName,
-        exerciseInstructions: [mocks.exerciseInstruction],
+        movements: [mocks.movement],
       },
       {
         id: mocks.planSectionId,
         name: mocks.planSectionName,
-        exerciseInstructions: [mocks.otherExerciseInstruction, mocks.exerciseInstruction],
+        movements: [mocks.anotherMovement, mocks.movement],
       },
     ]);
   });
@@ -224,7 +224,7 @@ describe("Plan.moveSectionExerciseInstruction", async () => {
       {
         id: mocks.planSectionId,
         name: mocks.planSectionName,
-        exerciseInstructions: [mocks.exerciseInstruction, mocks.otherExerciseInstruction],
+        movements: [mocks.movement, mocks.anotherMovement],
       },
     ]);
   });

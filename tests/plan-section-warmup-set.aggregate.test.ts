@@ -89,12 +89,12 @@ describe("Plan.setSectionWarmup", async () => {
 
     expect(plan.pullEvents()).toEqual([mocks.GenericPlanSectionWarmupSetEvent]);
     expect<Array<Plans.VO.PlanSection>>(plan["sections"]).toEqual([
-      { id: mocks.anotherPlanSectionId, name: mocks.thirdPlanSectionName, exerciseInstructions: [] },
+      { id: mocks.anotherPlanSectionId, name: mocks.thirdPlanSectionName, movements: [] },
       {
         id: mocks.planSectionId,
         name: mocks.planSectionName,
         warmup: mocks.planSectionWarmup,
-        exerciseInstructions: [],
+        movements: [],
       },
     ]);
   });
@@ -141,7 +141,7 @@ describe("Plan.setSectionWarmup", async () => {
 
     expect(plan.pullEvents()).toEqual([mocks.GenericPlanSectionWarmupUnsetEvent]);
     expect<Array<Plans.VO.PlanSection>>(plan["sections"]).toEqual([
-      { id: mocks.planSectionId, name: mocks.planSectionName, warmup: undefined, exerciseInstructions: [] },
+      { id: mocks.planSectionId, name: mocks.planSectionName, warmup: undefined, movements: [] },
     ]);
   });
 });

@@ -406,6 +406,7 @@ modules/
 │   │   ├── PLAN_SECTION_RENAME_COMMAND.ts
 │   │   └── PLAN_SECTION_WARMUP_SET_COMMAND.ts
 │   ├── entities
+│   │   ├── movement.ts
 │   │   └── plan-section.ts
 │   ├── events
 │   │   ├── PLAN_ARCHIVED_EVENT.ts
@@ -484,6 +485,7 @@ modules/
 │       ├── movement-name.ts
 │       ├── movement-name.validation.ts
 │       ├── movement-position.ts
+│       ├── movement.ts
 │       ├── plan-category-coverage.ts
 │       ├── plan-description.ts
 │       ├── plan-description.validation.ts

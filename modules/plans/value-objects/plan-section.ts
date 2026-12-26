@@ -1,4 +1,4 @@
-import type { ExerciseInstructionType } from "./exercise-instruction";
+import type { Movement } from "./movement";
 import type { PlanSectionCooldownType } from "./plan-section-cooldown";
 import type { PlanSectionIdType } from "./plan-section-id";
 import type { PlanSectionNameType } from "./plan-section-name";
@@ -9,5 +9,5 @@ export type PlanSection = {
   name: PlanSectionNameType;
   warmup?: PlanSectionWarmupType;
   cooldown?: PlanSectionCooldownType;
-  exerciseInstructions: Array<ExerciseInstructionType>;
+  movements: Array<Movement>;
 };

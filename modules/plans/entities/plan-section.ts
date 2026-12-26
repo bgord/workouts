@@ -1,16 +1,21 @@
 import type * as Exercises from "+exercises";
 import * as Invariants from "+plans/invariants";
 import type * as VO from "+plans/value-objects";
+import { Movement } from "./movement";
 
 export class PlanSection implements VO.PlanSection {
   warmup?: VO.PlanSectionWarmupType;
   cooldown?: VO.PlanSectionCooldownType;
-  exerciseInstructions: Array<VO.ExerciseInstructionType> = [];
+  movements: Array<Movement> = [];
 
   constructor(
     readonly id: VO.PlanSectionIdType,
     public name: VO.PlanSectionNameType,
   ) {}
+
+  get exerciseInstructions(): ReadonlyArray<VO.ExerciseInstructionType> {
+    return this.movements.flatMap((movement) => movement.exerciseInstructions);
+  }
 
   guardRename(name: VO.PlanSectionNameType) {
     Invariants.PlanSectionNameHasChanged.enforce({ current: this.name, incoming: name });
@@ -70,53 +75,43 @@ export class PlanSection implements VO.PlanSection {
     this.cooldown = cooldown;
   }
 
-  addInstruction(exerciseInstruction: VO.ExerciseInstructionType) {
-    this.exerciseInstructions = [...this.exerciseInstructions, exerciseInstruction];
+  addInstruction(movementId: VO.MovementIdType, exerciseInstruction: VO.ExerciseInstructionType) {
+    const movement = this.movements.find((movement) => movement.id === movementId);
+
+    if (movement) return movement.addInstruction(exerciseInstruction);
+
+    const opened = new Movement(movementId);
+    opened.addInstruction(exerciseInstruction);
+
+    this.movements = [...this.movements, opened];
   }
 
   removeInstruction(exerciseInstructionId: VO.ExerciseInstructionIdType) {
-    this.exerciseInstructions = this.exerciseInstructions.filter(
-      (exerciseInstruction) => exerciseInstruction.id !== exerciseInstructionId,
-    );
+    this.movementOf(exerciseInstructionId)?.removeInstruction(exerciseInstructionId);
+    this.movements = this.movements.filter((movement) => movement.exerciseInstructions.length > 0);
   }
 
   updateInstruction(updated: Omit<VO.ExerciseInstructionType, "exerciseId">) {
-    this.exerciseInstructions = this.exerciseInstructions.map((exerciseInstruction) =>
-      exerciseInstruction.id === updated.id
-        ? {
-            ...exerciseInstruction,
-            reps: updated.reps,
-            sets: updated.sets,
-            progression: updated.progression,
-            rir: updated.rir,
-          }
-        : exerciseInstruction,
-    );
+    this.movementOf(updated.id)?.updateInstruction(updated);
   }
 
   changeInstructionExercise(
     exerciseInstructionId: VO.ExerciseInstructionIdType,
     exerciseId: Exercises.VO.ExerciseIdType,
   ) {
-    this.exerciseInstructions = this.exerciseInstructions.map((exerciseInstruction) =>
-      exerciseInstruction.id === exerciseInstructionId
-        ? { ...exerciseInstruction, exerciseId }
-        : exerciseInstruction,
-    );
+    this.movementOf(exerciseInstructionId)?.changeInstructionExercise(exerciseInstructionId, exerciseId);
   }
 
-  moveInstruction(
+  moveMovementOf(
     exerciseInstructionId: VO.ExerciseInstructionIdType,
     position: VO.ExerciseInstructionPositionType,
   ) {
-    const moved = this.instruction(exerciseInstructionId);
-    const others = this.exerciseInstructions.filter(
-      (exerciseInstruction) => exerciseInstruction.id !== exerciseInstructionId,
-    );
+    const moved = this.movementOf(exerciseInstructionId);
+    const others = this.movements.filter((movement) => movement !== moved);
 
     if (moved) others.splice(position, 0, moved);
 
-    this.exerciseInstructions = others;
+    this.movements = others;
   }
 
   instructionExerciseChanged(exerciseInstruction: Pick<VO.ExerciseInstructionType, "id" | "exerciseId">) {
@@ -128,6 +123,10 @@ export class PlanSection implements VO.PlanSection {
       current: this.guardInstructionExists(exerciseInstruction.id),
       incoming: exerciseInstruction,
     });
+  }
+
+  private movementOf(exerciseInstructionId: VO.ExerciseInstructionIdType) {
+    return this.movements.find((movement) => movement.hasInstruction(exerciseInstructionId));
   }
 
   private instruction(exerciseInstructionId: VO.ExerciseInstructionIdType) {

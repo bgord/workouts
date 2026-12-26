@@ -203,14 +203,17 @@ describe("Plan.updateSectionExerciseInstruction", async () => {
       {
         id: mocks.anotherPlanSectionId,
         name: mocks.anotherPlanSectionName,
-        exerciseInstructions: [mocks.exerciseInstruction],
+        movements: [mocks.movement],
       },
       {
         id: mocks.planSectionId,
         name: mocks.planSectionName,
-        exerciseInstructions: [
-          { ...mocks.exerciseInstruction, sets: mocks.anotherSets },
-          mocks.otherExerciseInstruction,
+        movements: [
+          {
+            ...mocks.movement,
+            exerciseInstructions: [{ ...mocks.exerciseInstruction, sets: mocks.anotherSets }],
+          },
+          mocks.anotherMovement,
         ],
       },
     ]);
@@ -399,7 +402,7 @@ describe("Plan.updateSectionExerciseInstruction", async () => {
       {
         id: mocks.planSectionId,
         name: mocks.planSectionName,
-        exerciseInstructions: [mocks.rirExerciseInstruction],
+        movements: [{ ...mocks.movement, exerciseInstructions: [mocks.rirExerciseInstruction] }],
       },
     ]);
   });
@@ -431,14 +434,17 @@ describe("Plan.updateSectionExerciseInstruction", async () => {
       {
         id: mocks.anotherPlanSectionId,
         name: mocks.anotherPlanSectionName,
-        exerciseInstructions: [mocks.exerciseInstruction],
+        movements: [mocks.movement],
       },
       {
         id: mocks.planSectionId,
         name: mocks.planSectionName,
-        exerciseInstructions: [
-          { ...mocks.exerciseInstruction, exerciseId: mocks.anotherExerciseId },
-          mocks.otherExerciseInstruction,
+        movements: [
+          {
+            ...mocks.movement,
+            exerciseInstructions: [{ ...mocks.exerciseInstruction, exerciseId: mocks.anotherExerciseId }],
+          },
+          mocks.anotherMovement,
         ],
       },
     ]);
@@ -467,7 +473,14 @@ describe("Plan.updateSectionExerciseInstruction", async () => {
       {
         id: mocks.planSectionId,
         name: mocks.planSectionName,
-        exerciseInstructions: [{ ...mocks.anotherExerciseInstruction, exerciseId: mocks.anotherExerciseId }],
+        movements: [
+          {
+            ...mocks.movement,
+            exerciseInstructions: [
+              { ...mocks.anotherExerciseInstruction, exerciseId: mocks.anotherExerciseId },
+            ],
+          },
+        ],
       },
     ]);
   });

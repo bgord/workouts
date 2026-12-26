@@ -93,12 +93,12 @@ describe("Plan.removeSectionExerciseInstruction", async () => {
       {
         id: mocks.anotherPlanSectionId,
         name: mocks.anotherPlanSectionName,
-        exerciseInstructions: [mocks.exerciseInstruction],
+        movements: [mocks.movement],
       },
       {
         id: mocks.planSectionId,
         name: mocks.planSectionName,
-        exerciseInstructions: [mocks.otherExerciseInstructionWithAnotherExercise],
+        movements: [mocks.anotherMovementWithAnotherExercise],
       },
     ]);
   });

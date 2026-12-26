@@ -78,7 +78,7 @@ describe("Plan.createSection", async () => {
 
     expect(plan.pullEvents()).toEqual([mocks.GenericPlanSectionCreatedEvent]);
     expect<Array<Plans.VO.PlanSection>>(plan["sections"]).toEqual([
-      { id: mocks.planSectionId, name: mocks.planSectionName, exerciseInstructions: [] },
+      { id: mocks.planSectionId, name: mocks.planSectionName, movements: [] },
     ]);
   });
 

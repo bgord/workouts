@@ -49,6 +49,9 @@ export const anotherExerciseInstructionId = v.parse(
   "0dd8da64-d1a8-4904-8fbb-8835589b93e7",
 );
 
+export const movementId = v.parse(Plans.VO.MovementId, exerciseInstructionId);
+export const anotherMovementId = v.parse(Plans.VO.MovementId, anotherExerciseInstructionId);
+
 export const exerciseInstructionPosition = v.parse(Plans.VO.ExerciseInstructionPosition, 0);
 export const anotherExerciseInstructionPosition = v.parse(Plans.VO.ExerciseInstructionPosition, 1);
 export const beyondExerciseInstructionPosition = v.parse(Plans.VO.ExerciseInstructionPosition, 5);
@@ -116,6 +119,18 @@ export const otherExerciseInstructionWithAnotherExercise: Plans.VO.ExerciseInstr
   reps: anotherRepsRange,
   sets: anotherSets,
   progression,
+};
+
+export const movement: Plans.VO.Movement = { id: movementId, exerciseInstructions: [exerciseInstruction] };
+
+export const anotherMovement: Plans.VO.Movement = {
+  id: anotherMovementId,
+  exerciseInstructions: [otherExerciseInstruction],
+};
+
+export const anotherMovementWithAnotherExercise: Plans.VO.Movement = {
+  id: anotherMovementId,
+  exerciseInstructions: [otherExerciseInstructionWithAnotherExercise],
 };
 
 const linearExerciseInstruction: Plans.VO.ExerciseInstructionType = {

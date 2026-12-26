@@ -506,7 +506,10 @@ export class Plan {
       case Events.PLAN_SECTION_EXERCISE_INSTRUCTION_ADDED_EVENT: {
         this.sections
           .find((section) => section.id === event.payload.planSectionId)
-          ?.addInstruction(event.payload.exerciseInstruction);
+          ?.addInstruction(
+            v.parse(VO.MovementId, event.payload.exerciseInstruction.id),
+            event.payload.exerciseInstruction,
+          );
         break;
       }
 
@@ -537,7 +540,7 @@ export class Plan {
       case Events.PLAN_SECTION_EXERCISE_INSTRUCTION_MOVED_EVENT: {
         this.sections
           .find((section) => section.id === event.payload.planSectionId)
-          ?.moveInstruction(event.payload.exerciseInstructionId, event.payload.position);
+          ?.moveMovementOf(event.payload.exerciseInstructionId, event.payload.position);
         break;
       }
     }
