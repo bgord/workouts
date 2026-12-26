@@ -1,31 +1,42 @@
 import * as bg from "@bgord/ui";
 import { Link } from "@tanstack/react-router";
 import { useId } from "react";
-import type { PlanExerciseInstruction, PlanSection } from "../../modules/plans/queries/get-plan";
+import type {
+  PlanExerciseInstruction,
+  PlanMovement,
+  PlanSection,
+} from "../../modules/plans/queries/get-plan";
 import * as ui from "../components";
 import { LateralityKit } from "../kits/laterality.kit";
 import { ResistanceKit } from "../kits/resistance.kit";
+import { planRoute } from "../router";
+import { PlanItemMove } from "./plan-item-move";
+import { PlanItemRemove } from "./plan-item-remove";
 import { PlanSectionExerciseInstructionEdit } from "./plan-section-exercise-instruction-edit";
-import { PlanSectionExerciseInstructionMove } from "./plan-section-exercise-instruction-move";
-import { PlanSectionExerciseInstructionRemove } from "./plan-section-exercise-instruction-remove";
 
 export function PlanSectionExerciseInstructionRow(props: {
   section: PlanSection;
+  movement: PlanMovement;
   exerciseInstruction: PlanExerciseInstruction;
   position: number;
 }) {
   const t = bg.useTranslations();
   const { exerciseInstruction } = props;
+  const { plan } = planRoute.useLoaderData();
   const label = useId();
   const Resistance = ResistanceKit[exerciseInstruction.exercise.resistance];
   const Laterality = LateralityKit[exerciseInstruction.exercise.laterality];
 
+  const url = `/api/plans/${plan.data.id}/section/${props.section.id}`;
+
   return (
-    <ui.HairlineRow aria-labelledby={label} data-stack="x" tone="subtle" {...ui.Spacing.rowCompact}>
-      <PlanSectionExerciseInstructionMove
-        exerciseInstruction={exerciseInstruction}
+    <li aria-labelledby={label} data-stack="x" {...ui.Spacing.rowCompact}>
+      <PlanItemMove
+        index={props.movement.exerciseInstructions.length > 1 && String.fromCharCode(65 + props.position)}
+        name={exerciseInstruction.exercise.name}
         position={props.position}
-        section={props.section}
+        url={`${url}/movement/${props.movement.id}/exercise-instruction/${exerciseInstruction.id}/position`}
+        {...exerciseInstruction.actions}
       />
 
       <Link
@@ -70,14 +81,16 @@ export function PlanSectionExerciseInstructionRow(props: {
       <div data-shrink="0" data-stack="x" {...ui.Gap.inline}>
         <PlanSectionExerciseInstructionEdit
           exerciseInstruction={exerciseInstruction}
-          section={props.section}
+          movement={props.movement}
+          url={`${url}/exercise-instruction/${exerciseInstruction.id}`}
         />
 
-        <PlanSectionExerciseInstructionRemove
-          exerciseInstruction={exerciseInstruction}
-          section={props.section}
+        <PlanItemRemove
+          action={exerciseInstruction.actions.remove}
+          name={exerciseInstruction.exercise.name}
+          url={`${url}/exercise-instruction/${exerciseInstruction.id}`}
         />
       </div>
-    </ui.HairlineRow>
+    </li>
   );
 }

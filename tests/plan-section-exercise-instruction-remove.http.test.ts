@@ -164,6 +164,26 @@ describe("DELETE /api/plans/:planSectionId/exercise-instruction/:exerciseInstruc
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
+  test("MovementHasOtherExerciseInstructions", async () => {
+    const events = mocks.planWithExerciseInstructionHistory;
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.EventStore, "find")).mockResolvedValue(events);
+
+    const response = await server.request(
+      url,
+      {
+        method: "DELETE",
+        headers: mocks.headers(events.length),
+      },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 403, "movement.has.other.exercise.instructions");
+    expect(eventStoreSave).not.toHaveBeenCalled();
+  });
+
   test("revision mismatch", async () => {
     const events = mocks.planWithExerciseInstructionHistory;
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
@@ -176,7 +196,7 @@ describe("DELETE /api/plans/:planSectionId/exercise-instruction/:exerciseInstruc
   });
 
   test("happy path", async () => {
-    const events = mocks.planWithExerciseInstructionHistory;
+    const events = mocks.planWithTwoExerciseMovementHistory;
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();

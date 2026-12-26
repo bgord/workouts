@@ -327,7 +327,7 @@ test.describe("Mobile - builder", () => {
   test("keeps the plan with an expanded section within the viewport width", async ({ page }) => {
     await page.goto(`/plans/${fixtures.builder.plan.id}`);
     await page.getByRole("button", { name: "Details: Push", exact: true }).click();
-    await expect(page.getByRole("button", { name: "Add exercise" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Add movement" })).toBeVisible();
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

@@ -119,7 +119,7 @@ test.describe("Navigation - athlete", () => {
   test("goes back from the exercise to the plan it was opened from", async ({ page }) => {
     await page.goto(`/plans/${fixtures.athlete.plan.id}`);
     await page.getByRole("button", { name: "Details: Push", exact: true }).click();
-    await page.getByRole("list", { name: "Exercises" }).getByRole("link").first().click();
+    await page.getByRole("list", { name: "Movements" }).getByRole("link").first().click();
     await expect(page.getByRole("main").getByRole("link", { name: "Back", exact: true })).toHaveAttribute(
       "href",
       "/catalog",

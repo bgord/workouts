@@ -346,7 +346,6 @@ export const planWithSectionActions: Plans.Queries.PlanGetResponse["data"] = {
     })),
     actions: {
       movementAdd: { available: true, enabled: true, hints: [] },
-      exerciseInstructionAdd: { available: true, enabled: true, hints: [] },
     },
   })),
 };

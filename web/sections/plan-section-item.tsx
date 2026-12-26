@@ -2,8 +2,8 @@ import * as bg from "@bgord/ui";
 import type { PlanSection } from "../../modules/plans/queries/get-plan";
 import * as ui from "../components";
 import { PlanSectionCooldown } from "./plan-section-cooldown";
-import { PlanSectionExerciseInstructionAdd } from "./plan-section-exercise-instruction-add";
-import { PlanSectionExerciseInstructionList } from "./plan-section-exercise-instruction-list";
+import { PlanSectionMovementAdd } from "./plan-section-movement-add";
+import { PlanSectionMovementList } from "./plan-section-movement-list";
 import { PlanSectionRemove } from "./plan-section-remove";
 import { PlanSectionRename } from "./plan-section-rename";
 import { PlanSectionWarmup } from "./plan-section-warmup";
@@ -35,8 +35,8 @@ export function PlanSectionItem(props: { section: PlanSection; first: boolean; l
         {planSectionRename.off && (
           <small data-shrink="0">
             {props.section.movements.length === 0
-              ? t("plan.section.exercise.list.empty")
-              : t("plan.section.exercise.count", { count: props.section.movements.length })}
+              ? t("plan.section.movement.list.empty")
+              : t("plan.section.movement.count", { count: props.section.movements.length })}
           </small>
         )}
         {planSectionRename.off && <PlanSectionRemove {...props.section} />}
@@ -46,9 +46,9 @@ export function PlanSectionItem(props: { section: PlanSection; first: boolean; l
         <div data-stack="y" {...ui.Spacing.inset} {...planSectionVisibility.props.target}>
           <PlanSectionWarmup {...props.section} />
 
-          <PlanSectionExerciseInstructionList {...props.section} />
+          <PlanSectionMovementList {...props.section} />
 
-          <PlanSectionExerciseInstructionAdd {...props.section} />
+          <PlanSectionMovementAdd {...props.section} />
 
           <PlanSectionCooldown {...props.section} />
         </div>

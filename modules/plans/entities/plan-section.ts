@@ -85,6 +85,11 @@ export class PlanSection implements VO.PlanSection {
     this.guardPrescription(exerciseInstruction);
   }
 
+  guardInstructionRemove(exerciseInstructionId: VO.ExerciseInstructionIdType) {
+    this.guardInstructionExists(exerciseInstructionId);
+    this.movementOf(exerciseInstructionId)?.guardInstructionRemove();
+  }
+
   guardInstructionMove(
     exerciseInstructionId: VO.ExerciseInstructionIdType,
     position: VO.ExerciseInstructionPositionType,

@@ -786,6 +786,24 @@ export const empty = { email: "empty@example.com" };
 
 export const emptyMutation = { email: "empty-mutation@example.com" };
 
+const horizontalPush = {
+  name: "Chest horizontal push",
+  instructions: [
+    {
+      exercise: exercises.superHorizontalBenchPress,
+      sets: 4,
+      reps: { min: 5, max: 5 },
+      progression: "double_progression",
+    },
+    {
+      exercise: exercises.independentChestPress,
+      sets: 3,
+      reps: { min: 8, max: 10 },
+      progression: "double_progression",
+    },
+  ],
+};
+
 export const builder = {
   email: "builder@example.com",
   plan: {
@@ -793,7 +811,11 @@ export const builder = {
     name: ppl.name,
     description: ppl.description,
     sections: {
-      push: { id: "05568f55-10b2-407b-a001-e9fac7ac5204", ...ppl.sections.push },
+      push: {
+        id: "05568f55-10b2-407b-a001-e9fac7ac5204",
+        ...ppl.sections.push,
+        movements: [horizontalPush, ...ppl.sections.push.movements.slice(1)],
+      },
       pull: { id: "949e2de0-5a92-45c7-90de-0884e599e2a2", ...ppl.sections.pull },
       legs: { id: "e31bacbf-ff60-42a2-a617-d1cb960f98b6", ...ppl.sections.legs },
     },

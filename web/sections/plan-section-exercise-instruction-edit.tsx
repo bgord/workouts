@@ -1,16 +1,18 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import type { PlanExerciseInstruction, PlanSection } from "../../modules/plans/queries/get-plan";
+import type { PlanExerciseInstruction, PlanMovement } from "../../modules/plans/queries/get-plan";
 import * as ui from "../components";
 import { useExerciseInstructionForm } from "../hooks/use-exercise-instruction-form";
 import { Pencil } from "../icons";
 import { planRoute } from "../router";
+import { Refusal } from "../services/refusal";
 import { ExerciseInstructionFields } from "./exercise-instruction-fields";
 import { ExerciseInstructionPick } from "./exercise-instruction-pick";
 
 export function PlanSectionExerciseInstructionEdit(props: {
-  section: PlanSection;
+  movement: PlanMovement;
   exerciseInstruction: PlanExerciseInstruction;
+  url: string;
 }) {
   const t = bg.useTranslations();
   const router = useRouter();
@@ -25,14 +27,13 @@ export function PlanSectionExerciseInstructionEdit(props: {
 
   const mutation = bg.useMutation({
     perform: () =>
-      fetch(
-        `/api/plans/${plan.data.id}/section/${props.section.id}/exercise-instruction/${exerciseInstruction.id}`,
-        {
+      Refusal.guard(
+        fetch(props.url, {
           method: "PATCH",
           credentials: "include",
           headers: bg.WeakETag.fromRevision(plan.data.revision),
           body: JSON.stringify(form.payload()),
-        },
+        }),
       ),
     onSuccess: async () => {
       planSectionExerciseInstructionEdit.disable();
@@ -59,7 +60,7 @@ export function PlanSectionExerciseInstructionEdit(props: {
       <ui.Dialog {...planSectionExerciseInstructionEdit}>
         <ui.DialogHeader>
           {t("plan.section.exercise.edit.cta")}
-          <small data-ml="2">· {props.section.name}</small>
+          <small data-ml="2">· {props.movement.name}</small>
         </ui.DialogHeader>
 
         <ExerciseInstructionPick form={form} onCancel={close} />
@@ -73,7 +74,11 @@ export function PlanSectionExerciseInstructionEdit(props: {
           >
             <ExerciseInstructionFields form={form} loading={mutation.isLoading} />
 
-            {mutation.isError && <ui.DialogError>{t("plan.section.exercise.edit.error")}</ui.DialogError>}
+            {mutation.isError && (
+              <ui.DialogError>
+                {t(Refusal.explain(mutation.error, "plan.section.exercise.edit.error"))}
+              </ui.DialogError>
+            )}
 
             <ui.DialogFooter
               disabled={mutation.isLoading}

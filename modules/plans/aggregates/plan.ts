@@ -348,7 +348,7 @@ export class Plan {
   ) {
     Invariants.PlanIsEditable.enforce({ status: this.status });
     Invariants.PlanBelongsToUser.enforce({ userId: this.userId, requesterId });
-    this.section(planSectionId).guardInstructionExists(exerciseInstructionId);
+    this.section(planSectionId).guardInstructionRemove(exerciseInstructionId);
 
     const event = bg.event(
       Events.PlanSectionExerciseInstructionRemovedEvent,

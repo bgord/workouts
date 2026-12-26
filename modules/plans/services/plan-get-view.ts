@@ -40,8 +40,6 @@ export class PlanGetView {
     const data = {
       ...plan,
       sections: plan.sections.map((section) => {
-        const exerciseInstructions = section.movements.flatMap((movement) => movement.exerciseInstructions);
-
         return {
           ...section,
           movements: section.movements.map((movement) => ({
@@ -57,7 +55,7 @@ export class PlanGetView {
                 },
                 actions: new PlanGetExerciseInstructionActions({
                   status: plan.status,
-                  section: { exerciseInstructions },
+                  movement,
                   exerciseInstructionId: exerciseInstruction.id,
                 }).calculate(),
               };
@@ -70,7 +68,7 @@ export class PlanGetView {
           })),
           actions: new PlanGetSectionActions({
             status: plan.status,
-            section: { movements: section.movements, exerciseInstructions },
+            movements: section.movements,
           }).calculate(),
         };
       }),

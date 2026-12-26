@@ -70,36 +70,37 @@ describe("Plan.removeSectionExerciseInstruction", async () => {
     ).toThrow(Plans.Invariants.PlanSectionExerciseInstructionExists.error);
   });
 
+  test("MovementHasOtherExerciseInstructions", async () => {
+    const plan = Plans.Aggregates.Plan.build(mocks.planId, mocks.planWithExerciseInstructionHistory, deps);
+
+    expect(() =>
+      plan.removeSectionExerciseInstruction(mocks.planSectionId, mocks.exerciseInstructionId, mocks.userId),
+    ).toThrow(Plans.Invariants.MovementHasOtherExerciseInstructions.error);
+  });
+
   test("happy path", async () => {
-    const plan = Plans.Aggregates.Plan.build(
-      mocks.planId,
-      [
-        mocks.GenericPlanCreatedEvent,
-        mocks.GenericPlanSectionCreatedEventSecond,
-        mocks.GenericPlanSectionCreatedEvent,
-        mocks.GenericPlanSectionExerciseInstructionAddedEvent,
-        mocks.GenericPlanSectionExerciseInstructionAddedEventSecond,
-        mocks.GenericPlanSectionExerciseInstructionAddedEventAnother,
-      ],
-      deps,
-    );
+    const plan = Plans.Aggregates.Plan.build(mocks.planId, mocks.planWithTwoExerciseMovementHistory, deps);
 
     await bg.CorrelationStorage.run(mocks.correlationId, () =>
       plan.removeSectionExerciseInstruction(mocks.planSectionId, mocks.exerciseInstructionId, mocks.userId),
     );
 
     expect(plan.pullEvents()).toEqual([mocks.GenericPlanSectionExerciseInstructionRemovedEvent]);
-    expect<Array<Plans.VO.PlanSection>>(plan["sections"]).toEqual([
+    expect<ReadonlyArray<Plans.VO.Movement> | undefined>(plan["sections"][0]?.movements).toEqual([
       {
-        id: mocks.anotherPlanSectionId,
-        name: mocks.anotherPlanSectionName,
-        movements: [mocks.movement],
-      },
-      {
-        id: mocks.planSectionId,
-        name: mocks.planSectionName,
-        movements: [mocks.anotherMovementWithAnotherExercise],
+        ...mocks.movementWithTwoExercises,
+        exerciseInstructions: [mocks.otherExerciseInstructionWithAnotherExercise],
       },
     ]);
+  });
+
+  test("replay - only exercise instruction removes the movement", () => {
+    const plan = Plans.Aggregates.Plan.build(
+      mocks.planId,
+      [...mocks.planWithExerciseInstructionHistory, mocks.GenericPlanSectionExerciseInstructionRemovedEvent],
+      deps,
+    );
+
+    expect(plan["sections"][0]?.movements).toEqual([]);
   });
 });

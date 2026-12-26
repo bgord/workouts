@@ -28,6 +28,12 @@ export class Movement implements VO.Movement {
     });
   }
 
+  guardInstructionRemove() {
+    Invariants.MovementHasOtherExerciseInstructions.enforce({
+      exerciseInstructions: this.exerciseInstructions,
+    });
+  }
+
   guardInstructionMove(
     exerciseInstructionId: VO.ExerciseInstructionIdType,
     position: VO.ExerciseInstructionPositionType,

@@ -1,5 +1,6 @@
 export * from "./movement-exercise-instruction-limit";
 export * from "./movement-exercise-is-unique";
+export * from "./movement-has-other-exercise-instructions";
 export * from "./movement-name-has-changed";
 export * from "./movement-name-is-unique-for-plan-section";
 export * from "./plan-belongs-to-user";
