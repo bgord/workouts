@@ -334,6 +334,7 @@
   "plan.history.PLAN_SECTION_EXERCISE_INSTRUCTION_MOVED_EVENT": "Moved {{exerciseName}} in {{sectionName}} to position {{position}}",
   "plan.history.PLAN_SECTION_EXERCISE_INSTRUCTION_REMOVED_EVENT": "Removed {{exerciseName}} from {{sectionName}}",
   "plan.history.PLAN_SECTION_MOVEMENT_ADDED_EVENT": "Added movement {{movementName}} to {{sectionName}}",
+  "plan.history.PLAN_SECTION_MOVEMENT_RENAMED_EVENT": "Renamed a movement in {{sectionName}} to {{movementName}}",
   "plan.list.active.header": "Active",
   "plan.list.archived.header": "Archived",
   "plan.list.empty": "No plans yet",

@@ -1,4 +1,5 @@
 import type * as Exercises from "+exercises";
+import * as Invariants from "+plans/invariants";
 import type * as VO from "+plans/value-objects";
 
 export class Movement implements VO.Movement {
@@ -8,6 +9,14 @@ export class Movement implements VO.Movement {
     readonly id: VO.MovementIdType,
     public name?: VO.MovementNameType,
   ) {}
+
+  guardRename(name: VO.MovementNameType) {
+    Invariants.MovementNameHasChanged.enforce({ current: this.name, incoming: name });
+  }
+
+  rename(name: VO.MovementNameType) {
+    this.name = name;
+  }
 
   addInstruction(exerciseInstruction: VO.ExerciseInstructionType) {
     this.exerciseInstructions = [...this.exerciseInstructions, exerciseInstruction];

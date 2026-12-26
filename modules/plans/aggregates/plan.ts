@@ -26,7 +26,8 @@ export type PlanEventType =
   | Events.PlanSectionExerciseInstructionUpdatedEventType
   | Events.PlanSectionExerciseInstructionExerciseChangedEventType
   | Events.PlanSectionExerciseInstructionMovedEventType
-  | Events.PlanSectionMovementAddedEventType;
+  | Events.PlanSectionMovementAddedEventType
+  | Events.PlanSectionMovementRenamedEventType;
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -58,6 +59,7 @@ export class Plan {
       Events.PlanSectionExerciseInstructionExerciseChangedEvent,
     [Events.PLAN_SECTION_EXERCISE_INSTRUCTION_MOVED_EVENT]: Events.PlanSectionExerciseInstructionMovedEvent,
     [Events.PLAN_SECTION_MOVEMENT_ADDED_EVENT]: Events.PlanSectionMovementAddedEvent,
+    [Events.PLAN_SECTION_MOVEMENT_RENAMED_EVENT]: Events.PlanSectionMovementRenamedEvent,
   });
 
   readonly id: VO.PlanIdType;
@@ -443,6 +445,26 @@ export class Plan {
     this.record(exerciseInstructionAdded);
   }
 
+  renameSectionMovement(
+    planSectionId: VO.PlanSectionIdType,
+    movementId: VO.MovementIdType,
+    movementName: VO.MovementNameType,
+    requesterId: Auth.VO.UserIdType,
+  ) {
+    Invariants.PlanIsEditable.enforce({ status: this.status });
+    Invariants.PlanBelongsToUser.enforce({ userId: this.userId, requesterId });
+    this.section(planSectionId).guardMovementRename(movementId, movementName);
+
+    const event = bg.event(
+      Events.PlanSectionMovementRenamedEvent,
+      Plan.getStream(this.id),
+      { planId: this.id, planSectionId, movementId, movementName, requesterId },
+      this.deps,
+    );
+
+    this.record(event);
+  }
+
   pullEvents(): ReadonlyArray<PlanEventType> {
     const events = [...this.pending];
 
@@ -583,6 +605,13 @@ export class Plan {
         this.sections
           .find((section) => section.id === event.payload.planSectionId)
           ?.addMovement(event.payload.movementId, event.payload.movementName);
+        break;
+      }
+
+      case Events.PLAN_SECTION_MOVEMENT_RENAMED_EVENT: {
+        this.sections
+          .find((section) => section.id === event.payload.planSectionId)
+          ?.renameMovement(event.payload.movementId, event.payload.movementName);
         break;
       }
     }

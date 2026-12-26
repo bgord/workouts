@@ -45,7 +45,10 @@ export class PlanHistory {
           state.sections.set(event.payload.planSectionId, event.payload.planSectionName);
         }
 
-        if (event.name === Events.PLAN_SECTION_MOVEMENT_ADDED_EVENT) {
+        if (
+          event.name === Events.PLAN_SECTION_MOVEMENT_ADDED_EVENT ||
+          event.name === Events.PLAN_SECTION_MOVEMENT_RENAMED_EVENT
+        ) {
           state.movements.set(event.payload.movementId, event.payload.movementName);
         }
 
@@ -117,6 +120,7 @@ export class PlanHistory {
           exerciseName: this.exerciseName(event.payload.exerciseInstructionId, state),
         };
       case Events.PLAN_SECTION_MOVEMENT_ADDED_EVENT:
+      case Events.PLAN_SECTION_MOVEMENT_RENAMED_EVENT:
         return {
           sectionName: state.sections.get(event.payload.planSectionId),
           movementName: state.movements.get(event.payload.movementId),

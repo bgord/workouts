@@ -723,6 +723,17 @@ export const GenericPlanSectionMovementAddedEvent = {
   payload: { planId, planSectionId, movementId, movementName, requesterId: userId },
 } satisfies Plans.Events.PlanSectionMovementAddedEventType;
 
+export const GenericPlanSectionMovementRenamedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: planStream,
+  version: 1,
+  commit,
+  name: "PLAN_SECTION_MOVEMENT_RENAMED_EVENT",
+  payload: { planId, planSectionId, movementId, movementName: anotherMovementName, requesterId: userId },
+} satisfies Plans.Events.PlanSectionMovementRenamedEventType;
+
 export const planWithSectionHistory = [GenericPlanCreatedEvent, GenericPlanSectionCreatedEvent];
 
 export const planWithExerciseInstructionHistory = [
@@ -733,6 +744,12 @@ export const planWithExerciseInstructionHistory = [
 export const planWithLinearExerciseInstructionHistory = [
   ...planWithSectionHistory,
   GenericPlanSectionExerciseInstructionAddedEventLinear,
+];
+
+export const planWithMovementHistory = [
+  ...planWithSectionHistory,
+  GenericPlanSectionMovementAddedEvent,
+  GenericPlanSectionExerciseInstructionAddedEvent,
 ];
 
 export const planArchivedHistory = [GenericPlanCreatedEvent, GenericPlanArchivedEvent];

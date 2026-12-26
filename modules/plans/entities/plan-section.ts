@@ -35,6 +35,18 @@ export class PlanSection implements VO.PlanSection {
     this.guardPrescription(exerciseInstruction);
   }
 
+  guardMovementExists(movementId: VO.MovementIdType) {
+    return Invariants.PlanSectionMovementExists.enforce({ movement: this.movement(movementId) }).movement;
+  }
+
+  guardMovementRename(movementId: VO.MovementIdType, movementName: VO.MovementNameType) {
+    this.guardMovementExists(movementId).guardRename(movementName);
+    Invariants.MovementNameIsUniqueForPlanSection.enforce({
+      movementName,
+      movements: this.movements.filter((movement) => movement.id !== movementId),
+    });
+  }
+
   guardInstructionAdd(exerciseInstruction: VO.ExerciseInstructionType) {
     Invariants.PlanSectionExerciseInstructionLimit.enforce({ planSection: this });
     this.guardPrescription(exerciseInstruction);
@@ -81,6 +93,10 @@ export class PlanSection implements VO.PlanSection {
 
   addMovement(movementId: VO.MovementIdType, movementName?: VO.MovementNameType) {
     this.movements = [...this.movements, new Movement(movementId, movementName)];
+  }
+
+  renameMovement(movementId: VO.MovementIdType, movementName: VO.MovementNameType) {
+    this.movement(movementId)?.rename(movementName);
   }
 
   addInstruction(movementId: VO.MovementIdType, exerciseInstruction: VO.ExerciseInstructionType) {
