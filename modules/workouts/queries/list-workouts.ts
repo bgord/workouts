@@ -1,7 +1,6 @@
 import type * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import type * as Auth from "+auth";
-import type * as Exercises from "+exercises";
 import type * as Plans from "+plans";
 import type * as VO from "+workouts/value-objects";
 
@@ -10,10 +9,7 @@ export type WorkoutSection = { id: Plans.VO.PlanSectionIdType; name: VO.WorkoutP
 export type WorkoutListPlanSection = {
   id: Plans.VO.PlanSectionIdType;
   name: Plans.VO.PlanSectionNameType;
-  exerciseInstructions: ReadonlyArray<{
-    id: Plans.VO.ExerciseInstructionIdType;
-    exercise: { name: Exercises.VO.ExerciseNameType };
-  }>;
+  movements: ReadonlyArray<{ id: Plans.VO.MovementIdType; name: Plans.VO.MovementNameType }>;
 };
 
 export type WorkoutListPlan = {

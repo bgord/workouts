@@ -34,7 +34,7 @@ export function ExerciseCategoryManage() {
       <ui.Dialog data-md-overflow="auto" data-overflow="hidden" {...exerciseCategoryManage}>
         <ui.DialogHeader>
           {t("exercise.category.manage.header")}
-          <small data-ml="2">· {exerciseCategories.data.length}</small>
+          <small data-ml="2">{exerciseCategories.data.length}</small>
         </ui.DialogHeader>
 
         <ExerciseCategoryAdd />

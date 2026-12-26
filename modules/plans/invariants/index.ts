@@ -1,3 +1,8 @@
+export * from "./movement-exercise-instruction-limit";
+export * from "./movement-exercise-is-unique";
+export * from "./movement-has-other-exercise-instructions";
+export * from "./movement-name-has-changed";
+export * from "./movement-name-is-unique-for-plan-section";
 export * from "./plan-belongs-to-user";
 export * from "./plan-description-has-changed";
 export * from "./plan-exists";
@@ -15,7 +20,6 @@ export * from "./plan-section-cooldown-has-changed";
 export * from "./plan-section-exercise-exists";
 export * from "./plan-section-exercise-instruction-exists";
 export * from "./plan-section-exercise-instruction-has-changed";
-export * from "./plan-section-exercise-instruction-limit";
 export * from "./plan-section-exercise-instruction-position-has-changed";
 export * from "./plan-section-exercise-instruction-position-in-range";
 export * from "./plan-section-exercise-instruction-progression-is-applicable";
@@ -23,6 +27,10 @@ export * from "./plan-section-exercise-instruction-progression-is-applicable-for
 export * from "./plan-section-exercise-instruction-rir-is-applicable-for-reps";
 export * from "./plan-section-exists";
 export * from "./plan-section-limit-for-plan";
+export * from "./plan-section-movement-exists";
+export * from "./plan-section-movement-limit";
+export * from "./plan-section-movement-position-has-changed";
+export * from "./plan-section-movement-position-in-range";
 export * from "./plan-section-name-has-changed";
 export * from "./plan-section-name-is-unique-for-plan";
 export * from "./plan-section-warmup-has-changed";

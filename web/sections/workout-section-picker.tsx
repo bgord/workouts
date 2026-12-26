@@ -34,12 +34,12 @@ export function WorkoutSectionPicker(props: {
                   </div>
 
                   <small data-transform="truncate">
-                    {option.exerciseInstructions.map((instruction) => instruction.exercise.name).join(" · ")}
+                    {option.movements.map((movement) => movement.name).join(", ")}
                   </small>
                 </div>
 
                 <small data-shrink="0">
-                  {t("workout.create.section.exercises", { count: option.exerciseInstructions.length })}
+                  {t("plan.section.movement.count", { count: option.movements.length })}
                 </small>
               </ui.RadioTile>
             </li>

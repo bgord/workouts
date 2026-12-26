@@ -499,6 +499,125 @@ describe("PlanHistory", () => {
     });
   });
 
+  test("calculate - movement added", () => {
+    const history = new Plans.Services.PlanHistory({
+      events: [...mocks.planWithSectionHistory, mocks.GenericPlanSectionMovementAddedEvent],
+      exercises: mocks.planHistoryExercises,
+    });
+
+    expect(history.calculate({ limit: tools.Int.positive(1) })).toEqual({
+      entries: [
+        {
+          name: "PLAN_SECTION_MOVEMENT_ADDED_EVENT",
+          details: { sectionName: mocks.planSectionName, movementName: mocks.movementName },
+          sequence: tools.Int.nonNegative(2),
+          createdAt: mocks.T0.ms,
+        },
+      ],
+      next: tools.Int.nonNegative(2),
+    });
+  });
+
+  test("calculate - movement renamed", () => {
+    const history = new Plans.Services.PlanHistory({
+      events: [
+        ...mocks.planWithSectionHistory,
+        mocks.GenericPlanSectionMovementAddedEvent,
+        mocks.GenericPlanSectionMovementRenamedEvent,
+      ],
+      exercises: mocks.planHistoryExercises,
+    });
+
+    expect(history.calculate({ limit: tools.Int.positive(1) })).toEqual({
+      entries: [
+        {
+          name: "PLAN_SECTION_MOVEMENT_RENAMED_EVENT",
+          details: { sectionName: mocks.planSectionName, movementName: mocks.anotherMovementName },
+          sequence: tools.Int.nonNegative(3),
+          createdAt: mocks.T0.ms,
+        },
+      ],
+      next: tools.Int.nonNegative(3),
+    });
+  });
+
+  test("calculate - movement moved", () => {
+    const history = new Plans.Services.PlanHistory({
+      events: [
+        ...mocks.planWithSectionHistory,
+        mocks.GenericPlanSectionMovementAddedEvent,
+        mocks.GenericPlanSectionMovementMovedEvent,
+      ],
+      exercises: mocks.planHistoryExercises,
+    });
+
+    expect(history.calculate({ limit: tools.Int.positive(1) })).toEqual({
+      entries: [
+        {
+          name: "PLAN_SECTION_MOVEMENT_MOVED_EVENT",
+          details: {
+            sectionName: mocks.planSectionName,
+            movementName: mocks.movementName,
+            position: mocks.anotherMovementPosition,
+          },
+          sequence: tools.Int.nonNegative(3),
+          createdAt: mocks.T0.ms,
+        },
+      ],
+      next: tools.Int.nonNegative(3),
+    });
+  });
+
+  test("calculate - movement removed", () => {
+    const history = new Plans.Services.PlanHistory({
+      events: [
+        ...mocks.planWithSectionHistory,
+        mocks.GenericPlanSectionMovementAddedEvent,
+        mocks.GenericPlanSectionMovementRemovedEvent,
+      ],
+      exercises: mocks.planHistoryExercises,
+    });
+
+    expect(history.calculate({ limit: tools.Int.positive(1) })).toEqual({
+      entries: [
+        {
+          name: "PLAN_SECTION_MOVEMENT_REMOVED_EVENT",
+          details: { sectionName: mocks.planSectionName, movementName: mocks.movementName },
+          sequence: tools.Int.nonNegative(3),
+          createdAt: mocks.T0.ms,
+        },
+      ],
+      next: tools.Int.nonNegative(3),
+    });
+  });
+
+  test("calculate - movement exercise instruction moved", () => {
+    const history = new Plans.Services.PlanHistory({
+      events: [
+        ...mocks.planWithTwoExerciseMovementHistory,
+        mocks.GenericPlanSectionMovementExerciseInstructionMovedEvent,
+      ],
+      exercises: mocks.planHistoryExercises,
+    });
+
+    expect(history.calculate({ limit: tools.Int.positive(1) })).toEqual({
+      entries: [
+        {
+          name: "PLAN_SECTION_MOVEMENT_EXERCISE_INSTRUCTION_MOVED_EVENT",
+          details: {
+            sectionName: mocks.planSectionName,
+            movementName: mocks.movementName,
+            exerciseName: mocks.exerciseName,
+            position: mocks.anotherExerciseInstructionPosition,
+          },
+          sequence: tools.Int.nonNegative(5),
+          createdAt: mocks.T0.ms,
+        },
+      ],
+      next: tools.Int.nonNegative(5),
+    });
+  });
+
   test("calculate - first page", () => {
     const history = new Plans.Services.PlanHistory({
       events: [mocks.GenericPlanCreatedEvent, mocks.GenericPlanRenamedEvent, mocks.GenericPlanFinalizedEvent],

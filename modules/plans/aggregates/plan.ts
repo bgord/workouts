@@ -25,7 +25,12 @@ export type PlanEventType =
   | Events.PlanSectionExerciseInstructionRemovedEventType
   | Events.PlanSectionExerciseInstructionUpdatedEventType
   | Events.PlanSectionExerciseInstructionExerciseChangedEventType
-  | Events.PlanSectionExerciseInstructionMovedEventType;
+  | Events.PlanSectionExerciseInstructionMovedEventType
+  | Events.PlanSectionMovementAddedEventType
+  | Events.PlanSectionMovementRenamedEventType
+  | Events.PlanSectionMovementMovedEventType
+  | Events.PlanSectionMovementRemovedEventType
+  | Events.PlanSectionMovementExerciseInstructionMovedEventType;
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -56,6 +61,12 @@ export class Plan {
     [Events.PLAN_SECTION_EXERCISE_INSTRUCTION_EXERCISE_CHANGED_EVENT]:
       Events.PlanSectionExerciseInstructionExerciseChangedEvent,
     [Events.PLAN_SECTION_EXERCISE_INSTRUCTION_MOVED_EVENT]: Events.PlanSectionExerciseInstructionMovedEvent,
+    [Events.PLAN_SECTION_MOVEMENT_ADDED_EVENT]: Events.PlanSectionMovementAddedEvent,
+    [Events.PLAN_SECTION_MOVEMENT_RENAMED_EVENT]: Events.PlanSectionMovementRenamedEvent,
+    [Events.PLAN_SECTION_MOVEMENT_MOVED_EVENT]: Events.PlanSectionMovementMovedEvent,
+    [Events.PLAN_SECTION_MOVEMENT_REMOVED_EVENT]: Events.PlanSectionMovementRemovedEvent,
+    [Events.PLAN_SECTION_MOVEMENT_EXERCISE_INSTRUCTION_MOVED_EVENT]:
+      Events.PlanSectionMovementExerciseInstructionMovedEvent,
   });
 
   readonly id: VO.PlanIdType;
@@ -305,25 +316,6 @@ export class Plan {
     this.record(event);
   }
 
-  addSectionExerciseInstruction(
-    planSectionId: VO.PlanSectionIdType,
-    exerciseInstruction: VO.ExerciseInstructionType,
-    requesterId: Auth.VO.UserIdType,
-  ) {
-    Invariants.PlanIsEditable.enforce({ status: this.status });
-    Invariants.PlanBelongsToUser.enforce({ userId: this.userId, requesterId });
-    this.section(planSectionId).guardInstructionAdd(exerciseInstruction);
-
-    const event = bg.event(
-      Events.PlanSectionExerciseInstructionAddedEvent,
-      Plan.getStream(this.id),
-      { planId: this.id, planSectionId, exerciseInstruction, requesterId },
-      this.deps,
-    );
-
-    this.record(event);
-  }
-
   removeSectionExerciseInstruction(
     planSectionId: VO.PlanSectionIdType,
     exerciseInstructionId: VO.ExerciseInstructionIdType,
@@ -331,7 +323,7 @@ export class Plan {
   ) {
     Invariants.PlanIsEditable.enforce({ status: this.status });
     Invariants.PlanBelongsToUser.enforce({ userId: this.userId, requesterId });
-    this.section(planSectionId).guardInstructionExists(exerciseInstructionId);
+    this.section(planSectionId).guardInstructionRemove(exerciseInstructionId);
 
     const event = bg.event(
       Events.PlanSectionExerciseInstructionRemovedEvent,
@@ -385,20 +377,132 @@ export class Plan {
     }
   }
 
-  moveSectionExerciseInstruction(
+  addSectionMovement(
     planSectionId: VO.PlanSectionIdType,
+    movementId: VO.MovementIdType,
+    movementName: VO.MovementNameType,
+    exerciseInstruction: VO.ExerciseInstructionType,
+    requesterId: Auth.VO.UserIdType,
+  ) {
+    Invariants.PlanIsEditable.enforce({ status: this.status });
+    Invariants.PlanBelongsToUser.enforce({ userId: this.userId, requesterId });
+    this.section(planSectionId).guardMovementAdd(movementName, exerciseInstruction);
+
+    const movementAdded = bg.event(
+      Events.PlanSectionMovementAddedEvent,
+      Plan.getStream(this.id),
+      { planId: this.id, planSectionId, movementId, movementName, requesterId },
+      this.deps,
+    );
+
+    this.record(movementAdded);
+
+    const exerciseInstructionAdded = bg.event(
+      Events.PlanSectionExerciseInstructionAddedEvent,
+      Plan.getStream(this.id),
+      { planId: this.id, planSectionId, movementId, exerciseInstruction, requesterId },
+      this.deps,
+    );
+
+    this.record(exerciseInstructionAdded);
+  }
+
+  renameSectionMovement(
+    planSectionId: VO.PlanSectionIdType,
+    movementId: VO.MovementIdType,
+    movementName: VO.MovementNameType,
+    requesterId: Auth.VO.UserIdType,
+  ) {
+    Invariants.PlanIsEditable.enforce({ status: this.status });
+    Invariants.PlanBelongsToUser.enforce({ userId: this.userId, requesterId });
+    this.section(planSectionId).guardMovementRename(movementId, movementName);
+
+    const event = bg.event(
+      Events.PlanSectionMovementRenamedEvent,
+      Plan.getStream(this.id),
+      { planId: this.id, planSectionId, movementId, movementName, requesterId },
+      this.deps,
+    );
+
+    this.record(event);
+  }
+
+  moveSectionMovement(
+    planSectionId: VO.PlanSectionIdType,
+    movementId: VO.MovementIdType,
+    position: VO.MovementPositionType,
+    requesterId: Auth.VO.UserIdType,
+  ) {
+    Invariants.PlanIsEditable.enforce({ status: this.status });
+    Invariants.PlanBelongsToUser.enforce({ userId: this.userId, requesterId });
+    this.section(planSectionId).guardMovementMove(movementId, position);
+
+    const event = bg.event(
+      Events.PlanSectionMovementMovedEvent,
+      Plan.getStream(this.id),
+      { planId: this.id, planSectionId, movementId, position, requesterId },
+      this.deps,
+    );
+
+    this.record(event);
+  }
+
+  removeSectionMovement(
+    planSectionId: VO.PlanSectionIdType,
+    movementId: VO.MovementIdType,
+    requesterId: Auth.VO.UserIdType,
+  ) {
+    Invariants.PlanIsEditable.enforce({ status: this.status });
+    Invariants.PlanBelongsToUser.enforce({ userId: this.userId, requesterId });
+    this.section(planSectionId).guardMovementExists(movementId);
+
+    const event = bg.event(
+      Events.PlanSectionMovementRemovedEvent,
+      Plan.getStream(this.id),
+      { planId: this.id, planSectionId, movementId, requesterId },
+      this.deps,
+    );
+
+    this.record(event);
+  }
+
+  addMovementExerciseInstruction(
+    planSectionId: VO.PlanSectionIdType,
+    movementId: VO.MovementIdType,
+    exerciseInstruction: VO.ExerciseInstructionType,
+    requesterId: Auth.VO.UserIdType,
+  ) {
+    Invariants.PlanIsEditable.enforce({ status: this.status });
+    Invariants.PlanBelongsToUser.enforce({ userId: this.userId, requesterId });
+    this.section(planSectionId).guardMovementInstructionAdd(movementId, exerciseInstruction);
+
+    const event = bg.event(
+      Events.PlanSectionExerciseInstructionAddedEvent,
+      Plan.getStream(this.id),
+      { planId: this.id, planSectionId, movementId, exerciseInstruction, requesterId },
+      this.deps,
+    );
+
+    this.record(event);
+  }
+
+  moveMovementExerciseInstruction(
+    planSectionId: VO.PlanSectionIdType,
+    movementId: VO.MovementIdType,
     exerciseInstructionId: VO.ExerciseInstructionIdType,
     position: VO.ExerciseInstructionPositionType,
     requesterId: Auth.VO.UserIdType,
   ) {
     Invariants.PlanIsEditable.enforce({ status: this.status });
     Invariants.PlanBelongsToUser.enforce({ userId: this.userId, requesterId });
-    this.section(planSectionId).guardInstructionMove(exerciseInstructionId, position);
+    this.section(planSectionId)
+      .guardMovementExists(movementId)
+      .guardInstructionMove(exerciseInstructionId, position);
 
     const event = bg.event(
-      Events.PlanSectionExerciseInstructionMovedEvent,
+      Events.PlanSectionMovementExerciseInstructionMovedEvent,
       Plan.getStream(this.id),
-      { planId: this.id, planSectionId, exerciseInstructionId, position, requesterId },
+      { planId: this.id, planSectionId, movementId, exerciseInstructionId, position, requesterId },
       this.deps,
     );
 
@@ -506,7 +610,7 @@ export class Plan {
       case Events.PLAN_SECTION_EXERCISE_INSTRUCTION_ADDED_EVENT: {
         this.sections
           .find((section) => section.id === event.payload.planSectionId)
-          ?.addInstruction(event.payload.exerciseInstruction);
+          ?.addInstruction(event.payload.movementId, event.payload.exerciseInstruction);
         break;
       }
 
@@ -537,7 +641,46 @@ export class Plan {
       case Events.PLAN_SECTION_EXERCISE_INSTRUCTION_MOVED_EVENT: {
         this.sections
           .find((section) => section.id === event.payload.planSectionId)
-          ?.moveInstruction(event.payload.exerciseInstructionId, event.payload.position);
+          ?.moveMovementOf(event.payload.exerciseInstructionId, event.payload.position);
+        break;
+      }
+
+      case Events.PLAN_SECTION_MOVEMENT_ADDED_EVENT: {
+        this.sections
+          .find((section) => section.id === event.payload.planSectionId)
+          ?.addMovement(event.payload.movementId, event.payload.movementName);
+        break;
+      }
+
+      case Events.PLAN_SECTION_MOVEMENT_RENAMED_EVENT: {
+        this.sections
+          .find((section) => section.id === event.payload.planSectionId)
+          ?.renameMovement(event.payload.movementId, event.payload.movementName);
+        break;
+      }
+
+      case Events.PLAN_SECTION_MOVEMENT_MOVED_EVENT: {
+        this.sections
+          .find((section) => section.id === event.payload.planSectionId)
+          ?.moveMovement(event.payload.movementId, event.payload.position);
+        break;
+      }
+
+      case Events.PLAN_SECTION_MOVEMENT_REMOVED_EVENT: {
+        this.sections
+          .find((section) => section.id === event.payload.planSectionId)
+          ?.removeMovement(event.payload.movementId);
+        break;
+      }
+
+      case Events.PLAN_SECTION_MOVEMENT_EXERCISE_INSTRUCTION_MOVED_EVENT: {
+        this.sections
+          .find((section) => section.id === event.payload.planSectionId)
+          ?.moveMovementInstruction(
+            event.payload.movementId,
+            event.payload.exerciseInstructionId,
+            event.payload.position,
+          );
         break;
       }
     }

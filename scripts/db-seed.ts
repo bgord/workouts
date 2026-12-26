@@ -16,6 +16,7 @@ import { seedAdmin } from "./seed/personas/admin";
 import { seedArchivist } from "./seed/personas/archivist";
 import { seedAthlete } from "./seed/personas/athlete";
 import { seedBuilder } from "./seed/personas/builder";
+import { seedChooser } from "./seed/personas/chooser";
 import { seedDisposable } from "./seed/personas/disposable";
 import { seedDrafter } from "./seed/personas/drafter";
 import { seedEmpty } from "./seed/personas/empty";
@@ -60,6 +61,7 @@ void (async function main() {
     await seedDisposable(di);
     await seedHoarder(di);
     await seedPocket(di);
+    await seedChooser(di);
     await seedHanger(di);
     await seedLapsed(di);
 

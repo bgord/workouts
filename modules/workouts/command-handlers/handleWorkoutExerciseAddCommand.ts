@@ -38,6 +38,7 @@ export const handleWorkoutExerciseAddCommand =
       v.parse(WorkoutExerciseResistance, exercise.resistance),
       v.parse(WorkoutExerciseLaterality, exercise.laterality),
       command.payload.prescription,
+      undefined,
       command.payload.requesterId,
     );
     await deps.repo.save(workout);

@@ -47,7 +47,7 @@ export function WorkoutExerciseTargetProgression(
       ? label.reps(option.reps - progression.last.reps)
       : label.load(option.load - progression.last.load);
 
-  const title = `${t("workout.target.progression.title")} · ${t(`progression.method.${prescription.progression}`)}`;
+  const title = `${t("workout.target.progression.title")} (${t(`progression.method.${prescription.progression}`)})`;
 
   return (
     <fieldset

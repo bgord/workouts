@@ -37,6 +37,37 @@ export async function createWorkout(
   return workoutId;
 }
 
+export async function fillWorkout(
+  di: BootstrapType,
+  userId: Auth.VO.UserIdType,
+  workoutId: Workouts.VO.WorkoutIdType,
+) {
+  const deps = { ...di.Adapters.System, ...di.Tools };
+  const workout = await di.Adapters.Workouts.WorkoutRepository.load(workoutId);
+  const exercises = workout["exercises"];
+
+  for (let index = exercises.length; index < Workouts.VO.WorkoutExerciseLimitMax; index++) {
+    const exercise = exercises[index % exercises.length]!;
+
+    const command = bg.command(
+      Workouts.Commands.WorkoutExerciseAddCommand,
+      {
+        revision: (await di.Adapters.Workouts.WorkoutRepository.load(workoutId)).revision,
+        payload: {
+          workoutId,
+          workoutExerciseId: v.parse(Workouts.VO.WorkoutExerciseId, di.Adapters.System.IdProvider.generate()),
+          exerciseId: exercise.exerciseId,
+          prescription: exercise.prescription,
+          requesterId: userId,
+        },
+      },
+      deps,
+    );
+
+    await di.Tools.CommandBus.emit(command);
+  }
+}
+
 export async function targetWorkout(
   di: BootstrapType,
   userId: Auth.VO.UserIdType,

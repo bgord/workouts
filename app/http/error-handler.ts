@@ -39,6 +39,7 @@ const validation = new bg.ErrorClassifierValidationStrategy([
   Measurements.VO.DailyStepsGoalError,
   Measurements.VO.StepsCountError,
   Measurements.VO.DailyStepsHistoryMonthError,
+  Plans.VO.MovementNameError,
   Plans.VO.PlanDescriptionError,
   Plans.VO.PlanNameError,
   Plans.VO.PlanSectionNameError,

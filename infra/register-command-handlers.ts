@@ -173,14 +173,6 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     PlansCommandHandlers.handlePlanDescriptionSetCommand({ ...deps, repo: Adapters.Plans.PlanRepository }),
   );
   Tools.CommandBus.on(
-    PlansCommands.PLAN_SECTION_EXERCISE_INSTRUCTION_ADD_COMMAND,
-    PlansCommandHandlers.handlePlanSectionExerciseInstructionAddCommand({
-      ...deps,
-      repo: Adapters.Plans.PlanRepository,
-      GetExerciseOHQ: Adapters.Exercises.GetExerciseQuery,
-    }),
-  );
-  Tools.CommandBus.on(
     PlansCommands.PLAN_SECTION_EXERCISE_INSTRUCTION_REMOVE_COMMAND,
     PlansCommandHandlers.handlePlanSectionExerciseInstructionRemoveCommand({
       ...deps,
@@ -196,8 +188,45 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     }),
   );
   Tools.CommandBus.on(
-    PlansCommands.PLAN_SECTION_EXERCISE_INSTRUCTION_MOVE_COMMAND,
-    PlansCommandHandlers.handlePlanSectionExerciseInstructionMoveCommand({
+    PlansCommands.PLAN_SECTION_MOVEMENT_ADD_COMMAND,
+    PlansCommandHandlers.handlePlanSectionMovementAddCommand({
+      ...deps,
+      repo: Adapters.Plans.PlanRepository,
+      GetExerciseOHQ: Adapters.Exercises.GetExerciseQuery,
+    }),
+  );
+  Tools.CommandBus.on(
+    PlansCommands.PLAN_SECTION_MOVEMENT_RENAME_COMMAND,
+    PlansCommandHandlers.handlePlanSectionMovementRenameCommand({
+      ...deps,
+      repo: Adapters.Plans.PlanRepository,
+    }),
+  );
+  Tools.CommandBus.on(
+    PlansCommands.PLAN_SECTION_MOVEMENT_MOVE_COMMAND,
+    PlansCommandHandlers.handlePlanSectionMovementMoveCommand({
+      ...deps,
+      repo: Adapters.Plans.PlanRepository,
+    }),
+  );
+  Tools.CommandBus.on(
+    PlansCommands.PLAN_SECTION_MOVEMENT_REMOVE_COMMAND,
+    PlansCommandHandlers.handlePlanSectionMovementRemoveCommand({
+      ...deps,
+      repo: Adapters.Plans.PlanRepository,
+    }),
+  );
+  Tools.CommandBus.on(
+    PlansCommands.PLAN_SECTION_MOVEMENT_EXERCISE_INSTRUCTION_ADD_COMMAND,
+    PlansCommandHandlers.handlePlanSectionMovementExerciseInstructionAddCommand({
+      ...deps,
+      repo: Adapters.Plans.PlanRepository,
+      GetExerciseOHQ: Adapters.Exercises.GetExerciseQuery,
+    }),
+  );
+  Tools.CommandBus.on(
+    PlansCommands.PLAN_SECTION_MOVEMENT_EXERCISE_INSTRUCTION_MOVE_COMMAND,
+    PlansCommandHandlers.handlePlanSectionMovementExerciseInstructionMoveCommand({
       ...deps,
       repo: Adapters.Plans.PlanRepository,
     }),

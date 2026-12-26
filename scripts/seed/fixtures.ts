@@ -463,42 +463,72 @@ export const ppl = {
       warmup:
         "10x Arm Circles forward\n10x Arm Circles backward\n10x Band Shoulder Dislocates\n15x Band Pull-Aparts\n10x Dumbbell External Rotation",
       cooldown: "Doorway chest stretch, 2 minutes each side",
-      instructions: [
+      movements: [
         {
-          exercise: exercises.superHorizontalBenchPress,
-          sets: 4,
-          reps: { min: 5, max: 5 },
-          progression: "double_progression",
+          name: "Chest horizontal push",
+          instructions: [
+            {
+              exercise: exercises.superHorizontalBenchPress,
+              sets: 4,
+              reps: { min: 5, max: 5 },
+              progression: "double_progression",
+            },
+          ],
         },
         {
-          exercise: exercises.overheadPressSeatedDumbbells,
-          sets: 3,
-          reps: { min: 8, max: 10 },
-          progression: "double_progression",
+          name: "Shoulder vertical push",
+          instructions: [
+            {
+              exercise: exercises.overheadPressSeatedDumbbells,
+              sets: 3,
+              reps: { min: 8, max: 10 },
+              progression: "double_progression",
+            },
+          ],
         },
         {
-          exercise: exercises.tricepsPushDownBar,
-          sets: 3,
-          reps: { min: 8, max: 10 },
-          progression: "double_progression",
+          name: "Triceps downward push",
+          instructions: [
+            {
+              exercise: exercises.tricepsPushDownBar,
+              sets: 3,
+              reps: { min: 8, max: 10 },
+              progression: "double_progression",
+            },
+          ],
         },
         {
-          exercise: exercises.pecFlyMachine,
-          sets: 3,
-          reps: { min: 10, max: 12 },
-          progression: "double_progression",
+          name: "Chest isolation",
+          instructions: [
+            {
+              exercise: exercises.pecFlyMachine,
+              sets: 3,
+              reps: { min: 10, max: 12 },
+              progression: "double_progression",
+            },
+          ],
         },
         {
-          exercise: exercises.tricepsExtensionOverheadCable,
-          sets: 3,
-          reps: { min: 8, max: 10 },
-          progression: "double_progression",
+          name: "Triceps overhead work",
+          instructions: [
+            {
+              exercise: exercises.tricepsExtensionOverheadCable,
+              sets: 3,
+              reps: { min: 8, max: 10 },
+              progression: "double_progression",
+            },
+          ],
         },
         {
-          exercise: exercises.lateralRaiseDumbbells,
-          sets: 3,
-          reps: { min: 8, max: 12 },
-          progression: "double_progression",
+          name: "Shoulder isolation",
+          instructions: [
+            {
+              exercise: exercises.lateralRaiseDumbbells,
+              sets: 3,
+              reps: { min: 8, max: 12 },
+              progression: "double_progression",
+            },
+          ],
         },
       ],
     },
@@ -506,84 +536,154 @@ export const ppl = {
       name: "Pull",
       warmup:
         "10x Arm Circles forward\n10x Arm Circles backward\n10x Band Shoulder Dislocates\n15x Band Pull-Aparts",
-      instructions: [
-        { exercise: exercises.pullUp, sets: 4, reps: { min: 4, max: 6 }, progression: "linear_progression" },
+      movements: [
         {
-          exercise: exercises.lowRowCable,
-          sets: 3,
-          reps: { min: 8, max: 10 },
-          progression: "double_progression",
+          name: "Vertical pull",
+          instructions: [
+            {
+              exercise: exercises.pullUp,
+              sets: 4,
+              reps: { min: 4, max: 6 },
+              progression: "linear_progression",
+            },
+          ],
         },
         {
-          exercise: exercises.straightArmPulldownBar,
-          sets: 3,
-          reps: { min: 8, max: 10 },
-          progression: "double_progression",
+          name: "Horizontal pull",
+          instructions: [
+            {
+              exercise: exercises.lowRowCable,
+              sets: 3,
+              reps: { min: 8, max: 10 },
+              progression: "double_progression",
+            },
+          ],
         },
         {
-          exercise: exercises.concentrationCurlDumbbell,
-          sets: 3,
-          reps: { min: 8, max: 10 },
-          progression: "double_progression",
+          name: "Lat isolation",
+          instructions: [
+            {
+              exercise: exercises.straightArmPulldownBar,
+              sets: 3,
+              reps: { min: 8, max: 10 },
+              progression: "double_progression",
+            },
+          ],
         },
         {
-          exercise: exercises.hammerCurlDumbbells,
-          sets: 3,
-          reps: { min: 8, max: 10 },
-          progression: "double_progression",
+          name: "Biceps isolation",
+          instructions: [
+            {
+              exercise: exercises.concentrationCurlDumbbell,
+              sets: 3,
+              reps: { min: 8, max: 10 },
+              progression: "double_progression",
+            },
+          ],
         },
         {
-          exercise: exercises.facePull,
-          sets: 3,
-          reps: { min: 12, max: 15 },
-          progression: "double_progression",
+          name: "Forearm isolation",
+          instructions: [
+            {
+              exercise: exercises.hammerCurlDumbbells,
+              sets: 3,
+              reps: { min: 8, max: 10 },
+              progression: "double_progression",
+            },
+          ],
+        },
+        {
+          name: "Rear delt isolation",
+          instructions: [
+            {
+              exercise: exercises.facePull,
+              sets: 3,
+              reps: { min: 12, max: 15 },
+              progression: "double_progression",
+            },
+          ],
         },
       ],
     },
     legs: {
       name: "Legs",
-      instructions: [
+      movements: [
         {
-          exercise: exercises.legPressHorizontal,
-          sets: 4,
-          reps: { min: 6, max: 8 },
-          progression: "double_progression",
+          name: "Squat pattern",
+          instructions: [
+            {
+              exercise: exercises.legPressHorizontal,
+              sets: 4,
+              reps: { min: 6, max: 8 },
+              progression: "double_progression",
+            },
+          ],
         },
         {
-          exercise: exercises.bulgarianSplitSquatDumbbell,
-          sets: 3,
-          reps: { min: 8, max: 10 },
-          progression: "double_progression",
+          name: "Single-leg squat",
+          instructions: [
+            {
+              exercise: exercises.bulgarianSplitSquatDumbbell,
+              sets: 3,
+              reps: { min: 8, max: 10 },
+              progression: "double_progression",
+            },
+          ],
         },
         {
-          exercise: exercises.romanianDeadliftDumbbellSingleLeg,
-          sets: 3,
-          reps: { min: 8, max: 10 },
-          progression: "double_progression",
+          name: "Hip hinge",
+          instructions: [
+            {
+              exercise: exercises.romanianDeadliftDumbbellSingleLeg,
+              sets: 3,
+              reps: { min: 8, max: 10 },
+              progression: "double_progression",
+            },
+          ],
         },
         {
-          exercise: exercises.legCurlSeated,
-          sets: 3,
-          reps: { min: 10, max: 12 },
-          progression: "double_progression",
+          name: "Hamstring isolation",
+          instructions: [
+            {
+              exercise: exercises.legCurlSeated,
+              sets: 3,
+              reps: { min: 10, max: 12 },
+              progression: "double_progression",
+            },
+          ],
         },
         {
-          exercise: exercises.legExtensionSingleLeg,
-          sets: 3,
-          reps: { min: 10, max: 12 },
-          progression: "double_progression",
+          name: "Quad isolation",
+          instructions: [
+            {
+              exercise: exercises.legExtensionSingleLeg,
+              sets: 3,
+              reps: { min: 10, max: 12 },
+              progression: "double_progression",
+            },
+          ],
         },
         {
-          exercise: exercises.calfRaisesMachine,
-          sets: 3,
-          reps: { min: 12, max: 15 },
-          progression: "double_progression",
+          name: "Calf work",
+          instructions: [
+            {
+              exercise: exercises.calfRaisesMachine,
+              sets: 3,
+              reps: { min: 12, max: 15 },
+              progression: "double_progression",
+            },
+          ],
         },
         {
-          exercise: exercises.hangingLegRaise,
-          sets: 3,
-          reps: { min: 10, max: 15 },
-          progression: "double_progression",
+          name: "Core flexion",
+          instructions: [
+            {
+              exercise: exercises.hangingLegRaise,
+              sets: 3,
+              reps: { min: 10, max: 15 },
+              progression: "double_progression",
+            },
+          ],
         },
       ],
     },
@@ -596,30 +696,50 @@ export const fullBody = {
   sections: {
     fullBody: {
       name: "Full body",
-      instructions: [
+      movements: [
         {
-          exercise: exercises.legPressHorizontal,
-          sets: 3,
-          reps: { min: 8, max: 10 },
-          progression: "double_progression",
+          name: "Squat pattern",
+          instructions: [
+            {
+              exercise: exercises.legPressHorizontal,
+              sets: 3,
+              reps: { min: 8, max: 10 },
+              progression: "double_progression",
+            },
+          ],
         },
         {
-          exercise: exercises.superHorizontalBenchPress,
-          sets: 3,
-          reps: { min: 8, max: 10 },
-          progression: "double_progression",
+          name: "Chest horizontal push",
+          instructions: [
+            {
+              exercise: exercises.superHorizontalBenchPress,
+              sets: 3,
+              reps: { min: 8, max: 10 },
+              progression: "double_progression",
+            },
+          ],
         },
         {
-          exercise: exercises.latPullDownCable,
-          sets: 3,
-          reps: { min: 10, max: 12 },
-          progression: "double_progression",
+          name: "Vertical pull",
+          instructions: [
+            {
+              exercise: exercises.latPullDownCable,
+              sets: 3,
+              reps: { min: 10, max: 12 },
+              progression: "double_progression",
+            },
+          ],
         },
         {
-          exercise: exercises.lateralRaiseDumbbells,
-          sets: 3,
-          reps: { min: 12, max: 15 },
-          progression: "double_progression",
+          name: "Shoulder isolation",
+          instructions: [
+            {
+              exercise: exercises.lateralRaiseDumbbells,
+              sets: 3,
+              reps: { min: 12, max: 15 },
+              progression: "double_progression",
+            },
+          ],
         },
       ],
     },
@@ -632,12 +752,17 @@ export const core = {
   sections: {
     core: {
       name: "Core",
-      instructions: [
+      movements: [
         {
-          exercise: exercises.hangingLegRaise,
-          sets: 3,
-          reps: { min: 10, max: 15 },
-          progression: "double_progression",
+          name: "Core flexion",
+          instructions: [
+            {
+              exercise: exercises.hangingLegRaise,
+              sets: 3,
+              reps: { min: 10, max: 15 },
+              progression: "double_progression",
+            },
+          ],
         },
       ],
     },
@@ -661,6 +786,24 @@ export const empty = { email: "empty@example.com" };
 
 export const emptyMutation = { email: "empty-mutation@example.com" };
 
+const horizontalPush = {
+  name: "Chest horizontal push",
+  instructions: [
+    {
+      exercise: exercises.superHorizontalBenchPress,
+      sets: 4,
+      reps: { min: 5, max: 5 },
+      progression: "double_progression",
+    },
+    {
+      exercise: exercises.independentChestPress,
+      sets: 3,
+      reps: { min: 8, max: 10 },
+      progression: "double_progression",
+    },
+  ],
+};
+
 export const builder = {
   email: "builder@example.com",
   plan: {
@@ -668,7 +811,11 @@ export const builder = {
     name: ppl.name,
     description: ppl.description,
     sections: {
-      push: { id: "05568f55-10b2-407b-a001-e9fac7ac5204", ...ppl.sections.push },
+      push: {
+        id: "05568f55-10b2-407b-a001-e9fac7ac5204",
+        ...ppl.sections.push,
+        movements: [horizontalPush, ...ppl.sections.push.movements.slice(1)],
+      },
       pull: { id: "949e2de0-5a92-45c7-90de-0884e599e2a2", ...ppl.sections.pull },
       legs: { id: "e31bacbf-ff60-42a2-a617-d1cb960f98b6", ...ppl.sections.legs },
     },
@@ -843,60 +990,80 @@ export const hoarder = {
       everything: {
         id: "1c2a8ad8-2953-4624-97b4-b00b91390e86",
         name: "Everything",
-        instructions: Object.values(exercises)
+        movements: Object.values(exercises)
           .slice(0, 20)
-          .map((exercise) => ({
-            exercise,
-            sets: 3,
-            reps: { min: 8, max: 10 },
-            progression: "double_progression",
+          .map((exercise, index) => ({
+            name: `Movement ${index + 1}`,
+            instructions: [
+              { exercise, sets: 3, reps: { min: 8, max: 10 }, progression: "double_progression" },
+            ],
           })),
       },
       one: {
         id: "f084da35-7b46-49c9-835e-941682d54a17",
         name: "One",
-        instructions: [
+        movements: [
           {
-            exercise: exercises.superHorizontalBenchPress,
-            sets: 3,
-            reps: { min: 8, max: 10 },
-            progression: "double_progression",
+            name: "Chest horizontal push",
+            instructions: [
+              {
+                exercise: exercises.superHorizontalBenchPress,
+                sets: 3,
+                reps: { min: 8, max: 10 },
+                progression: "double_progression",
+              },
+            ],
           },
         ],
       },
       two: {
         id: "abac17e1-f155-486e-a1dd-4152f88befb5",
         name: "Two",
-        instructions: [
+        movements: [
           {
-            exercise: exercises.lateralRaiseDumbbells,
-            sets: 3,
-            reps: { min: 8, max: 10 },
-            progression: "double_progression",
+            name: "Shoulder isolation",
+            instructions: [
+              {
+                exercise: exercises.lateralRaiseDumbbells,
+                sets: 3,
+                reps: { min: 8, max: 10 },
+                progression: "double_progression",
+              },
+            ],
           },
         ],
       },
       three: {
         id: "165ee6f3-6a09-4a6f-b70d-ca0a39212dc0",
         name: "Three",
-        instructions: [
+        movements: [
           {
-            exercise: exercises.hammerCurlDumbbells,
-            sets: 3,
-            reps: { min: 8, max: 10 },
-            progression: "double_progression",
+            name: "Forearm isolation",
+            instructions: [
+              {
+                exercise: exercises.hammerCurlDumbbells,
+                sets: 3,
+                reps: { min: 8, max: 10 },
+                progression: "double_progression",
+              },
+            ],
           },
         ],
       },
       four: {
         id: "3d743021-88ac-4ce7-89ae-723853860c9f",
         name: "Four",
-        instructions: [
+        movements: [
           {
-            exercise: exercises.facePull,
-            sets: 3,
-            reps: { min: 8, max: 10 },
-            progression: "double_progression",
+            name: "Rear delt isolation",
+            instructions: [
+              {
+                exercise: exercises.facePull,
+                sets: 3,
+                reps: { min: 8, max: 10 },
+                progression: "double_progression",
+              },
+            ],
           },
         ],
       },
@@ -907,6 +1074,23 @@ export const hoarder = {
     today: { id: "927ab753-7390-47c0-9f3c-3bfef845e62e" },
     tomorrow: { id: "981ed6b7-a997-4410-a7df-355b252a967e" },
     dayAfter: { id: "8b8603e7-4867-450b-b02b-061956a7c88e" },
+  },
+};
+
+export const chooser = {
+  email: "chooser@example.com",
+  scheduledWorkout: { id: "55128312-199b-4f7a-89ac-4ca5da4286cd" },
+  plan: {
+    id: "9871078a-5127-400f-9b5e-0c5d9149855e",
+    name: "Choices",
+    description: "Pick the press that is free.",
+    sections: {
+      push: {
+        id: "06ae1f79-ce0d-40e8-a26c-688fcac71902",
+        name: "Push",
+        movements: [horizontalPush, ...ppl.sections.push.movements.slice(1, 3)],
+      },
+    },
   },
 };
 

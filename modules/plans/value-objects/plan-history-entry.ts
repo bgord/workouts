@@ -4,15 +4,18 @@ import type * as Exercises from "+exercises";
 import type * as Aggregates from "+plans/aggregates";
 import type { ExerciseInstructionType } from "./exercise-instruction";
 import type { ExerciseInstructionPositionType } from "./exercise-instruction-position";
+import type { MovementNameType } from "./movement-name";
+import type { MovementPositionType } from "./movement-position";
 import type { PlanNameType } from "./plan-name";
 import type { PlanSectionNameType } from "./plan-section-name";
 
 export type PlanHistoryEntryDetails = {
   planName?: PlanNameType;
   sectionName?: PlanSectionNameType;
+  movementName?: MovementNameType;
   exerciseName?: Exercises.VO.ExerciseNameType | null;
   prescription?: Omit<ExerciseInstructionType, "id" | "exerciseId">;
-  position?: ExerciseInstructionPositionType;
+  position?: ExerciseInstructionPositionType | MovementPositionType;
   text?: string | null;
 };
 

@@ -11,6 +11,7 @@ export function registerProjectors({ Adapters, Tools }: Pick<BootstrapType, "Ada
   new Projections.ExerciseCategoryAssignmentsProjector(deps);
   new Projections.PlansProjector(deps);
   new Projections.PlanSectionsProjector(deps);
+  new Projections.PlanSectionMovementsProjector(deps);
   new Projections.PlanSectionExerciseInstructionProjector(deps);
   new Projections.WorkoutsProjector(deps);
   new Projections.WorkoutExercisesProjector(deps);

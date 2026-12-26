@@ -83,7 +83,7 @@ export function WorkoutCreate() {
       <ui.Dialog {...workoutCreate}>
         <ui.DialogHeader>
           {t("workout.create.toggle.cta")}
-          {workouts.plan && <small data-ml="2">· {workouts.plan.name}</small>}
+          {workouts.plan && <small data-ml="2">{workouts.plan.name}</small>}
         </ui.DialogHeader>
 
         <form

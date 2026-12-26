@@ -93,7 +93,7 @@ function PlanHistoryRow(props: PlanHistoryEntry & { first: boolean }) {
   const timeZone = bg.useTimeZone();
   const format = bg.useDateFormat();
 
-  const { planName, sectionName, exerciseName, prescription, position, text } = props.details;
+  const { planName, sectionName, movementName, exerciseName, prescription, position, text } = props.details;
 
   const key: bg.TranslationsKeyType =
     text === null
@@ -108,7 +108,7 @@ function PlanHistoryRow(props: PlanHistoryEntry & { first: boolean }) {
         }),
         t(`progression.method.${prescription.progression}`),
         ...(prescription.rir === undefined ? [] : [`${t("workout.set.rir.label")} ${prescription.rir}`]),
-      ].join(" · ")
+      ].join(", ")
     : text;
 
   return (
@@ -118,6 +118,7 @@ function PlanHistoryRow(props: PlanHistoryEntry & { first: boolean }) {
           {t(key, {
             planName: planName ?? "",
             sectionName: sectionName ?? "",
+            movementName: movementName ?? "",
             exerciseName: exerciseName ?? t("plan.history.exercise.unknown"),
             position: position === undefined ? "" : position + 1,
           })}

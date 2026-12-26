@@ -380,10 +380,14 @@ modules/
 │   │   ├── handlePlanRestoreCommand.ts
 │   │   ├── handlePlanSectionCooldownSetCommand.ts
 │   │   ├── handlePlanSectionCreateCommand.ts
-│   │   ├── handlePlanSectionExerciseInstructionAddCommand.ts
-│   │   ├── handlePlanSectionExerciseInstructionMoveCommand.ts
 │   │   ├── handlePlanSectionExerciseInstructionRemoveCommand.ts
 │   │   ├── handlePlanSectionExerciseInstructionUpdateCommand.ts
+│   │   ├── handlePlanSectionMovementAddCommand.ts
+│   │   ├── handlePlanSectionMovementExerciseInstructionAddCommand.ts
+│   │   ├── handlePlanSectionMovementExerciseInstructionMoveCommand.ts
+│   │   ├── handlePlanSectionMovementMoveCommand.ts
+│   │   ├── handlePlanSectionMovementRemoveCommand.ts
+│   │   ├── handlePlanSectionMovementRenameCommand.ts
 │   │   ├── handlePlanSectionRemoveCommand.ts
 │   │   ├── handlePlanSectionRenameCommand.ts
 │   │   ├── handlePlanSectionWarmupSetCommand.ts
@@ -398,14 +402,19 @@ modules/
 │   │   ├── PLAN_RESTORE_COMMAND.ts
 │   │   ├── PLAN_SECTION_COOLDOWN_SET_COMMAND.ts
 │   │   ├── PLAN_SECTION_CREATE_COMMAND.ts
-│   │   ├── PLAN_SECTION_EXERCISE_INSTRUCTION_ADD_COMMAND.ts
-│   │   ├── PLAN_SECTION_EXERCISE_INSTRUCTION_MOVE_COMMAND.ts
 │   │   ├── PLAN_SECTION_EXERCISE_INSTRUCTION_REMOVE_COMMAND.ts
 │   │   ├── PLAN_SECTION_EXERCISE_INSTRUCTION_UPDATE_COMMAND.ts
+│   │   ├── PLAN_SECTION_MOVEMENT_ADD_COMMAND.ts
+│   │   ├── PLAN_SECTION_MOVEMENT_EXERCISE_INSTRUCTION_ADD_COMMAND.ts
+│   │   ├── PLAN_SECTION_MOVEMENT_EXERCISE_INSTRUCTION_MOVE_COMMAND.ts
+│   │   ├── PLAN_SECTION_MOVEMENT_MOVE_COMMAND.ts
+│   │   ├── PLAN_SECTION_MOVEMENT_REMOVE_COMMAND.ts
+│   │   ├── PLAN_SECTION_MOVEMENT_RENAME_COMMAND.ts
 │   │   ├── PLAN_SECTION_REMOVE_COMMAND.ts
 │   │   ├── PLAN_SECTION_RENAME_COMMAND.ts
 │   │   └── PLAN_SECTION_WARMUP_SET_COMMAND.ts
 │   ├── entities
+│   │   ├── movement.ts
 │   │   └── plan-section.ts
 │   ├── events
 │   │   ├── PLAN_ARCHIVED_EVENT.ts
@@ -423,10 +432,20 @@ modules/
 │   │   ├── PLAN_SECTION_EXERCISE_INSTRUCTION_MOVED_EVENT.ts
 │   │   ├── PLAN_SECTION_EXERCISE_INSTRUCTION_REMOVED_EVENT.ts
 │   │   ├── PLAN_SECTION_EXERCISE_INSTRUCTION_UPDATED_EVENT.ts
+│   │   ├── PLAN_SECTION_MOVEMENT_ADDED_EVENT.ts
+│   │   ├── PLAN_SECTION_MOVEMENT_EXERCISE_INSTRUCTION_MOVED_EVENT.ts
+│   │   ├── PLAN_SECTION_MOVEMENT_MOVED_EVENT.ts
+│   │   ├── PLAN_SECTION_MOVEMENT_REMOVED_EVENT.ts
+│   │   ├── PLAN_SECTION_MOVEMENT_RENAMED_EVENT.ts
 │   │   ├── PLAN_SECTION_REMOVED_EVENT.ts
 │   │   ├── PLAN_SECTION_RENAMED_EVENT.ts
 │   │   └── PLAN_SECTION_WARMUP_SET_EVENT.ts
 │   ├── invariants
+│   │   ├── movement-exercise-instruction-limit.ts
+│   │   ├── movement-exercise-is-unique.ts
+│   │   ├── movement-has-other-exercise-instructions.ts
+│   │   ├── movement-name-has-changed.ts
+│   │   ├── movement-name-is-unique-for-plan-section.ts
 │   │   ├── plan-belongs-to-user.ts
 │   │   ├── plan-description-has-changed.ts
 │   │   ├── plan-exists.ts
@@ -444,7 +463,6 @@ modules/
 │   │   ├── plan-section-exercise-exists.ts
 │   │   ├── plan-section-exercise-instruction-exists.ts
 │   │   ├── plan-section-exercise-instruction-has-changed.ts
-│   │   ├── plan-section-exercise-instruction-limit.ts
 │   │   ├── plan-section-exercise-instruction-position-has-changed.ts
 │   │   ├── plan-section-exercise-instruction-position-in-range.ts
 │   │   ├── plan-section-exercise-instruction-progression-is-applicable-for-reps.ts
@@ -452,6 +470,10 @@ modules/
 │   │   ├── plan-section-exercise-instruction-rir-is-applicable-for-reps.ts
 │   │   ├── plan-section-exists.ts
 │   │   ├── plan-section-limit-for-plan.ts
+│   │   ├── plan-section-movement-exists.ts
+│   │   ├── plan-section-movement-limit.ts
+│   │   ├── plan-section-movement-position-has-changed.ts
+│   │   ├── plan-section-movement-position-in-range.ts
 │   │   ├── plan-section-name-has-changed.ts
 │   │   ├── plan-section-name-is-unique-for-plan.ts
 │   │   └── plan-section-warmup-has-changed.ts
@@ -471,6 +493,7 @@ modules/
 │   │   ├── plan-category-coverage.ts
 │   │   ├── plan-get-actions.ts
 │   │   ├── plan-get-exercise-instruction-actions.ts
+│   │   ├── plan-get-movement-actions.ts
 │   │   ├── plan-get-section-actions.ts
 │   │   ├── plan-get-view.ts
 │   │   ├── plan-history.ts
@@ -480,6 +503,12 @@ modules/
 │       ├── exercise-instruction-position.ts
 │       ├── exercise-instruction.ts
 │       ├── exercise-with-progression-methods.ts
+│       ├── movement-exercise-instruction-limit.ts
+│       ├── movement-id.ts
+│       ├── movement-name.ts
+│       ├── movement-name.validation.ts
+│       ├── movement-position.ts
+│       ├── movement.ts
 │       ├── plan-category-coverage.ts
 │       ├── plan-description.ts
 │       ├── plan-description.validation.ts
@@ -490,9 +519,9 @@ modules/
 │       ├── plan-name.validation.ts
 │       ├── plan-section-cooldown.ts
 │       ├── plan-section-cooldown.validation.ts
-│       ├── plan-section-exercise-instruction-limit.ts
 │       ├── plan-section-id.ts
 │       ├── plan-section-limit-for-plan.ts
+│       ├── plan-section-movement-limit.ts
 │       ├── plan-section-name.ts
 │       ├── plan-section-name.validation.ts
 │       ├── plan-section-warmup.ts
@@ -652,6 +681,7 @@ modules/
     │   ├── progression-signal-stall.strategy.ts
     │   ├── progression-signal.strategy.ts
     │   ├── rir-below-target.ts
+    │   ├── workout-exercise-movement.ts
     │   ├── workout-export-file-csv.ts
     │   ├── workout-get-actions.ts
     │   ├── workout-get-exercise-actions.ts
@@ -670,6 +700,7 @@ modules/
         ├── load.ts
         ├── logged-set-id.ts
         ├── logged-set.ts
+        ├── movement-placement-options.ts
         ├── progression-signal-options.ts
         ├── reps.ts
         ├── rir.ts
@@ -690,6 +721,7 @@ modules/
         ├── workout-list-filter-options.ts
         ├── workout-list-filter.ts
         ├── workout-list-page-limit.ts
+        ├── workout-movement-name.ts
         ├── workout-note.ts
         ├── workout-note.validation.ts
         ├── workout-plan-name.ts
@@ -769,10 +801,14 @@ app/
 │   │   ├── plan-restore.ts
 │   │   ├── plan-section-cooldown-set.ts
 │   │   ├── plan-section-create.ts
-│   │   ├── plan-section-exercise-instruction-add.ts
-│   │   ├── plan-section-exercise-instruction-move.ts
 │   │   ├── plan-section-exercise-instruction-remove.ts
 │   │   ├── plan-section-exercise-instruction-update.ts
+│   │   ├── plan-section-movement-add.ts
+│   │   ├── plan-section-movement-exercise-instruction-add.ts
+│   │   ├── plan-section-movement-exercise-instruction-move.ts
+│   │   ├── plan-section-movement-move.ts
+│   │   ├── plan-section-movement-remove.ts
+│   │   ├── plan-section-movement-rename.ts
 │   │   ├── plan-section-remove.ts
 │   │   ├── plan-section-rename.ts
 │   │   └── plan-section-warmup-set.ts
@@ -810,6 +846,7 @@ app/
     ├── plan-section-cooldown-form.ts
     ├── plan-section-create-form.ts
     ├── plan-section-exercise-instruction-add-form.ts
+    ├── plan-section-movement-form.ts
     ├── plan-section-warmup-form.ts
     ├── workout-exercise-add-form.ts
     ├── workout-history-filters-form.ts
@@ -970,6 +1007,7 @@ infra/
 │   ├── exercise-category-assignments.projector.ts
 │   ├── exercises.projector.ts
 │   ├── plan-section-exercise-instructions.projector.ts
+│   ├── plan-section-movements.projector.ts
 │   ├── plan-sections.projector.ts
 │   ├── plans.projector.ts
 │   ├── preferences.projector.ts

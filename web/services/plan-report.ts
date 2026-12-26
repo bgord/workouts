@@ -7,10 +7,13 @@ export class PlanReport {
     const sections = plan.sections.flatMap((section) => [
       "",
       `## ${section.name}`,
-      ...section.exerciseInstructions.map(
-        (instruction) =>
-          `- ${instruction.exercise.name}: ${instruction.sets} x ${RepsSchemeFormat[RepsScheme.of(instruction.reps)].prescription(instruction.reps)}${instruction.rir === null ? "" : ` @ RIR ${instruction.rir}`}, ${instruction.progression.replaceAll("_", " ")}`,
-      ),
+      ...section.movements.flatMap((movement) => [
+        `- ${movement.name}`,
+        ...movement.exerciseInstructions.map(
+          (instruction) =>
+            `  - ${instruction.exercise.name}: ${instruction.sets} x ${RepsSchemeFormat[RepsScheme.of(instruction.reps)].prescription(instruction.reps)}${instruction.rir === null ? "" : ` @ RIR ${instruction.rir}`}, ${instruction.progression.replaceAll("_", " ")}`,
+        ),
+      ]),
     ]);
 
     return [`# Plan: ${plan.name}`, ...(plan.description ? ["", plan.description] : []), ...sections].join(

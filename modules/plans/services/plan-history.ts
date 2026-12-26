@@ -16,6 +16,7 @@ type ExerciseReferencingEvent =
 
 type PlanHistoryState = {
   sections: Map<VO.PlanSectionIdType, VO.PlanSectionNameType>;
+  movements: Map<VO.MovementIdType, VO.MovementNameType>;
   exerciseInstructions: Map<VO.ExerciseInstructionIdType, Exercises.VO.ExerciseIdType>;
 };
 
@@ -29,7 +30,11 @@ export class PlanHistory {
   }
 
   calculate(config: VO.PlanHistoryPageConfig): VO.PlanHistoryPage {
-    const state: PlanHistoryState = { sections: new Map(), exerciseInstructions: new Map() };
+    const state: PlanHistoryState = {
+      sections: new Map(),
+      movements: new Map(),
+      exerciseInstructions: new Map(),
+    };
 
     const entries = this.facts.events
       .map((event, sequence) => {
@@ -38,6 +43,13 @@ export class PlanHistory {
           event.name === Events.PLAN_SECTION_RENAMED_EVENT
         ) {
           state.sections.set(event.payload.planSectionId, event.payload.planSectionName);
+        }
+
+        if (
+          event.name === Events.PLAN_SECTION_MOVEMENT_ADDED_EVENT ||
+          event.name === Events.PLAN_SECTION_MOVEMENT_RENAMED_EVENT
+        ) {
+          state.movements.set(event.payload.movementId, event.payload.movementName);
         }
 
         if (PlanHistory.referencesExercise(event)) {
@@ -102,10 +114,30 @@ export class PlanHistory {
           exerciseName: this.exerciseName(event.payload.exerciseInstructionId, state),
           position: event.payload.position,
         };
+      case Events.PLAN_SECTION_MOVEMENT_MOVED_EVENT:
+        return {
+          sectionName: state.sections.get(event.payload.planSectionId),
+          movementName: state.movements.get(event.payload.movementId),
+          position: event.payload.position,
+        };
+      case Events.PLAN_SECTION_MOVEMENT_EXERCISE_INSTRUCTION_MOVED_EVENT:
+        return {
+          sectionName: state.sections.get(event.payload.planSectionId),
+          movementName: state.movements.get(event.payload.movementId),
+          exerciseName: this.exerciseName(event.payload.exerciseInstructionId, state),
+          position: event.payload.position,
+        };
       case Events.PLAN_SECTION_EXERCISE_INSTRUCTION_REMOVED_EVENT:
         return {
           sectionName: state.sections.get(event.payload.planSectionId),
           exerciseName: this.exerciseName(event.payload.exerciseInstructionId, state),
+        };
+      case Events.PLAN_SECTION_MOVEMENT_ADDED_EVENT:
+      case Events.PLAN_SECTION_MOVEMENT_RENAMED_EVENT:
+      case Events.PLAN_SECTION_MOVEMENT_REMOVED_EVENT:
+        return {
+          sectionName: state.sections.get(event.payload.planSectionId),
+          movementName: state.movements.get(event.payload.movementId),
         };
       default:
         return {};

@@ -14,11 +14,14 @@ type PlanFixture = Pick<typeof fixtures.ppl, "name" | "description"> & {
       name: string;
       warmup?: string;
       cooldown?: string;
-      instructions: ReadonlyArray<{
-        exercise: { id: string };
-        sets: number;
-        reps: { min: number; max: number };
-        progression: string;
+      movements: ReadonlyArray<{
+        name: string;
+        instructions: ReadonlyArray<{
+          exercise: { id: string };
+          sets: number;
+          reps: { min: number; max: number };
+          progression: string;
+        }>;
       }>;
     }
   >;
@@ -106,21 +109,28 @@ export async function draftPlan(di: BootstrapType, userId: Auth.VO.UserIdType, p
       await di.Tools.CommandBus.emit(cooldown);
     }
 
-    for (const instruction of section.instructions) {
+    for (const movement of section.movements) {
+      const movementId = v.parse(Plans.VO.MovementId, deps.IdProvider.generate());
+      const [first, ...others] = movement.instructions.map((instruction) =>
+        v.parse(Plans.VO.ExerciseInstruction, {
+          id: deps.IdProvider.generate(),
+          exerciseId: instruction.exercise.id,
+          sets: instruction.sets,
+          reps: instruction.reps,
+          progression: instruction.progression,
+        }),
+      );
+
       const add = bg.command(
-        Plans.Commands.PlanSectionExerciseInstructionAddCommand,
+        Plans.Commands.PlanSectionMovementAddCommand,
         {
           revision: (await di.Adapters.Plans.PlanRepository.load(planId)).revision,
           payload: {
             planId,
             planSectionId,
-            exerciseInstruction: v.parse(Plans.VO.ExerciseInstruction, {
-              id: deps.IdProvider.generate(),
-              exerciseId: instruction.exercise.id,
-              sets: instruction.sets,
-              reps: instruction.reps,
-              progression: instruction.progression,
-            }),
+            movementId,
+            movementName: v.parse(Plans.VO.MovementName, movement.name),
+            exerciseInstruction: first!,
             requesterId: userId,
           },
         },
@@ -128,6 +138,19 @@ export async function draftPlan(di: BootstrapType, userId: Auth.VO.UserIdType, p
       );
 
       await di.Tools.CommandBus.emit(add);
+
+      for (const exerciseInstruction of others) {
+        const add = bg.command(
+          Plans.Commands.PlanSectionMovementExerciseInstructionAddCommand,
+          {
+            revision: (await di.Adapters.Plans.PlanRepository.load(planId)).revision,
+            payload: { planId, planSectionId, movementId, exerciseInstruction, requesterId: userId },
+          },
+          deps,
+        );
+
+        await di.Tools.CommandBus.emit(add);
+      }
     }
   }
 }

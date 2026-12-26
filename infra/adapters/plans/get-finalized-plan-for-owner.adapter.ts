@@ -14,10 +14,9 @@ class GetFinalizedPlanForOwnerQueryDrizzle implements Plans.Queries.GetFinalized
           columns: { id: true, name: true },
           orderBy: asc(Schema.planSections.createdAt),
           with: {
-            exerciseInstructions: {
-              columns: { id: true },
-              orderBy: asc(Schema.planSectionExerciseInstructions.position),
-              with: { exercise: { columns: { name: true } } },
+            movements: {
+              columns: { id: true, name: true },
+              orderBy: asc(Schema.planSectionMovements.position),
             },
           },
         },

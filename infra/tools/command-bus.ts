@@ -31,10 +31,14 @@ type AcceptedCommand =
   | PlansCommands.PlanEditingEnableCommandType
   | PlansCommands.PlanRenameCommandType
   | PlansCommands.PlanDescriptionSetCommandType
-  | PlansCommands.PlanSectionExerciseInstructionAddCommandType
   | PlansCommands.PlanSectionExerciseInstructionRemoveCommandType
   | PlansCommands.PlanSectionExerciseInstructionUpdateCommandType
-  | PlansCommands.PlanSectionExerciseInstructionMoveCommandType
+  | PlansCommands.PlanSectionMovementExerciseInstructionMoveCommandType
+  | PlansCommands.PlanSectionMovementExerciseInstructionAddCommandType
+  | PlansCommands.PlanSectionMovementRemoveCommandType
+  | PlansCommands.PlanSectionMovementMoveCommandType
+  | PlansCommands.PlanSectionMovementRenameCommandType
+  | PlansCommands.PlanSectionMovementAddCommandType
   | bg.Preferences.Commands.SetUserLanguageCommandType
   | bg.Preferences.Commands.UpdateProfileAvatarCommandType
   | bg.Preferences.Commands.RemoveProfileAvatarCommandType

@@ -23,6 +23,7 @@ export * from "./progression-signal-sets-below-target.strategy";
 export * from "./progression-signal-skip.strategy";
 export * from "./progression-signal-stall.strategy";
 export * from "./rir-below-target";
+export * from "./workout-exercise-movement";
 export * from "./workout-export-file-csv";
 export * from "./workout-get-actions";
 export * from "./workout-get-exercise-actions";

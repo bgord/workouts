@@ -179,14 +179,34 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     bg.EndpointHonoAdapter.adapt(HTTP.Plans.PlanSectionRemove(deps)),
   );
   plans.post(
-    "/:planId/section/:planSectionId/exercise-instruction",
+    "/:planId/section/:planSectionId/movement",
     Tools.ShieldCaptcha.handle(),
-    bg.EndpointHonoAdapter.adapt(HTTP.Plans.PlanSectionExerciseInstructionAdd(deps)),
+    bg.EndpointHonoAdapter.adapt(HTTP.Plans.PlanSectionMovementAdd(deps)),
+  );
+  plans.post(
+    "/:planId/section/:planSectionId/movement/:movementId/rename",
+    Tools.ShieldCaptcha.handle(),
+    bg.EndpointHonoAdapter.adapt(HTTP.Plans.PlanSectionMovementRename(deps)),
   );
   plans.patch(
-    "/:planId/section/:planSectionId/exercise-instruction/:exerciseInstructionId/position",
+    "/:planId/section/:planSectionId/movement/:movementId/position",
     Tools.ShieldCaptcha.handle(),
-    bg.EndpointHonoAdapter.adapt(HTTP.Plans.PlanSectionExerciseInstructionMove(deps)),
+    bg.EndpointHonoAdapter.adapt(HTTP.Plans.PlanSectionMovementMove(deps)),
+  );
+  plans.delete(
+    "/:planId/section/:planSectionId/movement/:movementId",
+    Tools.ShieldCaptcha.handle(),
+    bg.EndpointHonoAdapter.adapt(HTTP.Plans.PlanSectionMovementRemove(deps)),
+  );
+  plans.post(
+    "/:planId/section/:planSectionId/movement/:movementId/exercise-instruction",
+    Tools.ShieldCaptcha.handle(),
+    bg.EndpointHonoAdapter.adapt(HTTP.Plans.PlanSectionMovementExerciseInstructionAdd(deps)),
+  );
+  plans.patch(
+    "/:planId/section/:planSectionId/movement/:movementId/exercise-instruction/:exerciseInstructionId/position",
+    Tools.ShieldCaptcha.handle(),
+    bg.EndpointHonoAdapter.adapt(HTTP.Plans.PlanSectionMovementExerciseInstructionMove(deps)),
   );
   plans.patch(
     "/:planId/section/:planSectionId/exercise-instruction/:exerciseInstructionId",

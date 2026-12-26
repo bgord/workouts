@@ -105,8 +105,8 @@ describe("Plan.renameSection", async () => {
 
     expect(plan.pullEvents()).toEqual([mocks.GenericPlanSectionRenamedEvent]);
     expect<Array<Plans.VO.PlanSection>>(plan["sections"]).toEqual([
-      { id: mocks.anotherPlanSectionId, name: mocks.thirdPlanSectionName, exerciseInstructions: [] },
-      { id: mocks.planSectionId, name: mocks.anotherPlanSectionName, exerciseInstructions: [] },
+      { id: mocks.anotherPlanSectionId, name: mocks.thirdPlanSectionName, movements: [] },
+      { id: mocks.planSectionId, name: mocks.anotherPlanSectionName, movements: [] },
     ]);
   });
 
@@ -123,7 +123,7 @@ describe("Plan.renameSection", async () => {
 
     expect(plan.pullEvents()).toEqual([mocks.GenericPlanSectionRenamedEventLowercase]);
     expect<Array<Plans.VO.PlanSection>>(plan["sections"]).toEqual([
-      { id: mocks.planSectionId, name: mocks.planSectionNameLowercase, exerciseInstructions: [] },
+      { id: mocks.planSectionId, name: mocks.planSectionNameLowercase, movements: [] },
     ]);
   });
 });

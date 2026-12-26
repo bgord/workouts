@@ -1,16 +1,21 @@
 import type * as Exercises from "+exercises";
 import * as Invariants from "+plans/invariants";
 import type * as VO from "+plans/value-objects";
+import { Movement } from "./movement";
 
 export class PlanSection implements VO.PlanSection {
   warmup?: VO.PlanSectionWarmupType;
   cooldown?: VO.PlanSectionCooldownType;
-  exerciseInstructions: Array<VO.ExerciseInstructionType> = [];
+  movements: Array<Movement> = [];
 
   constructor(
     readonly id: VO.PlanSectionIdType,
     public name: VO.PlanSectionNameType,
   ) {}
+
+  get exerciseInstructions(): ReadonlyArray<VO.ExerciseInstructionType> {
+    return this.movements.flatMap((movement) => movement.exerciseInstructions);
+  }
 
   guardRename(name: VO.PlanSectionNameType) {
     Invariants.PlanSectionNameHasChanged.enforce({ current: this.name, incoming: name });
@@ -24,10 +29,40 @@ export class PlanSection implements VO.PlanSection {
     Invariants.PlanSectionCooldownHasChanged.enforce({ current: this.cooldown, incoming: cooldown });
   }
 
-  guardInstructionAdd(exerciseInstruction: VO.ExerciseInstructionType) {
-    Invariants.PlanSectionExerciseInstructionLimit.enforce({ planSection: this });
-    Invariants.PlanSectionExerciseInstructionProgressionIsApplicableForReps.enforce(exerciseInstruction);
-    Invariants.PlanSectionExerciseInstructionRirIsApplicableForReps.enforce(exerciseInstruction);
+  guardMovementAdd(movementName: VO.MovementNameType, exerciseInstruction: VO.ExerciseInstructionType) {
+    Invariants.PlanSectionMovementLimit.enforce({ movements: this.movements });
+    Invariants.MovementNameIsUniqueForPlanSection.enforce({ movementName, movements: this.movements });
+    this.guardPrescription(exerciseInstruction);
+  }
+
+  guardMovementExists(movementId: VO.MovementIdType) {
+    return Invariants.PlanSectionMovementExists.enforce({ movement: this.movement(movementId) }).movement;
+  }
+
+  guardMovementRename(movementId: VO.MovementIdType, movementName: VO.MovementNameType) {
+    this.guardMovementExists(movementId).guardRename(movementName);
+    Invariants.MovementNameIsUniqueForPlanSection.enforce({
+      movementName,
+      movements: this.movements.filter((movement) => movement.id !== movementId),
+    });
+  }
+
+  guardMovementMove(movementId: VO.MovementIdType, position: VO.MovementPositionType) {
+    this.guardMovementExists(movementId);
+    Invariants.PlanSectionMovementPositionInRange.enforce({ movements: this.movements, position });
+    Invariants.PlanSectionMovementPositionHasChanged.enforce({
+      movements: this.movements,
+      movementId,
+      position,
+    });
+  }
+
+  guardMovementInstructionAdd(
+    movementId: VO.MovementIdType,
+    exerciseInstruction: VO.ExerciseInstructionType,
+  ) {
+    this.guardMovementExists(movementId).guardInstructionAdd(exerciseInstruction);
+    this.guardPrescription(exerciseInstruction);
   }
 
   guardInstructionExists(exerciseInstructionId: VO.ExerciseInstructionIdType) {
@@ -41,21 +76,13 @@ export class PlanSection implements VO.PlanSection {
     if (!this.instructionExerciseChanged(exerciseInstruction)) {
       Invariants.PlanSectionExerciseInstructionHasChanged.enforce({ current, incoming: exerciseInstruction });
     }
-    Invariants.PlanSectionExerciseInstructionProgressionIsApplicableForReps.enforce(exerciseInstruction);
-    Invariants.PlanSectionExerciseInstructionRirIsApplicableForReps.enforce(exerciseInstruction);
+    this.movementOf(exerciseInstruction.id)?.guardInstructionExercise(exerciseInstruction);
+    this.guardPrescription(exerciseInstruction);
   }
 
-  guardInstructionMove(
-    exerciseInstructionId: VO.ExerciseInstructionIdType,
-    position: VO.ExerciseInstructionPositionType,
-  ) {
+  guardInstructionRemove(exerciseInstructionId: VO.ExerciseInstructionIdType) {
     this.guardInstructionExists(exerciseInstructionId);
-    Invariants.PlanSectionExerciseInstructionPositionInRange.enforce({ planSection: this, position });
-    Invariants.PlanSectionExerciseInstructionPositionHasChanged.enforce({
-      planSection: this,
-      exerciseInstructionId,
-      position,
-    });
+    this.movementOf(exerciseInstructionId)?.guardInstructionRemove();
   }
 
   rename(name: VO.PlanSectionNameType) {
@@ -70,53 +97,64 @@ export class PlanSection implements VO.PlanSection {
     this.cooldown = cooldown;
   }
 
-  addInstruction(exerciseInstruction: VO.ExerciseInstructionType) {
-    this.exerciseInstructions = [...this.exerciseInstructions, exerciseInstruction];
+  addMovement(movementId: VO.MovementIdType, movementName?: VO.MovementNameType) {
+    this.movements = [...this.movements, new Movement(movementId, movementName)];
+  }
+
+  renameMovement(movementId: VO.MovementIdType, movementName: VO.MovementNameType) {
+    this.movement(movementId)?.rename(movementName);
+  }
+
+  moveMovement(movementId: VO.MovementIdType, position: number) {
+    const moved = this.movement(movementId);
+    const others = this.movements.filter((movement) => movement !== moved);
+
+    if (moved) others.splice(position, 0, moved);
+
+    this.movements = others;
+  }
+
+  removeMovement(movementId: VO.MovementIdType) {
+    this.movements = this.movements.filter((movement) => movement.id !== movementId);
+  }
+
+  addInstruction(movementId: VO.MovementIdType, exerciseInstruction: VO.ExerciseInstructionType) {
+    if (!this.movement(movementId)) this.addMovement(movementId);
+
+    this.movement(movementId)?.addInstruction(exerciseInstruction);
   }
 
   removeInstruction(exerciseInstructionId: VO.ExerciseInstructionIdType) {
-    this.exerciseInstructions = this.exerciseInstructions.filter(
-      (exerciseInstruction) => exerciseInstruction.id !== exerciseInstructionId,
-    );
+    this.movementOf(exerciseInstructionId)?.removeInstruction(exerciseInstructionId);
+    this.movements = this.movements.filter((movement) => movement.exerciseInstructions.length > 0);
   }
 
   updateInstruction(updated: Omit<VO.ExerciseInstructionType, "exerciseId">) {
-    this.exerciseInstructions = this.exerciseInstructions.map((exerciseInstruction) =>
-      exerciseInstruction.id === updated.id
-        ? {
-            ...exerciseInstruction,
-            reps: updated.reps,
-            sets: updated.sets,
-            progression: updated.progression,
-            rir: updated.rir,
-          }
-        : exerciseInstruction,
-    );
+    this.movementOf(updated.id)?.updateInstruction(updated);
   }
 
   changeInstructionExercise(
     exerciseInstructionId: VO.ExerciseInstructionIdType,
     exerciseId: Exercises.VO.ExerciseIdType,
   ) {
-    this.exerciseInstructions = this.exerciseInstructions.map((exerciseInstruction) =>
-      exerciseInstruction.id === exerciseInstructionId
-        ? { ...exerciseInstruction, exerciseId }
-        : exerciseInstruction,
-    );
+    this.movementOf(exerciseInstructionId)?.changeInstructionExercise(exerciseInstructionId, exerciseId);
   }
 
-  moveInstruction(
+  moveMovementOf(
     exerciseInstructionId: VO.ExerciseInstructionIdType,
     position: VO.ExerciseInstructionPositionType,
   ) {
-    const moved = this.instruction(exerciseInstructionId);
-    const others = this.exerciseInstructions.filter(
-      (exerciseInstruction) => exerciseInstruction.id !== exerciseInstructionId,
-    );
+    const movement = this.movementOf(exerciseInstructionId);
 
-    if (moved) others.splice(position, 0, moved);
+    if (movement) this.moveMovement(movement.id, position);
+  }
 
-    this.exerciseInstructions = others;
+  moveMovementInstruction(
+    movementId: VO.MovementIdType,
+    exerciseInstructionId: VO.ExerciseInstructionIdType,
+    position: VO.ExerciseInstructionPositionType,
+  ) {
+    this.movement(movementId)?.moveInstruction(exerciseInstructionId, position);
   }
 
   instructionExerciseChanged(exerciseInstruction: Pick<VO.ExerciseInstructionType, "id" | "exerciseId">) {
@@ -128,6 +166,19 @@ export class PlanSection implements VO.PlanSection {
       current: this.guardInstructionExists(exerciseInstruction.id),
       incoming: exerciseInstruction,
     });
+  }
+
+  private guardPrescription(exerciseInstruction: VO.ExerciseInstructionType) {
+    Invariants.PlanSectionExerciseInstructionProgressionIsApplicableForReps.enforce(exerciseInstruction);
+    Invariants.PlanSectionExerciseInstructionRirIsApplicableForReps.enforce(exerciseInstruction);
+  }
+
+  private movement(movementId: VO.MovementIdType) {
+    return this.movements.find((movement) => movement.id === movementId);
+  }
+
+  private movementOf(exerciseInstructionId: VO.ExerciseInstructionIdType) {
+    return this.movements.find((movement) => movement.hasInstruction(exerciseInstructionId));
   }
 
   private instruction(exerciseInstructionId: VO.ExerciseInstructionIdType) {

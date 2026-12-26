@@ -11,6 +11,7 @@ import { WorkoutExerciseId } from "../value-objects/workout-exercise-id";
 import { WorkoutExerciseLaterality } from "../value-objects/workout-exercise-laterality";
 import { WorkoutExerciseName } from "../value-objects/workout-exercise-name";
 import { WorkoutExerciseResistance } from "../value-objects/workout-exercise-resistance";
+import { WorkoutMovementName } from "../value-objects/workout-movement-name";
 import { WorkoutPlanName } from "../value-objects/workout-plan-name";
 import { WorkoutPlanSectionCooldown } from "../value-objects/workout-plan-section-cooldown";
 import { WorkoutPlanSectionName } from "../value-objects/workout-plan-section-name";
@@ -56,22 +57,25 @@ export const handleWorkoutCreateCommand =
       deps,
     );
 
-    for (const instruction of section.exerciseInstructions) {
-      workout.addExercise(
-        v.parse(WorkoutExerciseId, deps.IdProvider.generate()),
-        instruction.exercise.id,
-        v.parse(WorkoutExerciseName, instruction.exercise.name),
-        v.parse(WorkoutExerciseDescription, instruction.exercise.description),
-        v.parse(WorkoutExerciseResistance, instruction.exercise.resistance),
-        v.parse(WorkoutExerciseLaterality, instruction.exercise.laterality),
-        {
-          sets: instruction.sets,
-          reps: instruction.reps,
-          progression: instruction.progression,
-          rir: instruction.rir ?? undefined,
-        },
-        command.payload.userId,
-      );
+    for (const movement of section.movements) {
+      for (const instruction of movement.exerciseInstructions) {
+        workout.addExercise(
+          v.parse(WorkoutExerciseId, deps.IdProvider.generate()),
+          instruction.exercise.id,
+          v.parse(WorkoutExerciseName, instruction.exercise.name),
+          v.parse(WorkoutExerciseDescription, instruction.exercise.description),
+          v.parse(WorkoutExerciseResistance, instruction.exercise.resistance),
+          v.parse(WorkoutExerciseLaterality, instruction.exercise.laterality),
+          {
+            sets: instruction.sets,
+            reps: instruction.reps,
+            progression: instruction.progression,
+            rir: instruction.rir ?? undefined,
+          },
+          v.parse(WorkoutMovementName, movement.name),
+          command.payload.userId,
+        );
+      }
     }
 
     await deps.repo.save(workout);

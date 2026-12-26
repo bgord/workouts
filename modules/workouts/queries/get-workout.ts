@@ -34,10 +34,16 @@ export type ExerciseRecentPerformanceView = Pick<
   missed: boolean;
 };
 
+export type WorkoutExerciseMovement = {
+  name: VO.WorkoutMovementNameType;
+  placement: VO.MovementPlacementOptions;
+};
+
 export type WorkoutExercise = Omit<VO.WorkoutExercise, "target" | "loggedSets"> & {
   target: VO.ExerciseTargetType | null;
   exerciseImageEtag: Exercises.VO.Exercise["imageEtag"] | null;
   exerciseDescription: VO.WorkoutExerciseDescriptionType;
+  movement: WorkoutExerciseMovement | null;
   loggedSets: Array<LoggedSet>;
   previousPerformance: ExercisePreviousPerformance | null;
   recentPerformances: Array<ExerciseRecentPerformanceView>;

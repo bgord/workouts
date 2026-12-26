@@ -110,7 +110,7 @@ test.describe("Plans - builder-mutation", () => {
 
     await expect(page.getByRole("button", { name: "Finalize" })).toBeDisabled();
     await expect(page.getByRole("button", { name: "Finalize" })).toHaveAccessibleDescription(
-      "Add an exercise to every section first",
+      "Add a movement to every section first",
     );
   });
 });
@@ -238,8 +238,8 @@ test.describe("Plans - drafter", () => {
 
     await page.getByRole("button", { name: "Details: Arms", exact: true }).click();
 
-    await expect(page.getByRole("button", { name: "Add exercise" })).toBeVisible();
-    await expect(page.getByRole("list", { name: "Exercises" })).toBeHidden();
+    await expect(page.getByRole("button", { name: "Add movement" })).toBeVisible();
+    await expect(page.getByRole("list", { name: "Movements" })).toBeHidden();
   });
 
   test("removes a section", async ({ page }) => {
@@ -331,18 +331,19 @@ test.describe("Plans - drafter", () => {
     await expect(dialog.getByText("Cleared the cool-down in Push A", { exact: true })).toBeVisible();
   });
 
-  test("rejects an exercise instruction with invalid sets and reps range", async ({ page }) => {
+  test("rejects a movement with invalid sets and reps range", async ({ page }) => {
     await page.goto(`/plans/${fixtures.drafter.plan.id}`);
     await page.getByRole("button", { name: "Details: Push A", exact: true }).click();
 
-    await page.getByRole("button", { name: "Add exercise" }).click();
+    await page.getByRole("button", { name: "Add movement" }).click();
     await page.getByRole("searchbox", { name: "Exercise" }).fill(fixtures.exercises.facePull.name);
     await page.getByRole("radio", { name: fixtures.exercises.facePull.name }).click();
 
-    const dialog = page.getByRole("dialog", { name: "Add exercise" });
+    const dialog = page.getByRole("dialog", { name: "Add movement" });
 
+    await page.getByRole("textbox", { name: "Movement name" }).fill("Rear delts");
     await page.getByRole("spinbutton", { name: "Sets", exact: true }).fill("21");
-    await dialog.getByRole("button", { name: "Add exercise" }).click();
+    await dialog.getByRole("button", { name: "Add movement" }).click();
 
     await expect(
       dialog.getByRole("spinbutton", { name: "Sets", exact: true }).and(page.locator(":invalid")),
@@ -351,7 +352,7 @@ test.describe("Plans - drafter", () => {
     await page.getByRole("spinbutton", { name: "Sets", exact: true }).fill("3");
     await page.getByRole("spinbutton", { name: "Reps", exact: true }).fill("12");
     await page.getByRole("spinbutton", { name: "Max reps", exact: true }).fill("8");
-    await dialog.getByRole("button", { name: "Add exercise" }).click();
+    await dialog.getByRole("button", { name: "Add movement" }).click();
 
     await expect(
       dialog.getByRole("spinbutton", { name: "Max reps", exact: true }).and(page.locator(":invalid")),
@@ -360,17 +361,18 @@ test.describe("Plans - drafter", () => {
     await page.reload();
 
     await expect(
-      page.getByRole("listitem", { name: "Push A", exact: true }).getByText("6 exercises", { exact: true }),
+      page.getByRole("listitem", { name: "Push A", exact: true }).getByText("6 movements", { exact: true }),
     ).toBeVisible();
   });
 
-  test("adds an exercise instruction", async ({ page }) => {
+  test("adds a movement", async ({ page }) => {
     await page.goto(`/plans/${fixtures.drafter.plan.id}`);
     await page.getByRole("button", { name: "Details: Push A", exact: true }).click();
 
-    await page.getByRole("button", { name: "Add exercise" }).click();
+    await page.getByRole("button", { name: "Add movement" }).click();
     await page.getByRole("searchbox", { name: "Exercise" }).fill(fixtures.exercises.facePull.name);
     await page.getByRole("radio", { name: fixtures.exercises.facePull.name }).click();
+    await page.getByRole("textbox", { name: "Movement name" }).fill("  Rear delts  ");
     await page.getByRole("spinbutton", { name: "Sets", exact: true }).fill("3");
     await page.getByRole("spinbutton", { name: "Reps", exact: true }).fill("12");
     await page.getByRole("spinbutton", { name: "Max reps", exact: true }).fill("15");
@@ -379,24 +381,25 @@ test.describe("Plans - drafter", () => {
       .getByText("Linear progression", { exact: true })
       .click();
     await page
-      .getByRole("dialog", { name: "Add exercise" })
-      .getByRole("button", { name: "Add exercise" })
+      .getByRole("dialog", { name: "Add movement" })
+      .getByRole("button", { name: "Add movement" })
       .click();
 
     await expect(
       page.getByRole("link", { name: fixtures.exercises.facePull.name, exact: true }),
     ).toBeVisible();
     await expect(
-      page.getByRole("listitem", { name: "Push A", exact: true }).getByText("7 exercises", { exact: true }),
+      page.getByRole("listitem", { name: "Push A", exact: true }).getByText("7 movements", { exact: true }),
     ).toBeVisible();
 
     await page.reload();
 
+    await expect(page.getByRole("button", { name: "Rename Rear delts", exact: true })).toBeVisible();
     await expect(
       page.getByRole("link", { name: fixtures.exercises.facePull.name, exact: true }),
     ).toBeVisible();
     await expect(
-      page.getByRole("listitem", { name: "Push A", exact: true }).getByText("7 exercises", { exact: true }),
+      page.getByRole("listitem", { name: "Push A", exact: true }).getByText("7 movements", { exact: true }),
     ).toBeVisible();
   });
 
@@ -509,28 +512,90 @@ test.describe("Plans - drafter", () => {
     ).toBeHidden();
   });
 
-  test("moves the exercise instruction up", async ({ page }) => {
+  test("rejects a too short movement name", async ({ page }) => {
+    const name = page.getByRole("textbox", { name: "Movement name" });
+
     await page.goto(`/plans/${fixtures.drafter.plan.id}`);
     await page.getByRole("button", { name: "Details: Push A", exact: true }).click();
 
-    await expect(
-      page.getByRole("button", { name: `Move ${fixtures.exercises.pecDeck.name} down` }),
-    ).toBeDisabled();
+    await page.getByRole("button", { name: "Rename Rear delts", exact: true }).click();
+    await name.fill("ab");
+    await name.press("Enter");
 
-    await page.getByRole("button", { name: `Move ${fixtures.exercises.pecDeck.name} up` }).click();
-
-    await expect(
-      page.getByRole("button", { name: `Move ${fixtures.exercises.pecDeck.name} down` }),
-    ).toBeEnabled();
+    await expect(name.and(page.locator(":invalid"))).toHaveCount(1);
 
     await page.reload();
 
-    await expect(
-      page.getByRole("button", { name: `Move ${fixtures.exercises.pecDeck.name} down` }),
-    ).toBeEnabled();
+    await expect(page.getByRole("button", { name: "Rename Rear delts", exact: true })).toBeVisible();
   });
 
-  test("removes the exercise instruction", async ({ page }) => {
+  test("renames a movement", async ({ page }) => {
+    await page.goto(`/plans/${fixtures.drafter.plan.id}`);
+    await page.getByRole("button", { name: "Details: Push A", exact: true }).click();
+
+    await page.getByRole("button", { name: "Rename Rear delts", exact: true }).click();
+    await page.getByRole("textbox", { name: "Movement name" }).fill("Rear delt work");
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+
+    await expect(page.getByRole("button", { name: "Rename Rear delt work", exact: true })).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("button", { name: "Rename Rear delt work", exact: true })).toBeVisible();
+  });
+
+  test("adds a variant to a movement", async ({ page }) => {
+    const dialog = page.getByRole("dialog", { name: "Add variant" });
+    const variants = page.getByRole("list", { name: "Variants of Rear delt work" });
+
+    await page.goto(`/plans/${fixtures.drafter.plan.id}`);
+    await page.getByRole("button", { name: "Details: Push A", exact: true }).click();
+
+    await page.getByRole("button", { name: "Add variant to Rear delt work" }).click();
+    await page.getByRole("searchbox", { name: "Exercise" }).fill(fixtures.exercises.facePull.name);
+    await page.getByRole("radio", { name: fixtures.exercises.facePull.name }).click();
+    await dialog.getByRole("button", { name: "Add variant" }).click();
+
+    await expect(variants.getByRole("listitem")).toHaveCount(2);
+
+    await page.reload();
+
+    await expect(variants.getByRole("listitem")).toHaveCount(2);
+    await expect(
+      page.getByRole("listitem", { name: "Push A", exact: true }).getByText("7 movements", { exact: true }),
+    ).toBeVisible();
+  });
+
+  test("moves a variant up and down", async ({ page }) => {
+    const variants = page.getByRole("list", { name: "Variants of Rear delt work" }).getByRole("listitem");
+    const up = page.getByRole("button", { name: `Move ${fixtures.exercises.facePull.name} up` });
+    const down = page.getByRole("button", { name: `Move ${fixtures.exercises.facePull.name} down` });
+
+    await page.goto(`/plans/${fixtures.drafter.plan.id}`);
+    await page.getByRole("button", { name: "Details: Push A", exact: true }).click();
+
+    await expect(down).toBeDisabled();
+
+    await up.click();
+
+    await expect(up).toBeDisabled();
+
+    await page.reload();
+
+    await expect(variants.first()).toHaveAccessibleName(fixtures.exercises.facePull.name);
+
+    await down.click();
+
+    await expect(down).toBeDisabled();
+
+    await page.reload();
+
+    await expect(variants.first()).toHaveAccessibleName(fixtures.exercises.pecDeck.name);
+  });
+
+  test("removes a variant", async ({ page }) => {
+    const variants = page.getByRole("list", { name: "Variants of Rear delt work" });
+
     await page.goto(`/plans/${fixtures.drafter.plan.id}`);
     await page.getByRole("button", { name: "Details: Push A", exact: true }).click();
 
@@ -538,17 +603,48 @@ test.describe("Plans - drafter", () => {
       .getByRole("button", { name: `Remove ${fixtures.exercises.pecDeck.name}`, exact: true })
       .click();
 
-    await expect(page.getByRole("link", { name: fixtures.exercises.pecDeck.name, exact: true })).toBeHidden();
-    await expect(
-      page.getByRole("listitem", { name: "Push A", exact: true }).getByText("6 exercises", { exact: true }),
-    ).toBeVisible();
+    await expect(variants.getByRole("listitem")).toHaveCount(1);
 
     await page.reload();
 
-    await expect(page.getByRole("link", { name: fixtures.exercises.pecDeck.name, exact: true })).toBeHidden();
+    await expect(variants.getByRole("listitem")).toHaveCount(1);
     await expect(
-      page.getByRole("listitem", { name: "Push A", exact: true }).getByText("6 exercises", { exact: true }),
+      variants.getByRole("link", { name: fixtures.exercises.facePull.name, exact: true }),
     ).toBeVisible();
+  });
+
+  test("moves a movement up", async ({ page }) => {
+    const down = page.getByRole("button", { name: "Move Rear delt work down" });
+
+    await page.goto(`/plans/${fixtures.drafter.plan.id}`);
+    await page.getByRole("button", { name: "Details: Push A", exact: true }).click();
+
+    await expect(down).toBeDisabled();
+
+    await page.getByRole("button", { name: "Move Rear delt work up" }).click();
+
+    await expect(down).toBeEnabled();
+
+    await page.reload();
+
+    await expect(down).toBeEnabled();
+  });
+
+  test("removes a movement", async ({ page }) => {
+    const section = page.getByRole("listitem", { name: "Push A", exact: true });
+
+    await page.goto(`/plans/${fixtures.drafter.plan.id}`);
+    await page.getByRole("button", { name: "Details: Push A", exact: true }).click();
+
+    await page.getByRole("button", { name: "Remove Rear delt work", exact: true }).click();
+
+    await expect(page.getByRole("button", { name: "Rename Rear delt work", exact: true })).toBeHidden();
+    await expect(section.getByText("6 movements", { exact: true })).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("button", { name: "Rename Rear delt work", exact: true })).toBeHidden();
+    await expect(section.getByText("6 movements", { exact: true })).toBeVisible();
   });
 
   test("changes the exercise of a linear instruction to a bodyweight one", async ({ page }) => {

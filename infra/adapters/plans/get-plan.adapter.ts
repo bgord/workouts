@@ -19,25 +19,31 @@ class GetPlanQueryDrizzle implements Plans.Queries.GetPlan {
             columns: { id: true, name: true, warmup: true, cooldown: true },
             orderBy: asc(Schema.planSections.createdAt),
             with: {
-              exerciseInstructions: {
-                columns: { id: true, sets: true, reps: true, progression: true, rir: true },
-                orderBy: asc(Schema.planSectionExerciseInstructions.position),
+              movements: {
+                columns: { id: true, name: true },
+                orderBy: asc(Schema.planSectionMovements.position),
                 with: {
-                  exercise: {
-                    columns: {
-                      id: true,
-                      name: true,
-                      description: true,
-                      resistance: true,
-                      laterality: true,
-                      loadStep: true,
-                      image: true,
-                      imageEtag: true,
-                    },
+                  exerciseInstructions: {
+                    columns: { id: true, sets: true, reps: true, progression: true, rir: true },
+                    orderBy: asc(Schema.planSectionExerciseInstructions.position),
                     with: {
-                      categoryAssignments: {
-                        columns: { role: true },
-                        with: { category: { columns: { id: true, name: true } } },
+                      exercise: {
+                        columns: {
+                          id: true,
+                          name: true,
+                          description: true,
+                          resistance: true,
+                          laterality: true,
+                          loadStep: true,
+                          image: true,
+                          imageEtag: true,
+                        },
+                        with: {
+                          categoryAssignments: {
+                            columns: { role: true },
+                            with: { category: { columns: { id: true, name: true } } },
+                          },
+                        },
                       },
                     },
                   },

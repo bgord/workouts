@@ -31,10 +31,13 @@ test.describe("Plan - builder", () => {
     expect(copied).toContain(fixtures.builder.plan.description);
     expect(copied).toContain(`## ${fixtures.builder.plan.sections.push.name}`);
     expect(copied).toContain(
-      `- ${fixtures.exercises.superHorizontalBenchPress.name}: 4 x 5, double progression`,
-    );
-    expect(copied).toContain(
-      `- ${fixtures.exercises.overheadPressSeatedDumbbells.name}: 3 x 8-10, double progression`,
+      [
+        "- Chest horizontal push",
+        `  - ${fixtures.exercises.superHorizontalBenchPress.name}: 4 x 5, double progression`,
+        `  - ${fixtures.exercises.independentChestPress.name}: 3 x 8-10, double progression`,
+        "- Shoulder vertical push",
+        `  - ${fixtures.exercises.overheadPressSeatedDumbbells.name}: 3 x 8-10, double progression`,
+      ].join("\n"),
     );
     await expect(page.getByRole("menuitem", { name: "Copied" })).toBeHidden();
   });
@@ -65,7 +68,7 @@ test.describe("Plan - builder", () => {
         { exact: true },
       ),
     ).toBeVisible();
-    await expect(dialog.getByText("3×10-15 · Double progression", { exact: true })).toBeVisible();
+    await expect(dialog.getByText("3×10-15, Double progression", { exact: true })).toBeVisible();
     await expect(dialog.getByText(`Created ${fixtures.builder.plan.name}`, { exact: true })).toBeHidden();
   });
 
@@ -77,7 +80,11 @@ test.describe("Plan - builder", () => {
     await page.getByRole("menuitem", { name: "History" }).click();
     await dialog.getByRole("button", { name: "Show older" }).click();
 
-    await expect(dialog.getByRole("listitem")).toHaveCount(27);
+    await expect(dialog.getByRole("listitem")).toHaveCount(40);
+
+    await dialog.getByRole("button", { name: "Show older" }).click();
+
+    await expect(dialog.getByRole("listitem")).toHaveCount(47);
     await expect(dialog.getByText(`Created ${fixtures.builder.plan.name}`, { exact: true })).toBeVisible();
     await expect(dialog.getByRole("button", { name: "Show older" })).toBeHidden();
   });
@@ -98,17 +105,17 @@ test.describe("Plan - builder", () => {
     await page.goto(`/plans/${fixtures.builder.plan.id}`);
     const toggle = page.getByRole("button", { name: "Details: Push", exact: true });
 
-    await expect(page.getByRole("button", { name: "Add exercise" })).toBeHidden();
+    await expect(page.getByRole("button", { name: "Add movement" })).toBeHidden();
 
     await toggle.click();
     await page.reload();
 
-    await expect(page.getByRole("button", { name: "Add exercise" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Add movement" })).toBeVisible();
 
     await toggle.click();
     await page.reload();
 
-    await expect(page.getByRole("button", { name: "Add exercise" })).toBeHidden();
+    await expect(page.getByRole("button", { name: "Add movement" })).toBeHidden();
   });
 
   test("marks a bodyweight exercise instruction", async ({ page }) => {
@@ -134,24 +141,24 @@ test.describe("Plan - builder", () => {
   });
 
   test("asks for the exercise before the prescription", async ({ page }) => {
-    const dialog = page.getByRole("dialog", { name: "Add exercise" });
+    const dialog = page.getByRole("dialog", { name: "Add movement" });
 
     await page.goto(`/plans/${fixtures.builder.plan.id}`);
     await page.getByRole("button", { name: "Details: Push", exact: true }).click();
 
-    await page.getByRole("button", { name: "Add exercise" }).click();
+    await page.getByRole("button", { name: "Add movement" }).click();
 
     await expect(dialog.getByRole("searchbox", { name: "Exercise" })).toBeVisible();
     await expect(dialog.getByRole("spinbutton", { name: "Sets", exact: true })).toBeHidden();
-    await expect(dialog.getByRole("button", { name: "Add exercise" })).toBeHidden();
+    await expect(dialog.getByRole("button", { name: "Add movement" })).toBeHidden();
   });
 
   test("shows the picked exercise above the prescription", async ({ page }) => {
-    const dialog = page.getByRole("dialog", { name: "Add exercise" });
+    const dialog = page.getByRole("dialog", { name: "Add movement" });
 
     await page.goto(`/plans/${fixtures.builder.plan.id}`);
     await page.getByRole("button", { name: "Details: Push", exact: true }).click();
-    await page.getByRole("button", { name: "Add exercise" }).click();
+    await page.getByRole("button", { name: "Add movement" }).click();
 
     await page.getByRole("searchbox", { name: "Exercise" }).fill(fixtures.exercises.hangingLegRaise.name);
     await page
@@ -169,11 +176,11 @@ test.describe("Plan - builder", () => {
   });
 
   test("marks a picked unilateral exercise", async ({ page }) => {
-    const dialog = page.getByRole("dialog", { name: "Add exercise" });
+    const dialog = page.getByRole("dialog", { name: "Add movement" });
 
     await page.goto(`/plans/${fixtures.builder.plan.id}`);
     await page.getByRole("button", { name: "Details: Push", exact: true }).click();
-    await page.getByRole("button", { name: "Add exercise" }).click();
+    await page.getByRole("button", { name: "Add movement" }).click();
 
     await page
       .getByRole("searchbox", { name: "Exercise" })
@@ -189,11 +196,11 @@ test.describe("Plan - builder", () => {
   });
 
   test("changes the picked exercise", async ({ page }) => {
-    const dialog = page.getByRole("dialog", { name: "Add exercise" });
+    const dialog = page.getByRole("dialog", { name: "Add movement" });
 
     await page.goto(`/plans/${fixtures.builder.plan.id}`);
     await page.getByRole("button", { name: "Details: Push", exact: true }).click();
-    await page.getByRole("button", { name: "Add exercise" }).click();
+    await page.getByRole("button", { name: "Add movement" }).click();
     await page.getByRole("searchbox", { name: "Exercise" }).fill(fixtures.exercises.facePull.name);
     await page.getByRole("radio", { name: fixtures.exercises.facePull.name }).click();
     await page.getByRole("spinbutton", { name: "Sets", exact: true }).fill("5");
@@ -215,11 +222,11 @@ test.describe("Plan - builder", () => {
   });
 
   test("keeps the picked exercise when cancelling the change", async ({ page }) => {
-    const dialog = page.getByRole("dialog", { name: "Add exercise" });
+    const dialog = page.getByRole("dialog", { name: "Add movement" });
 
     await page.goto(`/plans/${fixtures.builder.plan.id}`);
     await page.getByRole("button", { name: "Details: Push", exact: true }).click();
-    await page.getByRole("button", { name: "Add exercise" }).click();
+    await page.getByRole("button", { name: "Add movement" }).click();
     await page.getByRole("searchbox", { name: "Exercise" }).fill(fixtures.exercises.facePull.name);
     await page.getByRole("radio", { name: fixtures.exercises.facePull.name }).click();
     await dialog
@@ -234,11 +241,11 @@ test.describe("Plan - builder", () => {
   });
 
   test("returns to the exercise list when clearing", async ({ page }) => {
-    const dialog = page.getByRole("dialog", { name: "Add exercise" });
+    const dialog = page.getByRole("dialog", { name: "Add movement" });
 
     await page.goto(`/plans/${fixtures.builder.plan.id}`);
     await page.getByRole("button", { name: "Details: Push", exact: true }).click();
-    await page.getByRole("button", { name: "Add exercise" }).click();
+    await page.getByRole("button", { name: "Add movement" }).click();
     await page.getByRole("searchbox", { name: "Exercise" }).fill(fixtures.exercises.facePull.name);
     await page.getByRole("radio", { name: fixtures.exercises.facePull.name }).click();
 
@@ -253,7 +260,7 @@ test.describe("Plan - builder", () => {
 
     await page.goto(`/plans/${fixtures.builder.plan.id}`);
     await page.getByRole("button", { name: "Details: Push", exact: true }).click();
-    await page.getByRole("button", { name: "Add exercise" }).click();
+    await page.getByRole("button", { name: "Add movement" }).click();
     await page.getByRole("searchbox", { name: "Exercise" }).fill(fixtures.exercises.facePull.name);
 
     await page.getByRole("radio", { name: fixtures.exercises.facePull.name }).click();
@@ -277,7 +284,7 @@ test.describe("Plan - builder", () => {
 
     await page.goto(`/plans/${fixtures.builder.plan.id}`);
     await page.getByRole("button", { name: "Details: Push", exact: true }).click();
-    await page.getByRole("button", { name: "Add exercise" }).click();
+    await page.getByRole("button", { name: "Add movement" }).click();
     await page.getByRole("searchbox", { name: "Exercise" }).fill(fixtures.exercises.facePull.name);
     await page.getByRole("radio", { name: fixtures.exercises.facePull.name }).click();
 
@@ -299,12 +306,12 @@ test.describe("Plan - builder", () => {
   });
 
   test("offers only the applicable progressions for a bodyweight exercise", async ({ page }) => {
-    const dialog = page.getByRole("dialog", { name: "Add exercise" });
+    const dialog = page.getByRole("dialog", { name: "Add movement" });
     const progression = page.getByRole("group", { name: "Progression" });
 
     await page.goto(`/plans/${fixtures.builder.plan.id}`);
     await page.getByRole("button", { name: "Details: Push", exact: true }).click();
-    await page.getByRole("button", { name: "Add exercise" }).click();
+    await page.getByRole("button", { name: "Add movement" }).click();
     await page.getByRole("searchbox", { name: "Exercise" }).fill(fixtures.exercises.facePull.name);
     await page.getByRole("radio", { name: fixtures.exercises.facePull.name }).click();
     await progression.getByText("Linear progression", { exact: true }).click();
@@ -331,7 +338,7 @@ test.describe("Plan - builder", () => {
 
     await page.goto(`/plans/${fixtures.builder.plan.id}`);
     await page.getByRole("button", { name: "Details: Push", exact: true }).click();
-    await page.getByRole("button", { name: "Add exercise" }).click();
+    await page.getByRole("button", { name: "Add movement" }).click();
     await page.getByRole("searchbox", { name: "Exercise" }).fill(fixtures.exercises.facePull.name);
     await page.getByRole("radio", { name: fixtures.exercises.facePull.name }).click();
 
@@ -348,7 +355,7 @@ test.describe("Plan - builder", () => {
 
     await page.goto(`/plans/${fixtures.builder.plan.id}`);
     await page.getByRole("button", { name: "Details: Push", exact: true }).click();
-    await page.getByRole("button", { name: "Add exercise" }).click();
+    await page.getByRole("button", { name: "Add movement" }).click();
     await page.getByRole("searchbox", { name: "Exercise" }).fill(fixtures.exercises.facePull.name);
     await page.getByRole("radio", { name: fixtures.exercises.facePull.name }).click();
     await page.getByRole("button", { name: "AMRAP", exact: true }).click();
@@ -371,7 +378,7 @@ test.describe("Plan - builder", () => {
   test("raises the max reps to the min reps when leaving AMRAP", async ({ page }) => {
     await page.goto(`/plans/${fixtures.builder.plan.id}`);
     await page.getByRole("button", { name: "Details: Push", exact: true }).click();
-    await page.getByRole("button", { name: "Add exercise" }).click();
+    await page.getByRole("button", { name: "Add movement" }).click();
     await page.getByRole("searchbox", { name: "Exercise" }).fill(fixtures.exercises.facePull.name);
     await page.getByRole("radio", { name: fixtures.exercises.facePull.name }).click();
     await page.getByRole("button", { name: "AMRAP", exact: true }).click();
@@ -425,34 +432,215 @@ test.describe("Plan - builder", () => {
     await page.goto(`/plans/${fixtures.builder.plan.id}`);
     await page.getByRole("button", { name: "Details: Push", exact: true }).click();
 
-    await page.getByRole("button", { name: "Add exercise" }).click();
+    await page.getByRole("button", { name: "Add movement" }).click();
     await page.getByRole("searchbox", { name: "Exercise" }).fill("zzz");
 
     await expect(page.getByText("No exercises match", { exact: true })).toBeVisible();
   });
 
-  test("blocks moving the first exercise instruction up and the last one down", async ({ page }) => {
+  test("lists the variants of a movement", async ({ page }) => {
+    const [movement] = fixtures.builder.plan.sections.push.movements;
+    const variants = page.getByRole("list", { name: `Variants of ${movement!.name}` });
+
     await page.goto(`/plans/${fixtures.builder.plan.id}`);
     await page.getByRole("button", { name: "Details: Push", exact: true }).click();
 
+    await expect(variants.getByRole("listitem")).toHaveCount(2);
+    await expect(variants.getByText("A", { exact: true })).toBeVisible();
+    await expect(variants.getByText("B", { exact: true })).toBeVisible();
     await expect(
-      page.getByRole("button", { name: `Move ${fixtures.exercises.superHorizontalBenchPress.name} up` }),
-    ).toBeDisabled();
+      variants.getByRole("button", {
+        name: `Remove ${fixtures.exercises.independentChestPress.name}`,
+        exact: true,
+      }),
+    ).toBeVisible();
+  });
+
+  test("shows the header of a movement with a single variant", async ({ page }) => {
+    const movement = page.getByRole("listitem", { name: "Shoulder vertical push", exact: true });
+    const exercise = fixtures.exercises.overheadPressSeatedDumbbells.name;
+
+    await page.goto(`/plans/${fixtures.builder.plan.id}`);
+    await page.getByRole("button", { name: "Details: Push", exact: true }).click();
+
+    await expect(movement.getByRole("button", { name: "Rename Shoulder vertical push" })).toBeVisible();
+    await expect(movement.getByRole("button", { name: "Remove Shoulder vertical push" })).toBeVisible();
+    await expect(movement.getByRole("link", { name: exercise, exact: true })).toBeVisible();
+    await expect(movement.getByRole("button", { name: `Remove ${exercise}`, exact: true })).toBeHidden();
+    await expect(movement.getByRole("button", { name: `Move ${exercise} up` })).toBeHidden();
+  });
+
+  test("blocks moving the first movement up and the last one down", async ({ page }) => {
+    await page.goto(`/plans/${fixtures.builder.plan.id}`);
+    await page.getByRole("button", { name: "Details: Push", exact: true }).click();
+
+    await expect(page.getByRole("button", { name: "Move Chest horizontal push up" })).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Move Chest horizontal push up" })).toHaveAttribute(
+      "title",
+      "Already the first movement",
+    );
+    await expect(page.getByRole("button", { name: "Move Chest horizontal push down" })).toBeEnabled();
+    await expect(page.getByRole("button", { name: "Move Shoulder isolation down" })).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Move Shoulder isolation down" })).toHaveAttribute(
+      "title",
+      "Already the last movement",
+    );
+    await expect(page.getByRole("button", { name: "Move Shoulder isolation up" })).toBeEnabled();
+  });
+
+  test("blocks moving the first variant up and the last one down", async ({ page }) => {
+    const first = fixtures.exercises.superHorizontalBenchPress.name;
+    const last = fixtures.exercises.independentChestPress.name;
+
+    await page.goto(`/plans/${fixtures.builder.plan.id}`);
+    await page.getByRole("button", { name: "Details: Push", exact: true }).click();
+
+    await expect(page.getByRole("button", { name: `Move ${first} up` })).toBeDisabled();
+    await expect(page.getByRole("button", { name: `Move ${first} up` })).toHaveAttribute(
+      "title",
+      "Already the first variant",
+    );
+    await expect(page.getByRole("button", { name: `Move ${first} down` })).toBeEnabled();
+    await expect(page.getByRole("button", { name: `Move ${last} down` })).toBeDisabled();
+    await expect(page.getByRole("button", { name: `Move ${last} down` })).toHaveAttribute(
+      "title",
+      "Already the last variant",
+    );
+    await expect(page.getByRole("button", { name: `Move ${last} up` })).toBeEnabled();
+  });
+
+  test("prefills a new variant with the target of the first one", async ({ page }) => {
+    const dialog = page.getByRole("dialog", { name: "Add variant" });
+
+    await page.goto(`/plans/${fixtures.builder.plan.id}`);
+    await page.getByRole("button", { name: "Details: Push", exact: true }).click();
+    await page.getByRole("button", { name: "Add variant to Chest horizontal push" }).click();
+    await page.getByRole("searchbox", { name: "Exercise" }).fill(fixtures.exercises.pecDeck.name);
+    await page.getByRole("radio", { name: fixtures.exercises.pecDeck.name }).click();
+
+    await expect(dialog.getByRole("spinbutton", { name: "Sets", exact: true })).toHaveValue("4");
+    await expect(dialog.getByRole("spinbutton", { name: "Reps", exact: true })).toHaveValue("5");
+    await expect(dialog.getByRole("spinbutton", { name: "Max reps", exact: true })).toHaveValue("5");
+
+    await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
+
+    await expect(dialog).toBeHidden();
+  });
+
+  test("rejects a duplicate movement name", async ({ page }) => {
+    const dialog = page.getByRole("dialog", { name: "Add movement" });
+
+    await page.goto(`/plans/${fixtures.builder.plan.id}`);
+    await page.getByRole("button", { name: "Details: Push", exact: true }).click();
+    await page.getByRole("button", { name: "Add movement" }).click();
+    await page.getByRole("searchbox", { name: "Exercise" }).fill(fixtures.exercises.facePull.name);
+    await page.getByRole("radio", { name: fixtures.exercises.facePull.name }).click();
+    await page.getByRole("textbox", { name: "Movement name" }).fill("chest HORIZONTAL push");
+    await dialog.getByRole("button", { name: "Add movement" }).click();
+
     await expect(
-      page.getByRole("button", { name: `Move ${fixtures.exercises.superHorizontalBenchPress.name} up` }),
-    ).toHaveAttribute("title", "Already the first exercise");
+      dialog.getByText("This section already has a movement with this name", { exact: true }),
+    ).toBeVisible();
+  });
+
+  test("rejects renaming a movement to a taken name", async ({ page }) => {
+    await page.goto(`/plans/${fixtures.builder.plan.id}`);
+    await page.getByRole("button", { name: "Details: Push", exact: true }).click();
+    await page.getByRole("button", { name: "Rename Shoulder isolation" }).click();
+
+    await expect(page.getByRole("textbox", { name: "Movement name" })).toBeFocused();
+
+    await page.getByRole("textbox", { name: "Movement name" }).fill("Chest horizontal push");
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+
     await expect(
-      page.getByRole("button", { name: `Move ${fixtures.exercises.superHorizontalBenchPress.name} down` }),
-    ).toBeEnabled();
-    await expect(
-      page.getByRole("button", { name: `Move ${fixtures.exercises.lateralRaiseDumbbells.name} down` }),
-    ).toBeDisabled();
-    await expect(
-      page.getByRole("button", { name: `Move ${fixtures.exercises.lateralRaiseDumbbells.name} down` }),
-    ).toHaveAttribute("title", "Already the last exercise");
-    await expect(
-      page.getByRole("button", { name: `Move ${fixtures.exercises.lateralRaiseDumbbells.name} up` }),
-    ).toBeEnabled();
+      page.getByText("This section already has a movement with this name", { exact: true }),
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: "Cancel", exact: true }).click();
+
+    await expect(page.getByRole("button", { name: "Rename Shoulder isolation" })).toBeVisible();
+  });
+
+  test("rejects a duplicate exercise in a movement", async ({ page }) => {
+    const dialog = page.getByRole("dialog", { name: "Add variant" });
+
+    await page.goto(`/plans/${fixtures.builder.plan.id}`);
+    await page.getByRole("button", { name: "Details: Push", exact: true }).click();
+    await page.getByRole("button", { name: "Add variant to Chest horizontal push" }).click();
+    await page
+      .getByRole("searchbox", { name: "Exercise" })
+      .fill(fixtures.exercises.superHorizontalBenchPress.name);
+    await page.getByRole("radio", { name: fixtures.exercises.superHorizontalBenchPress.name }).click();
+    await dialog.getByRole("button", { name: "Add variant" }).click();
+
+    await expect(dialog.getByText("This movement already has this exercise", { exact: true })).toBeVisible();
+  });
+
+  test("shows the error when renaming a movement fails", async ({ page }) => {
+    await page.route("**/api/plans/*/section/*/movement/*/rename", (route) => route.fulfill({ status: 500 }));
+    await page.goto(`/plans/${fixtures.builder.plan.id}`);
+    await page.getByRole("button", { name: "Details: Push", exact: true }).click();
+
+    await page.getByRole("button", { name: "Rename Shoulder isolation" }).click();
+    await page.getByRole("textbox", { name: "Movement name" }).fill("Side delts");
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+
+    await expect(page.getByText("Could not rename the movement", { exact: true })).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("button", { name: "Rename Shoulder isolation" })).toBeVisible();
+  });
+
+  test("shows the error when adding a variant fails", async ({ page }) => {
+    const dialog = page.getByRole("dialog", { name: "Add variant" });
+
+    await page.route("**/api/plans/*/section/*/movement/*/exercise-instruction", (route) =>
+      route.fulfill({ status: 500 }),
+    );
+    await page.goto(`/plans/${fixtures.builder.plan.id}`);
+    await page.getByRole("button", { name: "Details: Push", exact: true }).click();
+    await page.getByRole("button", { name: "Add variant to Chest horizontal push" }).click();
+    await page.getByRole("searchbox", { name: "Exercise" }).fill(fixtures.exercises.pecDeck.name);
+    await page.getByRole("radio", { name: fixtures.exercises.pecDeck.name }).click();
+    await dialog.getByRole("button", { name: "Add variant" }).click();
+
+    await expect(dialog.getByText("Could not add the variant", { exact: true })).toBeVisible();
+
+    await dialog.getByRole("button", { name: "Clear", exact: true }).click();
+
+    await expect(dialog.getByRole("searchbox", { name: "Exercise" })).toBeVisible();
+  });
+
+  test("shows the error when moving a movement fails", async ({ page }) => {
+    await page.route("**/api/plans/*/section/*/movement/*/position", (route) =>
+      route.fulfill({ status: 500 }),
+    );
+    await page.goto(`/plans/${fixtures.builder.plan.id}`);
+    await page.getByRole("button", { name: "Details: Push", exact: true }).click();
+
+    await page.getByRole("button", { name: "Move Shoulder isolation up" }).click();
+
+    await expect(page.getByText("Could not move Shoulder isolation", { exact: true })).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("button", { name: "Move Shoulder isolation down" })).toBeDisabled();
+  });
+
+  test("shows the error when removing a movement fails", async ({ page }) => {
+    await page.route("**/api/plans/*/section/*/movement/*", (route) => route.fulfill({ status: 500 }));
+    await page.goto(`/plans/${fixtures.builder.plan.id}`);
+    await page.getByRole("button", { name: "Details: Push", exact: true }).click();
+
+    await page.getByRole("button", { name: "Remove Shoulder isolation" }).click();
+
+    await expect(page.getByText("Could not remove Shoulder isolation", { exact: true })).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByRole("button", { name: "Rename Shoulder isolation" })).toBeVisible();
   });
 
   test("focuses the plan name when renaming", async ({ page }) => {
@@ -615,25 +803,24 @@ test.describe("Plan - builder", () => {
     await expect(page.getByText("Chest and lat stretch, 2 minutes each")).toBeHidden();
   });
 
-  test("shows the error when adding an exercise instruction fails", async ({ page }) => {
-    await page.route("**/api/plans/*/section/*/exercise-instruction", (route) =>
-      route.fulfill({ status: 500 }),
-    );
+  test("shows the error when adding a movement fails", async ({ page }) => {
+    await page.route("**/api/plans/*/section/*/movement", (route) => route.fulfill({ status: 500 }));
     await page.goto(`/plans/${fixtures.builder.plan.id}`);
     await page.getByRole("button", { name: "Details: Push", exact: true }).click();
 
-    await page.getByRole("button", { name: "Add exercise" }).click();
+    await page.getByRole("button", { name: "Add movement" }).click();
     await page.getByRole("searchbox", { name: "Exercise" }).fill(fixtures.exercises.facePull.name);
     await page.getByRole("radio", { name: fixtures.exercises.facePull.name }).click();
+    await page.getByRole("textbox", { name: "Movement name" }).fill("Rear delts");
     await page.getByRole("spinbutton", { name: "Sets", exact: true }).fill("3");
     await page.getByRole("spinbutton", { name: "Reps", exact: true }).fill("12");
     await page.getByRole("spinbutton", { name: "Max reps", exact: true }).fill("15");
     await page
-      .getByRole("dialog", { name: "Add exercise" })
-      .getByRole("button", { name: "Add exercise" })
+      .getByRole("dialog", { name: "Add movement" })
+      .getByRole("button", { name: "Add movement" })
       .click();
 
-    await expect(page.getByText("Could not add the exercise")).toBeVisible();
+    await expect(page.getByText("Could not add the movement")).toBeVisible();
 
     await page.reload();
 
@@ -671,17 +858,19 @@ test.describe("Plan - builder", () => {
   });
 
   test("shows the error when moving an exercise instruction fails", async ({ page }) => {
-    await page.route("**/api/plans/*/section/*/exercise-instruction/*/position", (route) =>
+    await page.route("**/api/plans/*/section/*/movement/*/exercise-instruction/*/position", (route) =>
       route.fulfill({ status: 500 }),
     );
     await page.goto(`/plans/${fixtures.builder.plan.id}`);
     await page.getByRole("button", { name: "Details: Push", exact: true }).click();
 
     await page
-      .getByRole("button", { name: `Move ${fixtures.exercises.overheadPressSeatedDumbbells.name} up` })
+      .getByRole("button", { name: `Move ${fixtures.exercises.independentChestPress.name} up` })
       .click();
 
-    await expect(page.getByText("Could not move the exercise")).toBeVisible();
+    await expect(
+      page.getByText(`Could not move ${fixtures.exercises.independentChestPress.name}`),
+    ).toBeVisible();
 
     await page.reload();
 
@@ -704,7 +893,9 @@ test.describe("Plan - builder", () => {
       })
       .click();
 
-    await expect(page.getByText("Could not remove the exercise")).toBeVisible();
+    await expect(
+      page.getByText(`Could not remove ${fixtures.exercises.superHorizontalBenchPress.name}`),
+    ).toBeVisible();
 
     await page.reload();
 
@@ -834,13 +1025,13 @@ test.describe("Plan - hoarder", () => {
     await expect(page.getByRole("button", { name: "New section" })).toBeDisabled();
   });
 
-  test("blocks adding an exercise instruction at the limit", async ({ page }) => {
+  test("blocks adding a movement at the limit", async ({ page }) => {
     await page.goto(`/plans/${fixtures.hoarder.plan.id}`);
     await page.getByRole("button", { name: "Details: Everything", exact: true }).click();
 
-    await expect(page.getByRole("button", { name: "Add exercise" })).toHaveAccessibleDescription(
-      "Remove an exercise to add a new one",
+    await expect(page.getByRole("button", { name: "Add movement" })).toHaveAccessibleDescription(
+      "Remove a movement to add a new one",
     );
-    await expect(page.getByRole("button", { name: "Add exercise" })).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Add movement" })).toBeDisabled();
   });
 });

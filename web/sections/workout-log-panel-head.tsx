@@ -69,11 +69,7 @@ export function WorkoutLogPanelHead(props: { exercise: WorkoutExercise }) {
             </span>
 
             {(exercise.target || exercise.actions.targetSet.available) && (
-              <>
-                <span data-color="neutral-600">·</span>
-
-                <WorkoutExerciseTarget exercise={exercise} {...target} />
-              </>
+              <WorkoutExerciseTarget exercise={exercise} {...target} />
             )}
 
             {exercise.prescription.rir !== undefined && (
