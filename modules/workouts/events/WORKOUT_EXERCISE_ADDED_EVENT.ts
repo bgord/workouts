@@ -19,6 +19,7 @@ export const WorkoutExerciseAddedEvent = v.object({
     resistance: VO.WorkoutExerciseResistance,
     laterality: VO.WorkoutExerciseLaterality,
     prescription: VO.ExercisePrescription,
+    movementName: v.optional(VO.WorkoutMovementName),
     requesterId: Auth.VO.UserId,
   }),
 });

@@ -28,6 +28,7 @@ export * from "./workout-list-cursor";
 export * from "./workout-list-filter";
 export * from "./workout-list-filter-options";
 export * from "./workout-list-page-limit";
+export * from "./workout-movement-name";
 export * from "./workout-note";
 export * from "./workout-plan-name";
 export * from "./workout-plan-section-cooldown";

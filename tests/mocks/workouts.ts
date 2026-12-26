@@ -29,6 +29,8 @@ import {
   repsRange,
   rirTarget,
   sets,
+  movementName,
+  anotherMovementName,
 } from "./plans";
 import { commit, correlationId, expectAnyId, revision, T0 } from "./shared";
 
@@ -47,6 +49,8 @@ export const workoutExerciseId = v.parse(
 
 export const workoutPlanName = v.parse(Workouts.VO.WorkoutPlanName, planName);
 export const workoutPlanSectionName = v.parse(Workouts.VO.WorkoutPlanSectionName, planSectionName);
+export const workoutMovementName = v.parse(Workouts.VO.WorkoutMovementName, movementName);
+export const anotherWorkoutMovementName = v.parse(Workouts.VO.WorkoutMovementName, anotherMovementName);
 export const workoutPlanSectionWarmup = v.parse(Workouts.VO.WorkoutPlanSectionWarmup, planSectionWarmup);
 export const workoutPlanSectionCooldown = v.parse(
   Workouts.VO.WorkoutPlanSectionCooldown,
@@ -516,6 +520,11 @@ export const GenericWorkoutExerciseAddedEvent = {
     prescription: exercisePrescription,
     requesterId: userId,
   },
+} satisfies Workouts.Events.WorkoutExerciseAddedEventType;
+
+export const GenericWorkoutExerciseAddedEventMovement = {
+  ...GenericWorkoutExerciseAddedEvent,
+  payload: { ...GenericWorkoutExerciseAddedEvent.payload, movementName: workoutMovementName },
 } satisfies Workouts.Events.WorkoutExerciseAddedEventType;
 
 export const GenericWorkoutExerciseAddedEventBodyweight = {

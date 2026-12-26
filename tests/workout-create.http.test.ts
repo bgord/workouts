@@ -218,7 +218,55 @@ describe(`POST ${url}`, async () => {
 
     expect(response.status).toEqual(200);
     expect(await response.json()).toEqual({ id: mocks.workoutId });
-    expect(eventStoreSave).toHaveBeenCalledWith(mocks.workoutWithExerciseHistory);
+    expect(eventStoreSave).toHaveBeenCalledWith([
+      mocks.GenericWorkoutCreatedEvent,
+      mocks.GenericWorkoutExerciseAddedEventMovement,
+    ]);
+  });
+
+  test("happy path - every exercise of every movement in order", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.System.IdProvider, "generate"))
+      .mockReturnValueOnce(mocks.workoutId)
+      .mockReturnValue(mocks.workoutExerciseId);
+    spies
+      .use(spyOn(di.Adapters.Plans.GetFinalizedPlanQuery, "execute"))
+      .mockResolvedValue(mocks.planWithTwoExerciseMovement);
+    spies
+      .use(spyOn(di.Adapters.Workouts.GetWorkoutStatusForOwnerCountQuery, "execute"))
+      .mockResolvedValue(tools.Int.nonNegative(0));
+
+    const response = await server.request(
+      url,
+      {
+        method: "POST",
+        headers: mocks.correlationIdHeaders,
+        body: JSON.stringify({
+          planId: mocks.planId,
+          planSectionId: mocks.planSectionId,
+          scheduledFor: mocks.workoutScheduledFor,
+        }),
+      },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(await response.json()).toEqual({ id: mocks.workoutId });
+    expect(
+      eventStoreSave.mock.calls[0]?.[0].map((event) =>
+        event.name === "WORKOUT_EXERCISE_ADDED_EVENT"
+          ? [event.payload.movementName, event.payload.exerciseId]
+          : event.name,
+      ),
+    ).toEqual([
+      "WORKOUT_CREATED_EVENT",
+      [mocks.workoutMovementName, mocks.exerciseId],
+      [mocks.workoutMovementName, mocks.anotherExerciseId],
+      [mocks.anotherWorkoutMovementName, mocks.exerciseId],
+    ]);
   });
 
   test("happy path - rir", async () => {
@@ -251,7 +299,13 @@ describe(`POST ${url}`, async () => {
     expect(response.status).toEqual(200);
     expect(eventStoreSave).toHaveBeenCalledWith([
       mocks.GenericWorkoutCreatedEvent,
-      mocks.GenericWorkoutExerciseAddedEventRir,
+      {
+        ...mocks.GenericWorkoutExerciseAddedEventRir,
+        payload: {
+          ...mocks.GenericWorkoutExerciseAddedEventRir.payload,
+          movementName: mocks.workoutMovementName,
+        },
+      },
     ]);
   });
 
@@ -285,7 +339,7 @@ describe(`POST ${url}`, async () => {
     expect(response.status).toEqual(200);
     expect(eventStoreSave).toHaveBeenCalledWith([
       mocks.GenericWorkoutCreatedEventPast,
-      mocks.GenericWorkoutExerciseAddedEvent,
+      mocks.GenericWorkoutExerciseAddedEventMovement,
     ]);
   });
 
@@ -350,6 +404,9 @@ describe(`POST ${url}`, async () => {
     );
 
     expect(response.status).toEqual(200);
-    expect(eventStoreSave).toHaveBeenCalledWith(mocks.workoutWithExerciseHistory);
+    expect(eventStoreSave).toHaveBeenCalledWith([
+      mocks.GenericWorkoutCreatedEvent,
+      mocks.GenericWorkoutExerciseAddedEventMovement,
+    ]);
   });
 });

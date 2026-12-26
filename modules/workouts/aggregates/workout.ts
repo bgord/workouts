@@ -120,6 +120,7 @@ export class Workout {
     resistance: VO.WorkoutExerciseResistanceType,
     laterality: VO.WorkoutExerciseLateralityType,
     prescription: VO.ExercisePrescriptionType,
+    movementName: VO.WorkoutMovementNameType | undefined,
     requesterId: Auth.VO.UserIdType,
   ) {
     Invariants.WorkoutIsEditable.enforce({ status: this.status });
@@ -140,6 +141,7 @@ export class Workout {
         resistance,
         laterality,
         prescription,
+        movementName,
         requesterId,
       },
       this.deps,

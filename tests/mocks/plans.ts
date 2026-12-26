@@ -293,6 +293,28 @@ export const planWithRir: Plans.VO.PlanSnapshot = {
   ],
 };
 
+export const planWithTwoExerciseMovement: Plans.VO.PlanSnapshot = {
+  ...plan,
+  sections: [
+    {
+      ...planSection,
+      movements: [
+        {
+          ...movementSnapshot,
+          exerciseInstructions: [
+            exerciseInstructionSnapshot,
+            {
+              ...otherExerciseInstructionSnapshot,
+              exercise: { ...exercise, id: anotherExerciseId, name: anotherExerciseName },
+            },
+          ],
+        },
+        anotherMovementSnapshot,
+      ],
+    },
+  ],
+};
+
 export const planWithSectionAtLimit: Plans.VO.PlanSnapshot = {
   ...plan,
   sections: [planSectionAtLimit],

@@ -32,6 +32,7 @@ describe("Workout.addExercise", async () => {
         mocks.workoutExerciseResistance,
         mocks.workoutExerciseLaterality,
         mocks.exercisePrescription,
+        undefined,
         mocks.userId,
       ),
     ).toThrow(Workouts.Invariants.WorkoutIsEditable.error);
@@ -53,6 +54,7 @@ describe("Workout.addExercise", async () => {
         mocks.workoutExerciseResistance,
         mocks.workoutExerciseLaterality,
         mocks.exercisePrescription,
+        undefined,
         mocks.anotherUserId,
       ),
     ).toThrow(Workouts.Invariants.WorkoutBelongsToUser.error);
@@ -77,6 +79,7 @@ describe("Workout.addExercise", async () => {
         mocks.workoutExerciseResistance,
         mocks.workoutExerciseLaterality,
         mocks.exercisePrescription,
+        undefined,
         mocks.userId,
       ),
     ).toThrow(Workouts.Invariants.WorkoutExerciseLimit.error);
@@ -98,6 +101,7 @@ describe("Workout.addExercise", async () => {
         mocks.workoutExerciseResistance,
         mocks.workoutExerciseLaterality,
         mocks.amrapDoubleProgressionExercisePrescription,
+        undefined,
         mocks.userId,
       ),
     ).toThrow(Workouts.Invariants.WorkoutExerciseProgressionIsApplicableForReps.error);
@@ -119,6 +123,7 @@ describe("Workout.addExercise", async () => {
         mocks.workoutExerciseResistance,
         mocks.workoutExerciseLaterality,
         mocks.amrapRirExercisePrescription,
+        undefined,
         mocks.userId,
       ),
     ).toThrow(Workouts.Invariants.WorkoutExerciseRirIsApplicableForReps.error);
@@ -140,6 +145,7 @@ describe("Workout.addExercise", async () => {
         mocks.workoutExerciseResistance,
         mocks.workoutExerciseLaterality,
         mocks.exercisePrescription,
+        undefined,
         mocks.userId,
       ),
     );
@@ -168,6 +174,7 @@ describe("Workout.addExercise", async () => {
         mocks.workoutExerciseResistance,
         mocks.workoutExerciseLaterality,
         mocks.exercisePrescription,
+        undefined,
         mocks.userId,
       ),
     );
@@ -191,10 +198,35 @@ describe("Workout.addExercise", async () => {
         mocks.workoutExerciseResistance,
         mocks.workoutExerciseLaterality,
         mocks.rirExercisePrescription,
+        undefined,
         mocks.userId,
       ),
     );
 
     expect(workout.pullEvents()).toEqual([mocks.GenericWorkoutExerciseAddedEventRir]);
+  });
+
+  test("happy path - movement", async () => {
+    const workout = Workouts.Aggregates.Workout.build(
+      mocks.workoutId,
+      [mocks.GenericWorkoutCreatedEvent],
+      deps,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () =>
+      workout.addExercise(
+        mocks.workoutExerciseId,
+        mocks.exerciseId,
+        mocks.workoutExerciseName,
+        mocks.workoutExerciseDescription,
+        mocks.workoutExerciseResistance,
+        mocks.workoutExerciseLaterality,
+        mocks.exercisePrescription,
+        mocks.workoutMovementName,
+        mocks.userId,
+      ),
+    );
+
+    expect(workout.pullEvents()).toEqual([mocks.GenericWorkoutExerciseAddedEventMovement]);
   });
 });

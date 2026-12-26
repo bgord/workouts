@@ -711,6 +711,7 @@ modules/
         ├── workout-list-filter-options.ts
         ├── workout-list-filter.ts
         ├── workout-list-page-limit.ts
+        ├── workout-movement-name.ts
         ├── workout-note.ts
         ├── workout-note.validation.ts
         ├── workout-plan-name.ts
