@@ -153,7 +153,7 @@ describe("WeeklySummaryComposeJobHandler", async () => {
       payload: {
         from: di.Env.EMAIL_FROM,
         to: mocks.email,
-        subject: v.parse(bg.MailerSubject, "Your week in Workouts · 30 Dec – 5 Jan"),
+        subject: v.parse(bg.MailerSubject, "Your week in Workouts: 30 Dec – 5 Jan"),
         html: v.parse(bg.MailerContentHtml, "<html></html>"),
       },
     });

@@ -69,7 +69,7 @@ export function PlanSectionMovementAdd(props: PlanSection) {
       <ui.Dialog {...planSectionMovementAdd}>
         <ui.DialogHeader>
           {t("plan.section.movement.add.cta")}
-          <small data-ml="2">· {props.name}</small>
+          <small data-ml="2">{props.name}</small>
         </ui.DialogHeader>
 
         <ExerciseInstructionPick form={form} onCancel={close} />

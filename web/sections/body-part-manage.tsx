@@ -21,7 +21,7 @@ export function BodyPartManage() {
       <ui.Dialog data-md-overflow="auto" data-overflow="hidden" {...bodyPartManage}>
         <ui.DialogHeader>
           {t("measurements.body_parts.manage.header")}
-          <small data-ml="2">· {bodyParts.data.length}</small>
+          <small data-ml="2">{bodyParts.data.length}</small>
         </ui.DialogHeader>
 
         <BodyPartDefine />

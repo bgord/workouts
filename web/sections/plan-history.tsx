@@ -108,7 +108,7 @@ function PlanHistoryRow(props: PlanHistoryEntry & { first: boolean }) {
         }),
         t(`progression.method.${prescription.progression}`),
         ...(prescription.rir === undefined ? [] : [`${t("workout.set.rir.label")} ${prescription.rir}`]),
-      ].join(" · ")
+      ].join(", ")
     : text;
 
   return (

@@ -68,7 +68,7 @@ test.describe("Plan - builder", () => {
         { exact: true },
       ),
     ).toBeVisible();
-    await expect(dialog.getByText("3×10-15 · Double progression", { exact: true })).toBeVisible();
+    await expect(dialog.getByText("3×10-15, Double progression", { exact: true })).toBeVisible();
     await expect(dialog.getByText(`Created ${fixtures.builder.plan.name}`, { exact: true })).toBeHidden();
   });
 

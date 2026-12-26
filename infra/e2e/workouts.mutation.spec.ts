@@ -101,7 +101,7 @@ test.describe("Workouts - athlete-mutation", () => {
       page
         .getByRole("listitem", { name: fixtures.exercises.legExtensionSingleLeg.name, exact: true })
         .getByRole("note", { name: "Last session" })
-        .getByText("10·10·9×25 kg / side", { exact: true }),
+        .getByText("10/10/9×25 kg / side", { exact: true }),
     ).toBeVisible();
 
     await page.getByRole("button", { name: "More actions" }).click();
@@ -305,7 +305,7 @@ test.describe("Workouts - athlete-mutation", () => {
   test("holds the progression when the last session was below the target RIR", async ({ page }) => {
     const row = page.getByRole("listitem", { name: fixtures.exercises.pecFlyMachine.name, exact: true });
     const suggestion = row.getByRole("group", {
-      name: "Based on the last session · Double progression",
+      name: "Based on the last session (Double progression)",
       exact: true,
     });
 
@@ -346,7 +346,7 @@ test.describe("Workouts - athlete-mutation", () => {
   test("holds the progression when the last session was below the target sets", async ({ page }) => {
     const row = page.getByRole("listitem", { name: fixtures.exercises.tricepsPushDownBar.name, exact: true });
     const suggestion = row.getByRole("group", {
-      name: "Based on the last session · Double progression",
+      name: "Based on the last session (Double progression)",
       exact: true,
     });
 
@@ -382,7 +382,7 @@ test.describe("Workouts - athlete-mutation", () => {
       exact: true,
     });
     const suggestion = row.getByRole("group", {
-      name: "Based on the last session · Linear progression",
+      name: "Based on the last session (Linear progression)",
       exact: true,
     });
 
@@ -610,7 +610,7 @@ test.describe("Workouts - active-mutation", () => {
     await page.getByRole("button", { name: "Continue" }).click();
     await page
       .getByRole("dialog", { name: "Logging panel" })
-      .getByRole("button", { name: "Log set · RIR 1" })
+      .getByRole("button", { name: "Log set, RIR 1" })
       .click();
     await expect(page.locator("[aria-busy=true]")).toHaveCount(0);
     await page.keyboard.press("Escape");
@@ -991,7 +991,7 @@ test.describe("Workouts - active-mutation", () => {
 
     await panel.getByRole("spinbutton", { name: "Reps" }).fill("10");
     await panel.getByRole("spinbutton", { name: "Load (kg)" }).fill("40");
-    await panel.getByRole("button", { name: "Log set · RIR 1" }).click();
+    await panel.getByRole("button", { name: "Log set, RIR 1" }).click();
 
     await expect(panel.getByRole("img", { name: "Below target RIR 2", exact: true })).toBeVisible();
 
@@ -1105,7 +1105,7 @@ test.describe("Workouts - hanger", () => {
   test("sets a bodyweight target from the last session", async ({ page }) => {
     const row = page.getByRole("listitem", { name: fixtures.exercises.hangingLegRaise.name, exact: true });
     const suggestion = row.getByRole("group", {
-      name: "Based on the last session · Double progression",
+      name: "Based on the last session (Double progression)",
       exact: true,
     });
 

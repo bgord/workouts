@@ -16,7 +16,7 @@ test.describe("Workout - athlete", () => {
   test("shows the stall when the last sessions missed the prescription", async ({ page }) => {
     const row = page.getByRole("listitem", { name: fixtures.athlete.stalledExercise.name, exact: true });
     const suggestion = row.getByRole("group", {
-      name: "Based on the last session · Double progression",
+      name: "Based on the last session (Double progression)",
       exact: true,
     });
 
@@ -51,7 +51,7 @@ test.describe("Workout - athlete", () => {
     await expect(note.getByRole("img", { name: "Prescription missed", exact: true })).toHaveCount(3);
     await expect(note.getByRole("link")).toHaveCount(3);
     await expect(note).toHaveText(
-      /^[A-Z][a-z]{2} \d{1,2}9·9·7×27\.5 kg›[A-Z][a-z]{2} \d{1,2}8·8·7×27\.5 kg›[A-Z][a-z]{2} \d{1,2}8·8·7×27\.5 kg$/,
+      /^[A-Z][a-z]{2} \d{1,2}9\/9\/7×27\.5 kg›[A-Z][a-z]{2} \d{1,2}8\/8\/7×27\.5 kg›[A-Z][a-z]{2} \d{1,2}8\/8\/7×27\.5 kg$/,
     );
   });
 
@@ -75,7 +75,7 @@ test.describe("Workout - athlete", () => {
   test("shows the skip when the last sessions skipped the exercise", async ({ page }) => {
     const row = page.getByRole("listitem", { name: fixtures.athlete.skippedExercise.name, exact: true });
     const suggestion = row.getByRole("group", {
-      name: "Based on the last session · Double progression",
+      name: "Based on the last session (Double progression)",
       exact: true,
     });
 
@@ -926,7 +926,7 @@ test.describe("Workout - active", () => {
     await page.getByRole("button", { name: "Continue" }).click();
     await page
       .getByRole("dialog", { name: "Logging panel" })
-      .getByRole("button", { name: "Log set · RIR 1" })
+      .getByRole("button", { name: "Log set, RIR 1" })
       .click();
 
     await expect(page.getByText("Could not log the set")).toBeVisible();
@@ -947,7 +947,7 @@ test.describe("Workout - active", () => {
     await expect(row.getByRole("button", { name: /^Remove set / })).toHaveCount(0);
 
     await page.getByRole("button", { name: "Continue" }).click();
-    await panel.getByRole("button", { name: "Log set · RIR 1" }).click();
+    await panel.getByRole("button", { name: "Log set, RIR 1" }).click();
     await expect(page.getByText("Could not log the set")).toBeVisible();
     await expect(head.getByRole("img", { name: "0 / 3" })).toBeVisible();
     await expect(current.getByRole("img", { name: "0 / 3" })).toBeVisible();

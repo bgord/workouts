@@ -82,7 +82,7 @@ export function PlanSectionMovementExerciseInstructionAdd(props: { movement: Pla
       <ui.Dialog {...planSectionMovementExerciseInstructionAdd}>
         <ui.DialogHeader>
           {t("plan.section.movement.exercise.add.cta")}
-          <small data-ml="2">· {movement.name}</small>
+          <small data-ml="2">{movement.name}</small>
         </ui.DialogHeader>
 
         <ExerciseInstructionPick form={form} onCancel={close} />

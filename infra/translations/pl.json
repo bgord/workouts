@@ -275,7 +275,7 @@
   "notifications.weekly_summary.footer.link": "profilu",
   "notifications.weekly_summary.sets.label": "serie",
   "notifications.weekly_summary.signature": "— Workouts",
-  "notifications.weekly_summary.subject": "Twój tydzień w Workouts · {{range}}",
+  "notifications.weekly_summary.subject": "Twój tydzień w Workouts: {{range}}",
   "notifications.weekly_summary.volume.label": "objętość (kg)",
   "notifications.weekly_summary.workouts.label": "{{count|one=trening|few=treningi|many=treningów|other=treningu}}",
   "plan.archive.cta": "Archiwizuj",

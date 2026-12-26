@@ -275,7 +275,7 @@
   "notifications.weekly_summary.footer.link": "profile",
   "notifications.weekly_summary.sets.label": "sets",
   "notifications.weekly_summary.signature": "— Workouts",
-  "notifications.weekly_summary.subject": "Your week in Workouts · {{range}}",
+  "notifications.weekly_summary.subject": "Your week in Workouts: {{range}}",
   "notifications.weekly_summary.volume.label": "volume (kg)",
   "notifications.weekly_summary.workouts.label": "{{count|one=workout|other=workouts}}",
   "plan.archive.cta": "Archive",

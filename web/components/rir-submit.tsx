@@ -28,7 +28,7 @@ export function RirSubmit(props: {
     >
       {options.map((option, index) => (
         <button
-          aria-label={option === undefined ? t("workout.set.cta") : `${t("workout.set.cta")} · RIR ${option}`}
+          aria-label={option === undefined ? t("workout.set.cta") : `${t("workout.set.cta")}, RIR ${option}`}
           data-bcl={index === 0 ? undefined : "alpha-soft"}
           data-bg={option !== undefined && option === props.value ? "neutral-900" : undefined}
           data-bsl={index === 0 ? undefined : "solid"}

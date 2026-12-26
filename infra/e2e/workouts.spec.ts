@@ -164,7 +164,7 @@ test.describe("Workouts - athlete", () => {
     await expect(dialog.getByRole("radio", { name: fixtures.athlete.plan.sections.push.name })).toBeChecked();
     await expect(
       dialog.getByText(
-        fixtures.athlete.plan.sections.push.movements.map((movement) => movement.name).join(" · "),
+        fixtures.athlete.plan.sections.push.movements.map((movement) => movement.name).join(", "),
         { exact: true },
       ),
     ).toBeVisible();

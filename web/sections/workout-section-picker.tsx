@@ -34,7 +34,7 @@ export function WorkoutSectionPicker(props: {
                   </div>
 
                   <small data-transform="truncate">
-                    {option.movements.map((movement) => movement.name).join(" · ")}
+                    {option.movements.map((movement) => movement.name).join(", ")}
                   </small>
                 </div>
 
