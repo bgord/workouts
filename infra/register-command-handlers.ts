@@ -210,6 +210,13 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
       GetExerciseOHQ: Adapters.Exercises.GetExerciseQuery,
     }),
   );
+  Tools.CommandBus.on(
+    PlansCommands.PLAN_SECTION_MOVEMENT_RENAME_COMMAND,
+    PlansCommandHandlers.handlePlanSectionMovementRenameCommand({
+      ...deps,
+      repo: Adapters.Plans.PlanRepository,
+    }),
+  );
 
   // Preferences ============================================================
   Tools.CommandBus.on(
