@@ -27,6 +27,8 @@ export * from "./plan-section-exists";
 export * from "./plan-section-limit-for-plan";
 export * from "./plan-section-movement-exists";
 export * from "./plan-section-movement-limit";
+export * from "./plan-section-movement-position-has-changed";
+export * from "./plan-section-movement-position-in-range";
 export * from "./plan-section-name-has-changed";
 export * from "./plan-section-name-is-unique-for-plan";
 export * from "./plan-section-warmup-has-changed";

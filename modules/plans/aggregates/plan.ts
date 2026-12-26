@@ -27,7 +27,8 @@ export type PlanEventType =
   | Events.PlanSectionExerciseInstructionExerciseChangedEventType
   | Events.PlanSectionExerciseInstructionMovedEventType
   | Events.PlanSectionMovementAddedEventType
-  | Events.PlanSectionMovementRenamedEventType;
+  | Events.PlanSectionMovementRenamedEventType
+  | Events.PlanSectionMovementMovedEventType;
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -60,6 +61,7 @@ export class Plan {
     [Events.PLAN_SECTION_EXERCISE_INSTRUCTION_MOVED_EVENT]: Events.PlanSectionExerciseInstructionMovedEvent,
     [Events.PLAN_SECTION_MOVEMENT_ADDED_EVENT]: Events.PlanSectionMovementAddedEvent,
     [Events.PLAN_SECTION_MOVEMENT_RENAMED_EVENT]: Events.PlanSectionMovementRenamedEvent,
+    [Events.PLAN_SECTION_MOVEMENT_MOVED_EVENT]: Events.PlanSectionMovementMovedEvent,
   });
 
   readonly id: VO.PlanIdType;
@@ -465,6 +467,26 @@ export class Plan {
     this.record(event);
   }
 
+  moveSectionMovement(
+    planSectionId: VO.PlanSectionIdType,
+    movementId: VO.MovementIdType,
+    position: VO.MovementPositionType,
+    requesterId: Auth.VO.UserIdType,
+  ) {
+    Invariants.PlanIsEditable.enforce({ status: this.status });
+    Invariants.PlanBelongsToUser.enforce({ userId: this.userId, requesterId });
+    this.section(planSectionId).guardMovementMove(movementId, position);
+
+    const event = bg.event(
+      Events.PlanSectionMovementMovedEvent,
+      Plan.getStream(this.id),
+      { planId: this.id, planSectionId, movementId, position, requesterId },
+      this.deps,
+    );
+
+    this.record(event);
+  }
+
   pullEvents(): ReadonlyArray<PlanEventType> {
     const events = [...this.pending];
 
@@ -612,6 +634,13 @@ export class Plan {
         this.sections
           .find((section) => section.id === event.payload.planSectionId)
           ?.renameMovement(event.payload.movementId, event.payload.movementName);
+        break;
+      }
+
+      case Events.PLAN_SECTION_MOVEMENT_MOVED_EVENT: {
+        this.sections
+          .find((section) => section.id === event.payload.planSectionId)
+          ?.moveMovement(event.payload.movementId, event.payload.position);
         break;
       }
     }

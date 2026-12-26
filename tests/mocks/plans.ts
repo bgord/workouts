@@ -56,6 +56,10 @@ export const movementName = v.parse(Plans.VO.MovementName, "Chest horizontal pus
 export const movementNameLowercase = v.parse(Plans.VO.MovementName, "chest horizontal push");
 export const anotherMovementName = v.parse(Plans.VO.MovementName, "Shoulder vertical push");
 
+export const movementPosition = v.parse(Plans.VO.MovementPosition, 0);
+export const anotherMovementPosition = v.parse(Plans.VO.MovementPosition, 1);
+export const beyondMovementPosition = v.parse(Plans.VO.MovementPosition, 5);
+
 export const exerciseInstructionPosition = v.parse(Plans.VO.ExerciseInstructionPosition, 0);
 export const anotherExerciseInstructionPosition = v.parse(Plans.VO.ExerciseInstructionPosition, 1);
 export const beyondExerciseInstructionPosition = v.parse(Plans.VO.ExerciseInstructionPosition, 5);
@@ -723,6 +727,23 @@ export const GenericPlanSectionMovementAddedEvent = {
   payload: { planId, planSectionId, movementId, movementName, requesterId: userId },
 } satisfies Plans.Events.PlanSectionMovementAddedEventType;
 
+export const GenericPlanSectionMovementAddedEventSecond = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: planStream,
+  version: 1,
+  commit,
+  name: "PLAN_SECTION_MOVEMENT_ADDED_EVENT",
+  payload: {
+    planId,
+    planSectionId,
+    movementId: anotherMovementId,
+    movementName: anotherMovementName,
+    requesterId: userId,
+  },
+} satisfies Plans.Events.PlanSectionMovementAddedEventType;
+
 export const GenericPlanSectionMovementRenamedEvent = {
   id: expectAnyId,
   correlationId,
@@ -733,6 +754,17 @@ export const GenericPlanSectionMovementRenamedEvent = {
   name: "PLAN_SECTION_MOVEMENT_RENAMED_EVENT",
   payload: { planId, planSectionId, movementId, movementName: anotherMovementName, requesterId: userId },
 } satisfies Plans.Events.PlanSectionMovementRenamedEventType;
+
+export const GenericPlanSectionMovementMovedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: planStream,
+  version: 1,
+  commit,
+  name: "PLAN_SECTION_MOVEMENT_MOVED_EVENT",
+  payload: { planId, planSectionId, movementId, position: anotherMovementPosition, requesterId: userId },
+} satisfies Plans.Events.PlanSectionMovementMovedEventType;
 
 export const planWithSectionHistory = [GenericPlanCreatedEvent, GenericPlanSectionCreatedEvent];
 
@@ -750,6 +782,12 @@ export const planWithMovementHistory = [
   ...planWithSectionHistory,
   GenericPlanSectionMovementAddedEvent,
   GenericPlanSectionExerciseInstructionAddedEvent,
+];
+
+export const planWithTwoMovementsHistory = [
+  ...planWithMovementHistory,
+  GenericPlanSectionMovementAddedEventSecond,
+  GenericPlanSectionExerciseInstructionAddedEventThird,
 ];
 
 export const planArchivedHistory = [GenericPlanCreatedEvent, GenericPlanArchivedEvent];

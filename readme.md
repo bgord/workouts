@@ -425,6 +425,7 @@ modules/
 │   │   ├── PLAN_SECTION_EXERCISE_INSTRUCTION_REMOVED_EVENT.ts
 │   │   ├── PLAN_SECTION_EXERCISE_INSTRUCTION_UPDATED_EVENT.ts
 │   │   ├── PLAN_SECTION_MOVEMENT_ADDED_EVENT.ts
+│   │   ├── PLAN_SECTION_MOVEMENT_MOVED_EVENT.ts
 │   │   ├── PLAN_SECTION_MOVEMENT_RENAMED_EVENT.ts
 │   │   ├── PLAN_SECTION_REMOVED_EVENT.ts
 │   │   ├── PLAN_SECTION_RENAMED_EVENT.ts
@@ -459,6 +460,8 @@ modules/
 │   │   ├── plan-section-limit-for-plan.ts
 │   │   ├── plan-section-movement-exists.ts
 │   │   ├── plan-section-movement-limit.ts
+│   │   ├── plan-section-movement-position-has-changed.ts
+│   │   ├── plan-section-movement-position-in-range.ts
 │   │   ├── plan-section-name-has-changed.ts
 │   │   ├── plan-section-name-is-unique-for-plan.ts
 │   │   └── plan-section-warmup-has-changed.ts

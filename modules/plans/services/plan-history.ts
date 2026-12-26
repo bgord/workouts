@@ -114,6 +114,12 @@ export class PlanHistory {
           exerciseName: this.exerciseName(event.payload.exerciseInstructionId, state),
           position: event.payload.position,
         };
+      case Events.PLAN_SECTION_MOVEMENT_MOVED_EVENT:
+        return {
+          sectionName: state.sections.get(event.payload.planSectionId),
+          movementName: state.movements.get(event.payload.movementId),
+          position: event.payload.position,
+        };
       case Events.PLAN_SECTION_EXERCISE_INSTRUCTION_REMOVED_EVENT:
         return {
           sectionName: state.sections.get(event.payload.planSectionId),

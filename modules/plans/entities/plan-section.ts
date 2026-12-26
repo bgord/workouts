@@ -47,6 +47,16 @@ export class PlanSection implements VO.PlanSection {
     });
   }
 
+  guardMovementMove(movementId: VO.MovementIdType, position: VO.MovementPositionType) {
+    this.guardMovementExists(movementId);
+    Invariants.PlanSectionMovementPositionInRange.enforce({ movements: this.movements, position });
+    Invariants.PlanSectionMovementPositionHasChanged.enforce({
+      movements: this.movements,
+      movementId,
+      position,
+    });
+  }
+
   guardInstructionAdd(exerciseInstruction: VO.ExerciseInstructionType) {
     Invariants.PlanSectionExerciseInstructionLimit.enforce({ planSection: this });
     this.guardPrescription(exerciseInstruction);
@@ -99,6 +109,15 @@ export class PlanSection implements VO.PlanSection {
     this.movement(movementId)?.rename(movementName);
   }
 
+  moveMovement(movementId: VO.MovementIdType, position: number) {
+    const moved = this.movement(movementId);
+    const others = this.movements.filter((movement) => movement !== moved);
+
+    if (moved) others.splice(position, 0, moved);
+
+    this.movements = others;
+  }
+
   addInstruction(movementId: VO.MovementIdType, exerciseInstruction: VO.ExerciseInstructionType) {
     if (!this.movement(movementId)) this.addMovement(movementId);
 
@@ -125,12 +144,9 @@ export class PlanSection implements VO.PlanSection {
     exerciseInstructionId: VO.ExerciseInstructionIdType,
     position: VO.ExerciseInstructionPositionType,
   ) {
-    const moved = this.movementOf(exerciseInstructionId);
-    const others = this.movements.filter((movement) => movement !== moved);
+    const movement = this.movementOf(exerciseInstructionId);
 
-    if (moved) others.splice(position, 0, moved);
-
-    this.movements = others;
+    if (movement) this.moveMovement(movement.id, position);
   }
 
   instructionExerciseChanged(exerciseInstruction: Pick<VO.ExerciseInstructionType, "id" | "exerciseId">) {

@@ -84,17 +84,7 @@ describe("Plan.renameSectionMovement", async () => {
   test("MovementNameIsUniqueForPlanSection", async () => {
     const plan = Plans.Aggregates.Plan.build(
       mocks.planId,
-      [
-        ...mocks.planWithMovementHistory,
-        {
-          ...mocks.GenericPlanSectionMovementAddedEvent,
-          payload: {
-            ...mocks.GenericPlanSectionMovementAddedEvent.payload,
-            movementId: mocks.anotherMovementId,
-            movementName: mocks.anotherMovementName,
-          },
-        },
-      ],
+      [...mocks.planWithMovementHistory, mocks.GenericPlanSectionMovementAddedEventSecond],
       deps,
     );
 
