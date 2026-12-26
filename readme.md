@@ -480,6 +480,10 @@ modules/
 │       ├── exercise-instruction-position.ts
 │       ├── exercise-instruction.ts
 │       ├── exercise-with-progression-methods.ts
+│       ├── movement-id.ts
+│       ├── movement-name.ts
+│       ├── movement-name.validation.ts
+│       ├── movement-position.ts
 │       ├── plan-category-coverage.ts
 │       ├── plan-description.ts
 │       ├── plan-description.validation.ts
