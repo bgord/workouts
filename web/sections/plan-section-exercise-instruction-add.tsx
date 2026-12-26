@@ -1,49 +1,22 @@
 import * as bg from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
-import { Form } from "../../app/services/plan-section-exercise-instruction-add-form";
 import type { PlanSection } from "../../modules/plans/queries/get-plan";
-import { RepsScheme } from "../../modules/plans/value-objects/reps-scheme";
-import { RepsSchemeOptions } from "../../modules/plans/value-objects/reps-scheme-options";
 import * as ui from "../components";
-import { useExerciseCatalog } from "../hooks/use-exercise-catalog";
+import { useExerciseInstructionForm } from "../hooks/use-exercise-instruction-form";
 import { Plus } from "../icons";
-import { RepsSchemeKit } from "../kits/reps-scheme.kit";
 import { planRoute } from "../router";
-import { ProgressionMethodChoice } from "../services/progression-method-choice";
+import { ExerciseInstructionFields } from "./exercise-instruction-fields";
+import { ExerciseInstructionPick } from "./exercise-instruction-pick";
 
 export function PlanSectionExerciseInstructionAdd(props: PlanSection) {
   const t = bg.useTranslations();
   const router = useRouter();
   const { plan } = planRoute.useLoaderData();
-  const catalog = useExerciseCatalog();
 
   const planSectionExerciseInstructionAdd = bg.useToggle({
     name: `plan-section-exercise-instruction-add-${props.id}`,
   });
-  const planSectionExerciseInstructionPick = bg.useToggle({
-    name: `plan-section-exercise-instruction-add-pick-${props.id}`,
-  });
-
-  const exerciseId = bg.useTextField(Form.exerciseId.field);
-  const query = bg.useTextField(Form.query.field);
-  const sets = bg.useNumberField(Form.sets.field);
-  const repsMin = bg.useNumberField(Form.repsMin.field);
-  const repsMax = bg.useNumberField(Form.repsMax.field);
-  const progression = bg.useTextField(Form.progression.field);
-  const rir = bg.useNumberField(Form.rir.field);
-  const repsScheme = bg.useTextField(Form.repsScheme.field);
-  const exercise = catalog.find(exerciseId.value);
-  const scheme = repsScheme.value ?? RepsSchemeOptions.range;
-  const Reps = RepsSchemeKit[scheme];
-
-  const toggleRepsScheme = () => {
-    repsScheme.set(Reps.toggled);
-    RepsSchemeKit[Reps.toggled].align(repsMin, repsMax);
-    progression.set(
-      ProgressionMethodChoice.keep(exercise?.progressionMethods, Reps.toggled, progression.value),
-    );
-    if (!RepsScheme.allowsRir(Reps.toggled)) rir.clear();
-  };
+  const form = useExerciseInstructionForm(props.id);
 
   const mutation = bg.useMutation({
     perform: () =>
@@ -51,39 +24,18 @@ export function PlanSectionExerciseInstructionAdd(props: PlanSection) {
         method: "POST",
         credentials: "include",
         headers: bg.WeakETag.fromRevision(plan.data.revision),
-        body: JSON.stringify({
-          exerciseId: exerciseId.value,
-          sets: sets.value,
-          reps: Reps.payload(repsMin, repsMax),
-          progression: progression.value,
-          rir: rir.value,
-        }),
+        body: JSON.stringify(form.payload()),
       }),
     onSuccess: async (_, context) => {
       planSectionExerciseInstructionAdd.disable();
-      planSectionExerciseInstructionPick.disable();
       await router.invalidate({ filter: (match) => match.routeId === planRoute.id, sync: true });
-      bg.Fields.clearAll([exerciseId, query, sets, repsMin, repsMax, repsScheme, progression, rir]);
+      form.clear();
       context.form?.reset();
     },
   });
 
-  const clear = bg.exec([
-    exerciseId.clear,
-    query.clear,
-    sets.clear,
-    repsMin.clear,
-    repsMax.clear,
-    repsScheme.clear,
-    progression.clear,
-    rir.clear,
-    mutation.reset,
-  ]);
-  const close = bg.exec([
-    clear,
-    planSectionExerciseInstructionPick.disable,
-    planSectionExerciseInstructionAdd.disable,
-  ]);
+  const clear = bg.exec([form.clear, mutation.reset]);
+  const close = bg.exec([clear, form.pick.disable, planSectionExerciseInstructionAdd.disable]);
 
   if (!props.actions.exerciseInstructionAdd.available) return null;
 
@@ -92,9 +44,9 @@ export function PlanSectionExerciseInstructionAdd(props: PlanSection) {
       <ui.HairlineBlock data-ml="1-5" data-stack="x" tone="subtle" {...ui.Spacing.rowCompact}>
         <ui.AddButton
           disabled={!props.actions.exerciseInstructionAdd.enabled}
-          onClick={bg.exec([catalog.load, planSectionExerciseInstructionAdd.enable])}
-          onFocus={catalog.load}
-          onPointerEnter={catalog.load}
+          onClick={bg.exec([form.catalog.load, planSectionExerciseInstructionAdd.enable])}
+          onFocus={form.catalog.load}
+          onPointerEnter={form.catalog.load}
           {...ui.describedByHint(
             props.actions.exerciseInstructionAdd,
             `exercise-instruction-add-hint-${props.id}`,
@@ -121,91 +73,16 @@ export function PlanSectionExerciseInstructionAdd(props: PlanSection) {
           <small data-ml="2">· {props.name}</small>
         </ui.DialogHeader>
 
-        {(!exercise || planSectionExerciseInstructionPick.on) && catalog.exercises && (
-          <>
-            <div data-minh="0" data-stack="y">
-              <ui.ExercisePicker
-                exercises={catalog.exercises}
-                name={exerciseId.input.props.name}
-                onCancel={exercise && bg.exec([query.clear, planSectionExerciseInstructionPick.disable])}
-                onChange={(exercise) => {
-                  exerciseId.set(exercise.id);
-                  progression.set(
-                    ProgressionMethodChoice.keep(exercise.progressionMethods, scheme, progression.value),
-                  );
-                  planSectionExerciseInstructionPick.disable();
-                }}
-                query={query}
-                value={exerciseId.value}
-              />
-            </div>
+        <ExerciseInstructionPick form={form} onCancel={close} />
 
-            {!exercise && <ui.DialogFooter onCancel={close} />}
-          </>
-        )}
-
-        {exercise && planSectionExerciseInstructionPick.off && (
+        {form.exercise && form.pick.off && (
           <form
             aria-busy={mutation.isLoading}
             data-stack="y"
             onSubmit={mutation.handleSubmit}
             {...ui.Gap.stack}
           >
-            <ui.ExercisePicked
-              disabled={mutation.isLoading}
-              exercise={exercise}
-              onChange={bg.exec([catalog.load, planSectionExerciseInstructionPick.enable])}
-            />
-
-            <ui.Prescription data-cross="end">
-              <div data-grow="1" data-stack="y" {...ui.Gap.field}>
-                <span aria-hidden>{t("plan.section.exercise.add.sets.label")}</span>
-
-                <ui.Stepper
-                  aria-label={t("plan.section.exercise.add.sets.label")}
-                  field={sets}
-                  variant="fill"
-                  {...Form.sets.pattern}
-                />
-              </div>
-
-              <ui.Separator data-cross="center" data-stack="x" {...bg.Rhythm(34).times(1).style.height}>
-                ×
-              </ui.Separator>
-
-              <div data-stack="y" style={{ flexGrow: 2 }} {...ui.Gap.field}>
-                <div data-cross="center" data-main="between" data-stack="x" {...ui.Gap.cluster}>
-                  <span aria-hidden>{t("plan.section.exercise.add.reps.label")}</span>
-
-                  <ui.ChipButton onClick={toggleRepsScheme} pressed={scheme === RepsSchemeOptions.amrap}>
-                    {t("plan.section.exercise.add.amrap")}
-                  </ui.ChipButton>
-                </div>
-
-                <div data-cross="center" data-stack="x" {...ui.Gap.cluster}>
-                  <ui.Stepper
-                    aria-label={t("plan.section.exercise.add.reps.label")}
-                    field={repsMin}
-                    variant="fill"
-                    {...Form.repsMin.pattern}
-                  />
-
-                  <Reps.Field
-                    aria-label={t("plan.section.exercise.add.reps.max.label")}
-                    field={repsMax}
-                    {...Form.repsMax.pattern}
-                    min={repsMin.value ?? Form.repsMax.pattern.min}
-                  />
-                </div>
-              </div>
-            </ui.Prescription>
-
-            <ui.ProgressionMethodPicker
-              field={progression}
-              options={ProgressionMethodChoice.options(exercise.progressionMethods, scheme)}
-            />
-
-            {RepsScheme.allowsRir(scheme) && <ui.RirTargetPicker field={rir} />}
+            <ExerciseInstructionFields form={form} loading={mutation.isLoading} />
 
             {mutation.isError && <ui.DialogError>{t("plan.section.exercise.add.error")}</ui.DialogError>}
 
@@ -217,7 +94,7 @@ export function PlanSectionExerciseInstructionAdd(props: PlanSection) {
               <button
                 className="c-button"
                 data-variant="primary"
-                disabled={sets.empty || repsMin.empty || !Reps.ready(repsMax) || mutation.isLoading}
+                disabled={!form.ready || mutation.isLoading}
                 type="submit"
               >
                 <Plus data-size="sm" />
