@@ -863,6 +863,11 @@ test.describe("Workouts - active-mutation", () => {
     await expect(
       page.getByRole("link", { name: fixtures.exercises.facePull.name, exact: true }),
     ).toBeVisible();
+    await expect(
+      page
+        .getByRole("listitem", { name: fixtures.exercises.facePull.name, exact: true })
+        .getByRole("heading", { level: 3 }),
+    ).toHaveCount(0);
   });
 
   test("reorders the added exercise", async ({ page }) => {

@@ -197,6 +197,22 @@ test.describe("Workout - active", () => {
     await expect(page.getByRole("button", { name: /^Change date/ })).toBeHidden();
   });
 
+  test("shows the movement of every exercise", async ({ page }) => {
+    const row = page.getByRole("listitem", {
+      name: fixtures.exercises.superHorizontalBenchPress.name,
+      exact: true,
+    });
+
+    await page.goto(`/workouts/${fixtures.active.workout.id}`);
+
+    await expect(
+      row.getByRole("heading", { level: 3, name: "Chest horizontal push", exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 3, name: "Shoulder vertical push", exact: true }),
+    ).toBeVisible();
+  });
+
   test("keeps the screen awake during the workout in progress", async ({ page }) => {
     await page.addInitScript(() => {
       const request = navigator.wakeLock.request.bind(navigator.wakeLock);

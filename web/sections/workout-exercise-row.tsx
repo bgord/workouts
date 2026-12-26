@@ -120,6 +120,12 @@ export function WorkoutExerciseRow(props: {
         </button>
 
         <div data-basis="0" data-grow="1" data-minw="0" data-stack="y" {...ui.Gap.inline}>
+          {props.exercise.movementName && (
+            <h3 data-color="neutral-400" data-transform="truncate" title={props.exercise.movementName}>
+              {props.exercise.movementName}
+            </h3>
+          )}
+
           {props.exercise.actions.catalogView.available && (
             <ui.ExerciseLink
               id={label}
