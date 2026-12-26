@@ -35,6 +35,7 @@ type AcceptedCommand =
   | PlansCommands.PlanSectionExerciseInstructionRemoveCommandType
   | PlansCommands.PlanSectionExerciseInstructionUpdateCommandType
   | PlansCommands.PlanSectionExerciseInstructionMoveCommandType
+  | PlansCommands.PlanSectionMovementMoveCommandType
   | PlansCommands.PlanSectionMovementRenameCommandType
   | PlansCommands.PlanSectionMovementAddCommandType
   | bg.Preferences.Commands.SetUserLanguageCommandType
