@@ -33,7 +33,10 @@ describe("WorkoutGetView", () => {
             ...mocks.workoutExercise,
             target: mocks.exerciseTarget,
             exerciseDescription: mocks.workoutExerciseDescription,
-            movementName: mocks.workoutMovementName,
+            movement: {
+              name: mocks.workoutMovementName,
+              placement: Workouts.VO.MovementPlacementOptions.first,
+            },
             exerciseImageEtag: mocks.exerciseImageEtag,
             loggedSets: [
               {

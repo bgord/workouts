@@ -1,6 +1,7 @@
 import * as bg from "@bgord/ui";
 import { useId } from "react";
 import type { WorkoutExercise } from "../../modules/workouts/queries/get-workout";
+import { MovementPlacementOptions } from "../../modules/workouts/value-objects/movement-placement-options";
 import { WorkoutStatusEnum } from "../../modules/workouts/value-objects/workout-status";
 import * as ui from "../components";
 import { useLogPanel } from "../hooks/use-log-panel";
@@ -18,7 +19,6 @@ import { WorkoutSetLog } from "./workout-set-log";
 
 export function WorkoutExerciseRow(props: {
   exercise: WorkoutExercise;
-  previous: WorkoutExercise | undefined;
   index: number;
   last: boolean;
   reordering: boolean;
@@ -45,8 +45,8 @@ export function WorkoutExerciseRow(props: {
   const isSkipped = isCompleted && !hasLoggedSets;
 
   const target = !(isSkipped || isDraft) ? hasTarget : undefined;
-  const { movementName } = props.exercise;
-  const isSameMovement = movementName !== null && movementName === props.previous?.movementName;
+  const { movement } = props.exercise;
+  const followsMovement = movement?.placement === MovementPlacementOptions.following;
 
   const isExpandable = !props.reordering && (hasLoggedSets || props.exercise.actions.setLog.available);
   const isInLogPanel = active?.id === props.exercise.id;
@@ -57,9 +57,9 @@ export function WorkoutExerciseRow(props: {
       data-stack="y"
       first={props.index === 0}
       last={props.last}
-      tone={isSameMovement ? "none" : "soft"}
+      tone={followsMovement ? "none" : "soft"}
       {...ui.Spacing.row}
-      {...(isSameMovement && { "data-pt": "0" })}
+      {...(followsMovement && { "data-pt": "0" })}
     >
       <div data-stack="x" {...ui.Gap.related}>
         <WorkoutExerciseMove
@@ -126,9 +126,9 @@ export function WorkoutExerciseRow(props: {
         </button>
 
         <div data-basis="0" data-grow="1" data-minw="0" data-stack="y" {...ui.Gap.inline}>
-          {movementName && !isSameMovement && (
-            <h3 data-color="neutral-400" data-transform="truncate" title={movementName}>
-              {movementName}
+          {movement?.placement === MovementPlacementOptions.first && (
+            <h3 data-color="neutral-400" data-transform="truncate" title={movement.name}>
+              {movement.name}
             </h3>
           )}
 

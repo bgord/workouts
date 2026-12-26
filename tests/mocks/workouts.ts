@@ -436,7 +436,7 @@ export const workoutWithExerciseActions: Workouts.Queries.WorkoutGetResponse["da
     target: exerciseTarget,
     exerciseImageEtag,
     exerciseDescription: workoutExerciseDescription,
-    movementName: null,
+    movement: null,
     loggedSets: exercise.loggedSets.map((set) => ({
       ...set,
       rir: null,

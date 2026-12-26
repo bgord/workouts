@@ -6,6 +6,7 @@ import { ExercisePrescriptionMissed } from "./exercise-prescription-missed";
 import { ExerciseTargetDiffCalculator } from "./exercise-target-diff-calculator";
 import { ProgressionMethodStrategyFactory } from "./progression-method-factory.strategy";
 import { RirBelowTarget } from "./rir-below-target";
+import { WorkoutExerciseMovement } from "./workout-exercise-movement";
 import { WorkoutGetActions } from "./workout-get-actions";
 import { WorkoutGetExerciseActions } from "./workout-get-exercise-actions";
 import { WorkoutGetLoggedSetActions } from "./workout-get-logged-set-actions";
@@ -34,51 +35,54 @@ export class WorkoutGetView {
 
     const data = {
       ...workout,
-      exercises: workout.exercises.map(({ exercise: catalogExercise, previous, recent, ...exercise }) => ({
-        ...exercise,
-        exerciseImageEtag: catalogExercise?.imageEtag ?? null,
-        loggedSets: exercise.loggedSets.map((loggedSet) => ({
-          ...loggedSet,
-          rirBelowTarget: new RirBelowTarget({
-            target: exercise.prescription.rir,
-            rir: loggedSet.rir,
-          }).calculate(),
-          actions: new WorkoutGetLoggedSetActions({
+      exercises: workout.exercises.map(
+        ({ exercise: catalogExercise, previous, recent, movementName: _, ...exercise }, index) => ({
+          ...exercise,
+          movement: new WorkoutExerciseMovement({ exercises: workout.exercises, index }).calculate(),
+          exerciseImageEtag: catalogExercise?.imageEtag ?? null,
+          loggedSets: exercise.loggedSets.map((loggedSet) => ({
+            ...loggedSet,
+            rirBelowTarget: new RirBelowTarget({
+              target: exercise.prescription.rir,
+              rir: loggedSet.rir,
+            }).calculate(),
+            actions: new WorkoutGetLoggedSetActions({
+              status: workout.status,
+              loggedSetCount: tools.Int.nonNegative(
+                workout.exercises.flatMap((exercise) => exercise.loggedSets).length,
+              ),
+            }).calculate(),
+          })),
+          previousPerformance: previous && {
+            scheduledFor: previous.scheduledFor,
+            sets: previous.sets,
+            diff: exercise.target && new ExerciseTargetDiffCalculator(exercise.target, previous).calculate(),
+          },
+          recentPerformances: recent.map((performance) => ({
+            workoutId: performance.workoutId,
+            scheduledFor: performance.scheduledFor,
+            sets: performance.sets,
+            missed: new ExercisePrescriptionMissed({
+              prescription: performance.prescription,
+              performance,
+            }).calculate(),
+          })),
+          targetProgression:
+            previous &&
+            ProgressionMethodStrategyFactory.for(
+              exercise.prescription,
+              catalogExercise?.loadStep ?? Exercises.VO.ExerciseLoadStepOptions.none,
+              previous,
+              { scheduledFor: workout.scheduledFor, performances: recent },
+            ).calculate(),
+          actions: new WorkoutGetExerciseActions({
             status: workout.status,
-            loggedSetCount: tools.Int.nonNegative(
-              workout.exercises.flatMap((exercise) => exercise.loggedSets).length,
-            ),
+            exercises: workout.exercises,
+            exercise,
+            catalogExerciseExists: catalogExercise !== null,
           }).calculate(),
-        })),
-        previousPerformance: previous && {
-          scheduledFor: previous.scheduledFor,
-          sets: previous.sets,
-          diff: exercise.target && new ExerciseTargetDiffCalculator(exercise.target, previous).calculate(),
-        },
-        recentPerformances: recent.map((performance) => ({
-          workoutId: performance.workoutId,
-          scheduledFor: performance.scheduledFor,
-          sets: performance.sets,
-          missed: new ExercisePrescriptionMissed({
-            prescription: performance.prescription,
-            performance,
-          }).calculate(),
-        })),
-        targetProgression:
-          previous &&
-          ProgressionMethodStrategyFactory.for(
-            exercise.prescription,
-            catalogExercise?.loadStep ?? Exercises.VO.ExerciseLoadStepOptions.none,
-            previous,
-            { scheduledFor: workout.scheduledFor, performances: recent },
-          ).calculate(),
-        actions: new WorkoutGetExerciseActions({
-          status: workout.status,
-          exercises: workout.exercises,
-          exercise,
-          catalogExerciseExists: catalogExercise !== null,
-        }).calculate(),
-      })),
+        }),
+      ),
     };
 
     return {

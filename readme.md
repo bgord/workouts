@@ -681,6 +681,7 @@ modules/
     │   ├── progression-signal-stall.strategy.ts
     │   ├── progression-signal.strategy.ts
     │   ├── rir-below-target.ts
+    │   ├── workout-exercise-movement.ts
     │   ├── workout-export-file-csv.ts
     │   ├── workout-get-actions.ts
     │   ├── workout-get-exercise-actions.ts
@@ -699,6 +700,7 @@ modules/
         ├── load.ts
         ├── logged-set-id.ts
         ├── logged-set.ts
+        ├── movement-placement-options.ts
         ├── progression-signal-options.ts
         ├── reps.ts
         ├── rir.ts
