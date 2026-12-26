@@ -32,18 +32,12 @@ export function PlanSectionMovementItem(props: {
           {...movement.actions}
         />
 
-        <div data-grow="1" data-minw="0" data-stack="y" {...ui.Gap.inline}>
+        <div data-grow="1" data-minw="0">
           <PlanSectionMovementRename
             movement={movement}
             url={`${url}/rename`}
             {...planSectionMovementRename}
           />
-
-          {planSectionMovementRename.off && movement.exerciseInstructions.length > 1 && (
-            <small>
-              {t("plan.section.movement.choice", { count: movement.exerciseInstructions.length })}
-            </small>
-          )}
         </div>
 
         {planSectionMovementRename.off && (
@@ -51,19 +45,21 @@ export function PlanSectionMovementItem(props: {
         )}
       </div>
 
-      <ul aria-label={t("plan.section.movement.exercises", { name: movement.name })} data-stack="y">
-        {movement.exerciseInstructions.map((exerciseInstruction, position) => (
-          <PlanSectionExerciseInstructionRow
-            exerciseInstruction={exerciseInstruction}
-            key={exerciseInstruction.id}
-            movement={movement}
-            position={position}
-            section={props.section}
-          />
-        ))}
-      </ul>
+      <div data-md-pl="3" data-pl="6" data-stack="y">
+        <ul aria-label={t("plan.section.movement.exercises", { name: movement.name })} data-stack="y">
+          {movement.exerciseInstructions.map((exerciseInstruction, position) => (
+            <PlanSectionExerciseInstructionRow
+              exerciseInstruction={exerciseInstruction}
+              key={exerciseInstruction.id}
+              movement={movement}
+              position={position}
+              section={props.section}
+            />
+          ))}
+        </ul>
 
-      <PlanSectionMovementExerciseInstructionAdd movement={movement} url={`${url}/exercise-instruction`} />
+        <PlanSectionMovementExerciseInstructionAdd movement={movement} url={`${url}/exercise-instruction`} />
+      </div>
     </ui.HairlineRow>
   );
 }

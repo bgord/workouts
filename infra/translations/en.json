@@ -380,7 +380,6 @@
   "plan.section.movement.name.label": "Movement name",
   "plan.section.movement.name.placeholder": "Chest horizontal push",
   "plan.section.movement.rename.error": "Could not rename the movement",
-  "plan.section.movement.choice": "Pick 1 of {{count}}",
   "plan.section.movement.exercises": "Variants of {{name}}",
   "plan.section.movement.exercise.add.cta": "Add variant",
   "plan.section.movement.exercise.add.label": "Add variant to {{name}}",

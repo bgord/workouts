@@ -557,7 +557,6 @@ test.describe("Plans - drafter", () => {
     await dialog.getByRole("button", { name: "Add variant" }).click();
 
     await expect(variants.getByRole("listitem")).toHaveCount(2);
-    await expect(page.getByText("Pick 1 of 2", { exact: true })).toBeVisible();
 
     await page.reload();
 

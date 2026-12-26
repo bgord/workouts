@@ -380,7 +380,6 @@
   "plan.section.movement.name.label": "Nazwa ruchu",
   "plan.section.movement.name.placeholder": "Wyciskanie w poziomie",
   "plan.section.movement.rename.error": "Nie udało się zmienić nazwy ruchu",
-  "plan.section.movement.choice": "Wybierz 1 z {{count}}",
   "plan.section.movement.exercises": "Warianty: {{name}}",
   "plan.section.movement.exercise.add.cta": "Dodaj wariant",
   "plan.section.movement.exercise.add.label": "Dodaj wariant: {{name}}",

@@ -445,7 +445,6 @@ test.describe("Plan - builder", () => {
     await page.goto(`/plans/${fixtures.builder.plan.id}`);
     await page.getByRole("button", { name: "Details: Push", exact: true }).click();
 
-    await expect(page.getByText("Pick 1 of 2", { exact: true })).toHaveCount(1);
     await expect(variants.getByRole("listitem")).toHaveCount(2);
     await expect(variants.getByText("A", { exact: true })).toBeVisible();
     await expect(variants.getByText("B", { exact: true })).toBeVisible();
@@ -469,7 +468,6 @@ test.describe("Plan - builder", () => {
     await expect(movement.getByRole("link", { name: exercise, exact: true })).toBeVisible();
     await expect(movement.getByRole("button", { name: `Remove ${exercise}`, exact: true })).toBeHidden();
     await expect(movement.getByRole("button", { name: `Move ${exercise} up` })).toBeHidden();
-    await expect(movement.getByText("Pick 1 of", { exact: false })).toBeHidden();
   });
 
   test("blocks moving the first movement up and the last one down", async ({ page }) => {
