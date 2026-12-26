@@ -333,6 +333,7 @@
   "plan.history.PLAN_SECTION_EXERCISE_INSTRUCTION_EXERCISE_CHANGED_EVENT": "Zamieniono na {{exerciseName}} w {{sectionName}}",
   "plan.history.PLAN_SECTION_EXERCISE_INSTRUCTION_MOVED_EVENT": "Przesunięto {{exerciseName}} w {{sectionName}} na pozycję {{position}}",
   "plan.history.PLAN_SECTION_EXERCISE_INSTRUCTION_REMOVED_EVENT": "Usunięto {{exerciseName}} z {{sectionName}}",
+  "plan.history.PLAN_SECTION_MOVEMENT_ADDED_EVENT": "Dodano ruch {{movementName}} do {{sectionName}}",
   "plan.list.active.header": "Aktywny",
   "plan.list.archived.header": "Zarchiwizowane",
   "plan.list.empty.hint": "Utwórz plan, aby zaplanować treningi",

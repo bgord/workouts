@@ -25,7 +25,8 @@ export type PlanEventType =
   | Events.PlanSectionExerciseInstructionRemovedEventType
   | Events.PlanSectionExerciseInstructionUpdatedEventType
   | Events.PlanSectionExerciseInstructionExerciseChangedEventType
-  | Events.PlanSectionExerciseInstructionMovedEventType;
+  | Events.PlanSectionExerciseInstructionMovedEventType
+  | Events.PlanSectionMovementAddedEventType;
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -56,6 +57,7 @@ export class Plan {
     [Events.PLAN_SECTION_EXERCISE_INSTRUCTION_EXERCISE_CHANGED_EVENT]:
       Events.PlanSectionExerciseInstructionExerciseChangedEvent,
     [Events.PLAN_SECTION_EXERCISE_INSTRUCTION_MOVED_EVENT]: Events.PlanSectionExerciseInstructionMovedEvent,
+    [Events.PLAN_SECTION_MOVEMENT_ADDED_EVENT]: Events.PlanSectionMovementAddedEvent,
   });
 
   readonly id: VO.PlanIdType;
@@ -411,6 +413,36 @@ export class Plan {
     this.record(event);
   }
 
+  addSectionMovement(
+    planSectionId: VO.PlanSectionIdType,
+    movementId: VO.MovementIdType,
+    movementName: VO.MovementNameType,
+    exerciseInstruction: VO.ExerciseInstructionType,
+    requesterId: Auth.VO.UserIdType,
+  ) {
+    Invariants.PlanIsEditable.enforce({ status: this.status });
+    Invariants.PlanBelongsToUser.enforce({ userId: this.userId, requesterId });
+    this.section(planSectionId).guardMovementAdd(movementName, exerciseInstruction);
+
+    const movementAdded = bg.event(
+      Events.PlanSectionMovementAddedEvent,
+      Plan.getStream(this.id),
+      { planId: this.id, planSectionId, movementId, movementName, requesterId },
+      this.deps,
+    );
+
+    this.record(movementAdded);
+
+    const exerciseInstructionAdded = bg.event(
+      Events.PlanSectionExerciseInstructionAddedEvent,
+      Plan.getStream(this.id),
+      { planId: this.id, planSectionId, movementId, exerciseInstruction, requesterId },
+      this.deps,
+    );
+
+    this.record(exerciseInstructionAdded);
+  }
+
   pullEvents(): ReadonlyArray<PlanEventType> {
     const events = [...this.pending];
 
@@ -544,6 +576,13 @@ export class Plan {
         this.sections
           .find((section) => section.id === event.payload.planSectionId)
           ?.moveMovementOf(event.payload.exerciseInstructionId, event.payload.position);
+        break;
+      }
+
+      case Events.PLAN_SECTION_MOVEMENT_ADDED_EVENT: {
+        this.sections
+          .find((section) => section.id === event.payload.planSectionId)
+          ?.addMovement(event.payload.movementId, event.payload.movementName);
         break;
       }
     }

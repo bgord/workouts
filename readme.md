@@ -424,10 +424,12 @@ modules/
 │   │   ├── PLAN_SECTION_EXERCISE_INSTRUCTION_MOVED_EVENT.ts
 │   │   ├── PLAN_SECTION_EXERCISE_INSTRUCTION_REMOVED_EVENT.ts
 │   │   ├── PLAN_SECTION_EXERCISE_INSTRUCTION_UPDATED_EVENT.ts
+│   │   ├── PLAN_SECTION_MOVEMENT_ADDED_EVENT.ts
 │   │   ├── PLAN_SECTION_REMOVED_EVENT.ts
 │   │   ├── PLAN_SECTION_RENAMED_EVENT.ts
 │   │   └── PLAN_SECTION_WARMUP_SET_EVENT.ts
 │   ├── invariants
+│   │   ├── movement-name-is-unique-for-plan-section.ts
 │   │   ├── plan-belongs-to-user.ts
 │   │   ├── plan-description-has-changed.ts
 │   │   ├── plan-exists.ts
@@ -453,6 +455,7 @@ modules/
 │   │   ├── plan-section-exercise-instruction-rir-is-applicable-for-reps.ts
 │   │   ├── plan-section-exists.ts
 │   │   ├── plan-section-limit-for-plan.ts
+│   │   ├── plan-section-movement-limit.ts
 │   │   ├── plan-section-name-has-changed.ts
 │   │   ├── plan-section-name-is-unique-for-plan.ts
 │   │   └── plan-section-warmup-has-changed.ts
@@ -499,6 +502,7 @@ modules/
 │       ├── plan-section-exercise-instruction-limit.ts
 │       ├── plan-section-id.ts
 │       ├── plan-section-limit-for-plan.ts
+│       ├── plan-section-movement-limit.ts
 │       ├── plan-section-name.ts
 │       ├── plan-section-name.validation.ts
 │       ├── plan-section-warmup.ts

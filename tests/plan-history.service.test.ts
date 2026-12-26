@@ -499,6 +499,25 @@ describe("PlanHistory", () => {
     });
   });
 
+  test("calculate - movement added", () => {
+    const history = new Plans.Services.PlanHistory({
+      events: [...mocks.planWithSectionHistory, mocks.GenericPlanSectionMovementAddedEvent],
+      exercises: mocks.planHistoryExercises,
+    });
+
+    expect(history.calculate({ limit: tools.Int.positive(1) })).toEqual({
+      entries: [
+        {
+          name: "PLAN_SECTION_MOVEMENT_ADDED_EVENT",
+          details: { sectionName: mocks.planSectionName, movementName: mocks.movementName },
+          sequence: tools.Int.nonNegative(2),
+          createdAt: mocks.T0.ms,
+        },
+      ],
+      next: tools.Int.nonNegative(2),
+    });
+  });
+
   test("calculate - first page", () => {
     const history = new Plans.Services.PlanHistory({
       events: [mocks.GenericPlanCreatedEvent, mocks.GenericPlanRenamedEvent, mocks.GenericPlanFinalizedEvent],

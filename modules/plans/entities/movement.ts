@@ -2,10 +2,12 @@ import type * as Exercises from "+exercises";
 import type * as VO from "+plans/value-objects";
 
 export class Movement implements VO.Movement {
-  name?: VO.MovementNameType;
   exerciseInstructions: Array<VO.ExerciseInstructionType> = [];
 
-  constructor(readonly id: VO.MovementIdType) {}
+  constructor(
+    readonly id: VO.MovementIdType,
+    public name?: VO.MovementNameType,
+  ) {}
 
   addInstruction(exerciseInstruction: VO.ExerciseInstructionType) {
     this.exerciseInstructions = [...this.exerciseInstructions, exerciseInstruction];

@@ -29,10 +29,15 @@ export class PlanSection implements VO.PlanSection {
     Invariants.PlanSectionCooldownHasChanged.enforce({ current: this.cooldown, incoming: cooldown });
   }
 
+  guardMovementAdd(movementName: VO.MovementNameType, exerciseInstruction: VO.ExerciseInstructionType) {
+    Invariants.PlanSectionMovementLimit.enforce({ movements: this.movements });
+    Invariants.MovementNameIsUniqueForPlanSection.enforce({ movementName, movements: this.movements });
+    this.guardPrescription(exerciseInstruction);
+  }
+
   guardInstructionAdd(exerciseInstruction: VO.ExerciseInstructionType) {
     Invariants.PlanSectionExerciseInstructionLimit.enforce({ planSection: this });
-    Invariants.PlanSectionExerciseInstructionProgressionIsApplicableForReps.enforce(exerciseInstruction);
-    Invariants.PlanSectionExerciseInstructionRirIsApplicableForReps.enforce(exerciseInstruction);
+    this.guardPrescription(exerciseInstruction);
   }
 
   guardInstructionExists(exerciseInstructionId: VO.ExerciseInstructionIdType) {
@@ -46,8 +51,7 @@ export class PlanSection implements VO.PlanSection {
     if (!this.instructionExerciseChanged(exerciseInstruction)) {
       Invariants.PlanSectionExerciseInstructionHasChanged.enforce({ current, incoming: exerciseInstruction });
     }
-    Invariants.PlanSectionExerciseInstructionProgressionIsApplicableForReps.enforce(exerciseInstruction);
-    Invariants.PlanSectionExerciseInstructionRirIsApplicableForReps.enforce(exerciseInstruction);
+    this.guardPrescription(exerciseInstruction);
   }
 
   guardInstructionMove(
@@ -75,15 +79,14 @@ export class PlanSection implements VO.PlanSection {
     this.cooldown = cooldown;
   }
 
+  addMovement(movementId: VO.MovementIdType, movementName?: VO.MovementNameType) {
+    this.movements = [...this.movements, new Movement(movementId, movementName)];
+  }
+
   addInstruction(movementId: VO.MovementIdType, exerciseInstruction: VO.ExerciseInstructionType) {
-    const movement = this.movements.find((movement) => movement.id === movementId);
+    if (!this.movement(movementId)) this.addMovement(movementId);
 
-    if (movement) return movement.addInstruction(exerciseInstruction);
-
-    const opened = new Movement(movementId);
-    opened.addInstruction(exerciseInstruction);
-
-    this.movements = [...this.movements, opened];
+    this.movement(movementId)?.addInstruction(exerciseInstruction);
   }
 
   removeInstruction(exerciseInstructionId: VO.ExerciseInstructionIdType) {
@@ -123,6 +126,15 @@ export class PlanSection implements VO.PlanSection {
       current: this.guardInstructionExists(exerciseInstruction.id),
       incoming: exerciseInstruction,
     });
+  }
+
+  private guardPrescription(exerciseInstruction: VO.ExerciseInstructionType) {
+    Invariants.PlanSectionExerciseInstructionProgressionIsApplicableForReps.enforce(exerciseInstruction);
+    Invariants.PlanSectionExerciseInstructionRirIsApplicableForReps.enforce(exerciseInstruction);
+  }
+
+  private movement(movementId: VO.MovementIdType) {
+    return this.movements.find((movement) => movement.id === movementId);
   }
 
   private movementOf(exerciseInstructionId: VO.ExerciseInstructionIdType) {
