@@ -5,7 +5,7 @@ import { createAccount } from "../account";
 import { now, withClock } from "../clock";
 import * as fixtures from "../fixtures";
 import { draftPlan, enablePlanEditing, finalizePlan } from "../plans";
-import { createWorkout, startWorkout, targetWorkout } from "../workouts";
+import { createWorkout, fillWorkout, startWorkout, targetWorkout } from "../workouts";
 
 export async function seedHoarder(di: BootstrapType) {
   const userId = await createAccount(di, fixtures.hoarder.email);
@@ -24,6 +24,7 @@ export async function seedHoarder(di: BootstrapType) {
       scheduledFor: tools.Day.fromTimestamp(now).toIsoId(),
     });
 
+    await fillWorkout(di, userId, activeWorkoutId);
     await targetWorkout(di, userId, activeWorkoutId, new Map());
 
     clock.advanceBy(tools.Duration.Minutes(5));
