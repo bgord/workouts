@@ -74,7 +74,7 @@ export class PlanGetView {
       categories,
       instructions: plan.sections.flatMap((section) =>
         section.movements
-          .flatMap((movement) => movement.exerciseInstructions)
+          .flatMap((movement) => movement.exerciseInstructions.slice(0, 1))
           .map((exerciseInstruction) => ({
             sets: exerciseInstruction.sets,
             categories: exerciseInstruction.exercise.categoryAssignments.map((assignment) => ({
