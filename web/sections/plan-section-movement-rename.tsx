@@ -37,37 +37,31 @@ export function PlanSectionMovementRename(
 
   if (!props.movement.actions.rename.available) {
     return (
-      <span
-        data-color="neutral-100"
-        data-disp="block"
-        data-fw="medium"
-        data-transform="truncate"
-        title={props.movement.name}
-      >
+      <h3 data-color="neutral-400" data-transform="truncate" title={props.movement.name}>
         {props.movement.name}
-      </span>
+      </h3>
     );
   }
 
   if (toggle.off) {
     return (
-      <button
-        aria-label={t("plan.section.rename.cta", { name: props.movement.name })}
-        data-color="neutral-100"
-        data-cursor="pointer"
-        data-disp="block"
-        data-focus-ring-offset="inset"
-        data-fw="medium"
-        data-maxw="100%"
-        data-transform="truncate"
-        disabled={!props.movement.actions.rename.enabled}
-        onClick={toggle.enable}
-        title={t("plan.section.rename.cta", { name: props.movement.name })}
-        type="button"
-        {...toggle.props.controller}
-      >
-        {props.movement.name}
-      </button>
+      <h3 aria-label={props.movement.name} data-color="neutral-400">
+        <button
+          aria-label={t("plan.section.rename.cta", { name: props.movement.name })}
+          data-cursor="pointer"
+          data-disp="block"
+          data-focus-ring-offset="inset"
+          data-maxw="100%"
+          data-transform="truncate"
+          disabled={!props.movement.actions.rename.enabled}
+          onClick={toggle.enable}
+          title={t("plan.section.rename.cta", { name: props.movement.name })}
+          type="button"
+          {...toggle.props.controller}
+        >
+          {props.movement.name}
+        </button>
+      </h3>
     );
   }
 
