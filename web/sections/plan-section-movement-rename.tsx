@@ -4,7 +4,6 @@ import { Form } from "../../app/services/plan-section-movement-form";
 import type { PlanMovement } from "../../modules/plans/queries/get-plan";
 import * as ui from "../components";
 import { planRoute } from "../router";
-import { Refusal } from "../services/refusal";
 
 export function PlanSectionMovementRename(
   props: { movement: PlanMovement; url: string } & bg.UseToggleReturnType,
@@ -21,14 +20,12 @@ export function PlanSectionMovementRename(
 
   const mutation = bg.useMutation({
     perform: () =>
-      Refusal.guard(
-        fetch(props.url, {
-          method: "POST",
-          credentials: "include",
-          headers: bg.WeakETag.fromRevision(plan.data.revision),
-          body: JSON.stringify({ movementName: movementName.value }),
-        }),
-      ),
+      fetch(props.url, {
+        method: "POST",
+        credentials: "include",
+        headers: bg.WeakETag.fromRevision(plan.data.revision),
+        body: JSON.stringify({ movementName: movementName.value }),
+      }),
     onSuccess: async () => {
       toggle.disable();
       await router.invalidate({ filter: (match) => match.routeId === planRoute.id, sync: true });
@@ -94,7 +91,7 @@ export function PlanSectionMovementRename(
 
       {mutation.isError && (
         <output aria-live="assertive" data-tone="danger">
-          {t(Refusal.explain(mutation.error, "plan.section.movement.rename.error"))}
+          {t("plan.section.movement.rename.error")}
         </output>
       )}
     </form>

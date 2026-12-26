@@ -538,9 +538,7 @@ test.describe("Plan - builder", () => {
     await page.getByRole("textbox", { name: "Movement name" }).fill("chest HORIZONTAL push");
     await dialog.getByRole("button", { name: "Add movement" }).click();
 
-    await expect(
-      dialog.getByText("This section already has a movement with this name", { exact: true }),
-    ).toBeVisible();
+    await expect(dialog.getByText("Could not add the movement", { exact: true })).toBeVisible();
   });
 
   test("rejects renaming a movement to a taken name", async ({ page }) => {
@@ -553,9 +551,7 @@ test.describe("Plan - builder", () => {
     await page.getByRole("textbox", { name: "Movement name" }).fill("Chest horizontal push");
     await page.getByRole("button", { name: "Save", exact: true }).click();
 
-    await expect(
-      page.getByText("This section already has a movement with this name", { exact: true }),
-    ).toBeVisible();
+    await expect(page.getByText("Could not rename the movement", { exact: true })).toBeVisible();
 
     await page.getByRole("button", { name: "Cancel", exact: true }).click();
 
@@ -574,7 +570,7 @@ test.describe("Plan - builder", () => {
     await page.getByRole("radio", { name: fixtures.exercises.superHorizontalBenchPress.name }).click();
     await dialog.getByRole("button", { name: "Add variant" }).click();
 
-    await expect(dialog.getByText("This movement already has this exercise", { exact: true })).toBeVisible();
+    await expect(dialog.getByText("Could not add the variant", { exact: true })).toBeVisible();
   });
 
   test("shows the error when renaming a movement fails", async ({ page }) => {

@@ -5,7 +5,6 @@ import * as ui from "../components";
 import { useExerciseInstructionForm } from "../hooks/use-exercise-instruction-form";
 import { Plus } from "../icons";
 import { planRoute } from "../router";
-import { Refusal } from "../services/refusal";
 import { ExerciseInstructionFields } from "./exercise-instruction-fields";
 import { ExerciseInstructionPick } from "./exercise-instruction-pick";
 
@@ -23,14 +22,12 @@ export function PlanSectionMovementExerciseInstructionAdd(props: { movement: Pla
 
   const mutation = bg.useMutation({
     perform: () =>
-      Refusal.guard(
-        fetch(props.url, {
-          method: "POST",
-          credentials: "include",
-          headers: bg.WeakETag.fromRevision(plan.data.revision),
-          body: JSON.stringify(form.payload()),
-        }),
-      ),
+      fetch(props.url, {
+        method: "POST",
+        credentials: "include",
+        headers: bg.WeakETag.fromRevision(plan.data.revision),
+        body: JSON.stringify(form.payload()),
+      }),
     onSuccess: async (_, context) => {
       planSectionMovementExerciseInstructionAdd.disable();
       await router.invalidate({ filter: (match) => match.routeId === planRoute.id, sync: true });
@@ -97,9 +94,7 @@ export function PlanSectionMovementExerciseInstructionAdd(props: { movement: Pla
             <ExerciseInstructionFields form={form} loading={mutation.isLoading} />
 
             {mutation.isError && (
-              <ui.DialogError>
-                {t(Refusal.explain(mutation.error, "plan.section.movement.exercise.add.error"))}
-              </ui.DialogError>
+              <ui.DialogError>{t("plan.section.movement.exercise.add.error")}</ui.DialogError>
             )}
 
             <ui.DialogFooter

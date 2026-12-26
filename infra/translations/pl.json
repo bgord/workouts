@@ -384,8 +384,6 @@
   "plan.section.movement.exercise.add.cta": "Dodaj wariant",
   "plan.section.movement.exercise.add.label": "Dodaj wariant: {{name}}",
   "plan.section.movement.exercise.add.error": "Nie udało się dodać wariantu",
-  "movement.name.is.unique.for.plan.section": "Ta sekcja ma już ruch o tej nazwie",
-  "movement.exercise.is.unique": "Ten ruch ma już to ćwiczenie",
   "plan.section.movement.limit": "Usuń ruch, aby dodać nowy",
   "movement.exercise.instruction.limit": "Usuń wariant, aby dodać nowy",
   "plan.section.movement.position.has.changed": "To już pierwszy ruch",

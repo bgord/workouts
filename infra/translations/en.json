@@ -384,8 +384,6 @@
   "plan.section.movement.exercise.add.cta": "Add variant",
   "plan.section.movement.exercise.add.label": "Add variant to {{name}}",
   "plan.section.movement.exercise.add.error": "Could not add the variant",
-  "movement.name.is.unique.for.plan.section": "This section already has a movement with this name",
-  "movement.exercise.is.unique": "This movement already has this exercise",
   "plan.section.movement.limit": "Remove a movement to add a new one",
   "movement.exercise.instruction.limit": "Remove a variant to add a new one",
   "plan.section.movement.position.has.changed": "Already the first movement",
