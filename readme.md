@@ -385,6 +385,7 @@ modules/
 │   │   ├── handlePlanSectionExerciseInstructionRemoveCommand.ts
 │   │   ├── handlePlanSectionExerciseInstructionUpdateCommand.ts
 │   │   ├── handlePlanSectionMovementAddCommand.ts
+│   │   ├── handlePlanSectionMovementExerciseInstructionAddCommand.ts
 │   │   ├── handlePlanSectionMovementMoveCommand.ts
 │   │   ├── handlePlanSectionMovementRemoveCommand.ts
 │   │   ├── handlePlanSectionMovementRenameCommand.ts
@@ -407,6 +408,7 @@ modules/
 │   │   ├── PLAN_SECTION_EXERCISE_INSTRUCTION_REMOVE_COMMAND.ts
 │   │   ├── PLAN_SECTION_EXERCISE_INSTRUCTION_UPDATE_COMMAND.ts
 │   │   ├── PLAN_SECTION_MOVEMENT_ADD_COMMAND.ts
+│   │   ├── PLAN_SECTION_MOVEMENT_EXERCISE_INSTRUCTION_ADD_COMMAND.ts
 │   │   ├── PLAN_SECTION_MOVEMENT_MOVE_COMMAND.ts
 │   │   ├── PLAN_SECTION_MOVEMENT_REMOVE_COMMAND.ts
 │   │   ├── PLAN_SECTION_MOVEMENT_RENAME_COMMAND.ts
@@ -804,6 +806,7 @@ app/
 │   │   ├── plan-section-exercise-instruction-remove.ts
 │   │   ├── plan-section-exercise-instruction-update.ts
 │   │   ├── plan-section-movement-add.ts
+│   │   ├── plan-section-movement-exercise-instruction-add.ts
 │   │   ├── plan-section-movement-move.ts
 │   │   ├── plan-section-movement-remove.ts
 │   │   ├── plan-section-movement-rename.ts
