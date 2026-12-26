@@ -45,7 +45,7 @@ export function PlanSectionMovementItem(props: {
         )}
       </div>
 
-      <div data-md-pl="3" data-pl="6" data-stack="y">
+      <div data-md-pl="0" data-pl="6" data-stack="y">
         <ul aria-label={t("plan.section.movement.exercises", { name: movement.name })} data-stack="y">
           {movement.exerciseInstructions.map((exerciseInstruction, position) => (
             <PlanSectionExerciseInstructionRow
