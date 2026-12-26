@@ -28,6 +28,21 @@ export class Movement implements VO.Movement {
     });
   }
 
+  guardInstructionMove(
+    exerciseInstructionId: VO.ExerciseInstructionIdType,
+    position: VO.ExerciseInstructionPositionType,
+  ) {
+    Invariants.PlanSectionExerciseInstructionExists.enforce({
+      exerciseInstruction: this.instruction(exerciseInstructionId),
+    });
+    Invariants.PlanSectionExerciseInstructionPositionInRange.enforce({ planSection: this, position });
+    Invariants.PlanSectionExerciseInstructionPositionHasChanged.enforce({
+      planSection: this,
+      exerciseInstructionId,
+      position,
+    });
+  }
+
   rename(name: VO.MovementNameType) {
     this.name = name;
   }
@@ -67,8 +82,26 @@ export class Movement implements VO.Movement {
     );
   }
 
+  moveInstruction(
+    exerciseInstructionId: VO.ExerciseInstructionIdType,
+    position: VO.ExerciseInstructionPositionType,
+  ) {
+    const moved = this.instruction(exerciseInstructionId);
+    const others = this.exerciseInstructions.filter(
+      (exerciseInstruction) => exerciseInstruction.id !== exerciseInstructionId,
+    );
+
+    if (moved) others.splice(position, 0, moved);
+
+    this.exerciseInstructions = others;
+  }
+
   hasInstruction(exerciseInstructionId: VO.ExerciseInstructionIdType) {
-    return this.exerciseInstructions.some(
+    return this.instruction(exerciseInstructionId) !== undefined;
+  }
+
+  private instruction(exerciseInstructionId: VO.ExerciseInstructionIdType) {
+    return this.exerciseInstructions.find(
       (exerciseInstruction) => exerciseInstruction.id === exerciseInstructionId,
     );
   }
