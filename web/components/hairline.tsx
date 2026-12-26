@@ -1,11 +1,11 @@
 const tones = { soft: "alpha-soft", subtle: "alpha-subtle" } as const;
 
-type HairlineProps = { tone?: keyof typeof tones; first?: boolean; last?: boolean };
+type HairlineProps = { tone?: keyof typeof tones | "none"; first?: boolean; last?: boolean };
 
 function hairline(props: HairlineProps) {
   const { tone = "soft", first } = props;
 
-  if (first) return {};
+  if (first || tone === "none") return {};
 
   return { "data-bct": tones[tone], "data-bst": "solid", "data-bwt": "hairline" } as const;
 }

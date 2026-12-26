@@ -1077,6 +1077,23 @@ export const hoarder = {
   },
 };
 
+export const chooser = {
+  email: "chooser@example.com",
+  scheduledWorkout: { id: "55128312-199b-4f7a-89ac-4ca5da4286cd" },
+  plan: {
+    id: "9871078a-5127-400f-9b5e-0c5d9149855e",
+    name: "Choices",
+    description: "Pick the press that is free.",
+    sections: {
+      push: {
+        id: "06ae1f79-ce0d-40e8-a26c-688fcac71902",
+        name: "Push",
+        movements: [horizontalPush, ...ppl.sections.push.movements.slice(1, 3)],
+      },
+    },
+  },
+};
+
 export const pocket = {
   email: "pocket@example.com",
   scheduledWorkout: { id: "7dd0a8b7-aea6-4811-9cb3-18be098c6189" },

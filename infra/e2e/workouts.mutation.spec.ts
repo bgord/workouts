@@ -1192,3 +1192,59 @@ test.describe("Workouts - hanger", () => {
     expect(copied).toContain(`| ${fixtures.exercises.hangingLegRaise.name} | 1 | 12 | — | both | 3+ |`);
   });
 });
+
+test.describe("Workouts - chooser", () => {
+  test.use({ storageState: ".auth/chooser.json" });
+  test.describe.configure({ mode: "serial" });
+
+  test("names the movement once for its variants", async ({ page }) => {
+    const heading = page.getByRole("heading", { level: 3, name: "Chest horizontal push", exact: true });
+    const first = page.getByRole("listitem", {
+      name: fixtures.exercises.superHorizontalBenchPress.name,
+      exact: true,
+    });
+
+    await page.goto(`/workouts/${fixtures.chooser.scheduledWorkout.id}`);
+
+    await expect(page.getByRole("list", { name: "Exercises" }).getByRole("link")).toHaveCount(4);
+    await expect(heading).toHaveCount(1);
+    await expect(first.getByRole("heading", { level: 3 })).toHaveText("Chest horizontal push");
+    await expect(
+      page.getByRole("listitem", { name: fixtures.exercises.independentChestPress.name, exact: true }),
+    ).toHaveCSS("border-top-width", "0px");
+  });
+
+  test("names the movement again when another exercise splits its variants", async ({ page }) => {
+    const heading = page.getByRole("heading", { level: 3, name: "Chest horizontal push", exact: true });
+    const exercise = fixtures.exercises.overheadPressSeatedDumbbells.name;
+
+    await page.goto(`/workouts/${fixtures.chooser.scheduledWorkout.id}`);
+
+    await page.getByRole("button", { name: `Move ${exercise} up` }).click();
+
+    await expect(heading).toHaveCount(2);
+
+    await page.getByRole("button", { name: `Move ${exercise} down` }).click();
+
+    await expect(heading).toHaveCount(1);
+  });
+
+  test("keeps the movement name on the chosen variant", async ({ page }) => {
+    const chosen = page.getByRole("listitem", {
+      name: fixtures.exercises.independentChestPress.name,
+      exact: true,
+    });
+
+    await page.goto(`/workouts/${fixtures.chooser.scheduledWorkout.id}`);
+
+    await page
+      .getByRole("button", { name: `Remove ${fixtures.exercises.superHorizontalBenchPress.name}` })
+      .click();
+
+    await expect(chosen.getByRole("heading", { level: 3 })).toHaveText("Chest horizontal push");
+
+    await page.reload();
+
+    await expect(chosen.getByRole("heading", { level: 3 })).toHaveText("Chest horizontal push");
+  });
+});

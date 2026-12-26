@@ -18,6 +18,7 @@ import { WorkoutSetLog } from "./workout-set-log";
 
 export function WorkoutExerciseRow(props: {
   exercise: WorkoutExercise;
+  previous: WorkoutExercise | undefined;
   index: number;
   last: boolean;
   reordering: boolean;
@@ -44,6 +45,9 @@ export function WorkoutExerciseRow(props: {
   const isSkipped = isCompleted && !hasLoggedSets;
 
   const target = !(isSkipped || isDraft) ? hasTarget : undefined;
+  const { movementName } = props.exercise;
+  const isSameMovement = movementName !== null && movementName === props.previous?.movementName;
+
   const isExpandable = !props.reordering && (hasLoggedSets || props.exercise.actions.setLog.available);
   const isInLogPanel = active?.id === props.exercise.id;
 
@@ -53,7 +57,9 @@ export function WorkoutExerciseRow(props: {
       data-stack="y"
       first={props.index === 0}
       last={props.last}
+      tone={isSameMovement ? "none" : "soft"}
       {...ui.Spacing.row}
+      {...(isSameMovement && { "data-pt": "0" })}
     >
       <div data-stack="x" {...ui.Gap.related}>
         <WorkoutExerciseMove
@@ -120,9 +126,9 @@ export function WorkoutExerciseRow(props: {
         </button>
 
         <div data-basis="0" data-grow="1" data-minw="0" data-stack="y" {...ui.Gap.inline}>
-          {props.exercise.movementName && (
-            <h3 data-color="neutral-400" data-transform="truncate" title={props.exercise.movementName}>
-              {props.exercise.movementName}
+          {movementName && !isSameMovement && (
+            <h3 data-color="neutral-400" data-transform="truncate" title={movementName}>
+              {movementName}
             </h3>
           )}
 

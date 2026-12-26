@@ -19,6 +19,7 @@ const personas = {
   disposable: fixtures.disposable,
   hoarder: fixtures.hoarder,
   pocket: fixtures.pocket,
+  chooser: fixtures.chooser,
   hanger: fixtures.hanger,
   lapsed: fixtures.lapsed,
 };

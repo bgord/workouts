@@ -70,6 +70,7 @@ export function Workout() {
               index={index}
               key={exercise.id}
               last={index === workout.data.exercises.length - 1 && !workout.actions.exerciseAdd.available}
+              previous={workout.data.exercises[index - 1]}
               reordering={workoutReorder.on}
             />
           ))}
