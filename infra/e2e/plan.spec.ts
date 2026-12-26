@@ -31,10 +31,13 @@ test.describe("Plan - builder", () => {
     expect(copied).toContain(fixtures.builder.plan.description);
     expect(copied).toContain(`## ${fixtures.builder.plan.sections.push.name}`);
     expect(copied).toContain(
-      `- ${fixtures.exercises.superHorizontalBenchPress.name}: 4 x 5, double progression`,
-    );
-    expect(copied).toContain(
-      `- ${fixtures.exercises.overheadPressSeatedDumbbells.name}: 3 x 8-10, double progression`,
+      [
+        "- Chest horizontal push",
+        `  - ${fixtures.exercises.superHorizontalBenchPress.name}: 4 x 5, double progression`,
+        `  - ${fixtures.exercises.independentChestPress.name}: 3 x 8-10, double progression`,
+        "- Shoulder vertical push",
+        `  - ${fixtures.exercises.overheadPressSeatedDumbbells.name}: 3 x 8-10, double progression`,
+      ].join("\n"),
     );
     await expect(page.getByRole("menuitem", { name: "Copied" })).toBeHidden();
   });
