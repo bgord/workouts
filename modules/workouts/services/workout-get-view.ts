@@ -14,6 +14,7 @@ import { WorkoutProgress } from "./workout-progress";
 type WorkoutGetViewExercise = Omit<VO.WorkoutExercise, "target" | "loggedSets"> & {
   target: VO.ExerciseTargetType | null;
   exerciseDescription: VO.WorkoutExerciseDescriptionType;
+  movementName: VO.WorkoutMovementNameType | null;
   loggedSets: Array<Omit<VO.LoggedSetType, "rir"> & { rir: VO.RirType | null }>;
   exercise: Pick<Exercises.VO.Exercise, "imageEtag" | "loadStep"> | null;
   previous: Pick<Queries.ExercisePerformance, "scheduledFor" | "sets"> | null;

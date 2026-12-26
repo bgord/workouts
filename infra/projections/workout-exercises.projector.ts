@@ -57,6 +57,7 @@ export class WorkoutExercisesProjector {
       resistance: event.payload.resistance,
       laterality: event.payload.laterality,
       prescription: event.payload.prescription,
+      movementName: event.payload.movementName ?? null,
       position: sql`(SELECT COUNT(*) FROM ${Schema.workoutExercises} WHERE ${Schema.workoutExercises.workoutId} = ${event.payload.workoutId})`,
       userId: event.payload.requesterId,
       createdAt: event.createdAt,

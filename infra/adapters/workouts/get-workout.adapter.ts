@@ -41,6 +41,7 @@ class GetWorkoutQueryDrizzle implements Workouts.Queries.GetWorkout {
               laterality: true,
               prescription: true,
               target: true,
+              movementName: true,
             },
             orderBy: asc(Schema.workoutExercises.position),
             with: {

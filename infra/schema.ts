@@ -65,6 +65,7 @@ import type { WorkoutExerciseNameType } from "../modules/workouts/value-objects/
 import type { WorkoutExercisePositionType } from "../modules/workouts/value-objects/workout-exercise-position";
 import type { WorkoutExerciseResistanceType } from "../modules/workouts/value-objects/workout-exercise-resistance";
 import type { WorkoutIdType } from "../modules/workouts/value-objects/workout-id";
+import type { WorkoutMovementNameType } from "../modules/workouts/value-objects/workout-movement-name";
 import type { WorkoutNoteType } from "../modules/workouts/value-objects/workout-note";
 import type { WorkoutPlanNameType } from "../modules/workouts/value-objects/workout-plan-name";
 import type { WorkoutPlanSectionCooldownType } from "../modules/workouts/value-objects/workout-plan-section-cooldown";
@@ -425,6 +426,7 @@ export const workoutExercises = sqliteTable(
       .default(ExerciseLateralityOptions.bilateral),
     prescription: text("prescription", { mode: "json" }).notNull().$type<ExercisePrescriptionType>(),
     target: text("target", { mode: "json" }).$type<ExerciseTargetType>(),
+    movementName: text("movementName").$type<WorkoutMovementNameType>(),
     position: integer("position", { mode: "number" })
       .notNull()
       .default(0)
