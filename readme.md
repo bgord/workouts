@@ -447,6 +447,7 @@ modules/
 │   ├── invariants
 │   │   ├── movement-exercise-instruction-limit.ts
 │   │   ├── movement-exercise-is-unique.ts
+│   │   ├── movement-has-other-exercise-instructions.ts
 │   │   ├── movement-name-has-changed.ts
 │   │   ├── movement-name-is-unique-for-plan-section.ts
 │   │   ├── plan-belongs-to-user.ts
@@ -851,6 +852,7 @@ app/
     ├── plan-section-cooldown-form.ts
     ├── plan-section-create-form.ts
     ├── plan-section-exercise-instruction-add-form.ts
+    ├── plan-section-movement-form.ts
     ├── plan-section-warmup-form.ts
     ├── workout-exercise-add-form.ts
     ├── workout-history-filters-form.ts
