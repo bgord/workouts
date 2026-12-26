@@ -432,6 +432,8 @@ modules/
 │   │   ├── PLAN_SECTION_RENAMED_EVENT.ts
 │   │   └── PLAN_SECTION_WARMUP_SET_EVENT.ts
 │   ├── invariants
+│   │   ├── movement-exercise-instruction-limit.ts
+│   │   ├── movement-exercise-is-unique.ts
 │   │   ├── movement-name-has-changed.ts
 │   │   ├── movement-name-is-unique-for-plan-section.ts
 │   │   ├── plan-belongs-to-user.ts
@@ -491,6 +493,7 @@ modules/
 │       ├── exercise-instruction-position.ts
 │       ├── exercise-instruction.ts
 │       ├── exercise-with-progression-methods.ts
+│       ├── movement-exercise-instruction-limit.ts
 │       ├── movement-id.ts
 │       ├── movement-name.ts
 │       ├── movement-name.validation.ts

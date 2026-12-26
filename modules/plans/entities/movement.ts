@@ -14,6 +14,20 @@ export class Movement implements VO.Movement {
     Invariants.MovementNameHasChanged.enforce({ current: this.name, incoming: name });
   }
 
+  guardInstructionAdd(exerciseInstruction: VO.ExerciseInstructionType) {
+    Invariants.MovementExerciseInstructionLimit.enforce({ exerciseInstructions: this.exerciseInstructions });
+    this.guardInstructionExercise(exerciseInstruction);
+  }
+
+  guardInstructionExercise(incoming: Pick<VO.ExerciseInstructionType, "id" | "exerciseId">) {
+    Invariants.MovementExerciseIsUnique.enforce({
+      exerciseId: incoming.exerciseId,
+      exerciseInstructions: this.exerciseInstructions.filter(
+        (exerciseInstruction) => exerciseInstruction.id !== incoming.id,
+      ),
+    });
+  }
+
   rename(name: VO.MovementNameType) {
     this.name = name;
   }

@@ -3,6 +3,7 @@ export * from "./exercise-instruction-id";
 export * from "./exercise-instruction-position";
 export * from "./exercise-with-progression-methods";
 export * from "./movement";
+export * from "./movement-exercise-instruction-limit";
 export * from "./movement-id";
 export * from "./movement-name";
 export * from "./movement-position";

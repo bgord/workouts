@@ -140,6 +140,18 @@ describe("Plan.updateSectionExerciseInstruction", async () => {
     ).toThrow(Plans.Invariants.PlanSectionExerciseInstructionRirIsApplicableForReps.error);
   });
 
+  test("MovementExerciseIsUnique", async () => {
+    const plan = Plans.Aggregates.Plan.build(mocks.planId, mocks.planWithTwoExerciseMovementHistory, deps);
+
+    expect(() =>
+      plan.updateSectionExerciseInstruction(
+        mocks.planSectionId,
+        mocks.anotherExerciseInstructionAndExercise,
+        mocks.userId,
+      ),
+    ).toThrow(Plans.Invariants.MovementExerciseIsUnique.error);
+  });
+
   test("happy path", async () => {
     const plan = Plans.Aggregates.Plan.build(
       mocks.planId,

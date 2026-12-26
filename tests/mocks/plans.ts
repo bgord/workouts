@@ -141,6 +141,12 @@ export const anotherMovementWithAnotherExercise: Plans.VO.Movement = {
   exerciseInstructions: [otherExerciseInstructionWithAnotherExercise],
 };
 
+export const movementWithTwoExercises: Plans.VO.Movement = {
+  id: movementId,
+  name: movementName,
+  exerciseInstructions: [exerciseInstruction, otherExerciseInstructionWithAnotherExercise],
+};
+
 const linearExerciseInstruction: Plans.VO.ExerciseInstructionType = {
   id: exerciseInstructionId,
   exerciseId,
@@ -744,6 +750,23 @@ export const GenericPlanSectionMovementAddedEventSecond = {
   },
 } satisfies Plans.Events.PlanSectionMovementAddedEventType;
 
+export const GenericMovementExerciseInstructionAddedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: planStream,
+  version: 3,
+  commit,
+  name: "PLAN_SECTION_EXERCISE_INSTRUCTION_ADDED_EVENT",
+  payload: {
+    planId,
+    planSectionId,
+    movementId,
+    exerciseInstruction: otherExerciseInstructionWithAnotherExercise,
+    requesterId: userId,
+  },
+} satisfies Plans.Events.PlanSectionExerciseInstructionAddedEventType;
+
 export const GenericPlanSectionMovementRenamedEvent = {
   id: expectAnyId,
   correlationId,
@@ -799,6 +822,11 @@ export const planWithTwoMovementsHistory = [
   ...planWithMovementHistory,
   GenericPlanSectionMovementAddedEventSecond,
   GenericPlanSectionExerciseInstructionAddedEventThird,
+];
+
+export const planWithTwoExerciseMovementHistory = [
+  ...planWithMovementHistory,
+  GenericMovementExerciseInstructionAddedEvent,
 ];
 
 export const planArchivedHistory = [GenericPlanCreatedEvent, GenericPlanArchivedEvent];

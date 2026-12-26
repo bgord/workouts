@@ -508,6 +508,26 @@ export class Plan {
     this.record(event);
   }
 
+  addMovementExerciseInstruction(
+    planSectionId: VO.PlanSectionIdType,
+    movementId: VO.MovementIdType,
+    exerciseInstruction: VO.ExerciseInstructionType,
+    requesterId: Auth.VO.UserIdType,
+  ) {
+    Invariants.PlanIsEditable.enforce({ status: this.status });
+    Invariants.PlanBelongsToUser.enforce({ userId: this.userId, requesterId });
+    this.section(planSectionId).guardMovementInstructionAdd(movementId, exerciseInstruction);
+
+    const event = bg.event(
+      Events.PlanSectionExerciseInstructionAddedEvent,
+      Plan.getStream(this.id),
+      { planId: this.id, planSectionId, movementId, exerciseInstruction, requesterId },
+      this.deps,
+    );
+
+    this.record(event);
+  }
+
   pullEvents(): ReadonlyArray<PlanEventType> {
     const events = [...this.pending];
 
