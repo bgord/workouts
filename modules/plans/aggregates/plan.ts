@@ -316,31 +316,6 @@ export class Plan {
     this.record(event);
   }
 
-  addSectionExerciseInstruction(
-    planSectionId: VO.PlanSectionIdType,
-    exerciseInstruction: VO.ExerciseInstructionType,
-    requesterId: Auth.VO.UserIdType,
-  ) {
-    Invariants.PlanIsEditable.enforce({ status: this.status });
-    Invariants.PlanBelongsToUser.enforce({ userId: this.userId, requesterId });
-    this.section(planSectionId).guardInstructionAdd(exerciseInstruction);
-
-    const event = bg.event(
-      Events.PlanSectionExerciseInstructionAddedEvent,
-      Plan.getStream(this.id),
-      {
-        planId: this.id,
-        planSectionId,
-        movementId: v.parse(VO.MovementId, exerciseInstruction.id),
-        exerciseInstruction,
-        requesterId,
-      },
-      this.deps,
-    );
-
-    this.record(event);
-  }
-
   removeSectionExerciseInstruction(
     planSectionId: VO.PlanSectionIdType,
     exerciseInstructionId: VO.ExerciseInstructionIdType,
@@ -400,26 +375,6 @@ export class Plan {
 
       this.record(event);
     }
-  }
-
-  moveSectionExerciseInstruction(
-    planSectionId: VO.PlanSectionIdType,
-    exerciseInstructionId: VO.ExerciseInstructionIdType,
-    position: VO.ExerciseInstructionPositionType,
-    requesterId: Auth.VO.UserIdType,
-  ) {
-    Invariants.PlanIsEditable.enforce({ status: this.status });
-    Invariants.PlanBelongsToUser.enforce({ userId: this.userId, requesterId });
-    this.section(planSectionId).guardInstructionMove(exerciseInstructionId, position);
-
-    const event = bg.event(
-      Events.PlanSectionExerciseInstructionMovedEvent,
-      Plan.getStream(this.id),
-      { planId: this.id, planSectionId, exerciseInstructionId, position, requesterId },
-      this.deps,
-    );
-
-    this.record(event);
   }
 
   addSectionMovement(

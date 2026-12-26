@@ -380,8 +380,6 @@ modules/
 │   │   ├── handlePlanRestoreCommand.ts
 │   │   ├── handlePlanSectionCooldownSetCommand.ts
 │   │   ├── handlePlanSectionCreateCommand.ts
-│   │   ├── handlePlanSectionExerciseInstructionAddCommand.ts
-│   │   ├── handlePlanSectionExerciseInstructionMoveCommand.ts
 │   │   ├── handlePlanSectionExerciseInstructionRemoveCommand.ts
 │   │   ├── handlePlanSectionExerciseInstructionUpdateCommand.ts
 │   │   ├── handlePlanSectionMovementAddCommand.ts
@@ -404,8 +402,6 @@ modules/
 │   │   ├── PLAN_RESTORE_COMMAND.ts
 │   │   ├── PLAN_SECTION_COOLDOWN_SET_COMMAND.ts
 │   │   ├── PLAN_SECTION_CREATE_COMMAND.ts
-│   │   ├── PLAN_SECTION_EXERCISE_INSTRUCTION_ADD_COMMAND.ts
-│   │   ├── PLAN_SECTION_EXERCISE_INSTRUCTION_MOVE_COMMAND.ts
 │   │   ├── PLAN_SECTION_EXERCISE_INSTRUCTION_REMOVE_COMMAND.ts
 │   │   ├── PLAN_SECTION_EXERCISE_INSTRUCTION_UPDATE_COMMAND.ts
 │   │   ├── PLAN_SECTION_MOVEMENT_ADD_COMMAND.ts
@@ -467,7 +463,6 @@ modules/
 │   │   ├── plan-section-exercise-exists.ts
 │   │   ├── plan-section-exercise-instruction-exists.ts
 │   │   ├── plan-section-exercise-instruction-has-changed.ts
-│   │   ├── plan-section-exercise-instruction-limit.ts
 │   │   ├── plan-section-exercise-instruction-position-has-changed.ts
 │   │   ├── plan-section-exercise-instruction-position-in-range.ts
 │   │   ├── plan-section-exercise-instruction-progression-is-applicable-for-reps.ts
@@ -524,7 +519,6 @@ modules/
 │       ├── plan-name.validation.ts
 │       ├── plan-section-cooldown.ts
 │       ├── plan-section-cooldown.validation.ts
-│       ├── plan-section-exercise-instruction-limit.ts
 │       ├── plan-section-id.ts
 │       ├── plan-section-limit-for-plan.ts
 │       ├── plan-section-movement-limit.ts
@@ -805,8 +799,6 @@ app/
 │   │   ├── plan-restore.ts
 │   │   ├── plan-section-cooldown-set.ts
 │   │   ├── plan-section-create.ts
-│   │   ├── plan-section-exercise-instruction-add.ts
-│   │   ├── plan-section-exercise-instruction-move.ts
 │   │   ├── plan-section-exercise-instruction-remove.ts
 │   │   ├── plan-section-exercise-instruction-update.ts
 │   │   ├── plan-section-movement-add.ts

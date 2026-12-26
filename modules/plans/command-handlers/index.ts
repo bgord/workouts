@@ -8,8 +8,6 @@ export * from "./handlePlanRenameCommand";
 export * from "./handlePlanRestoreCommand";
 export * from "./handlePlanSectionCooldownSetCommand";
 export * from "./handlePlanSectionCreateCommand";
-export * from "./handlePlanSectionExerciseInstructionAddCommand";
-export * from "./handlePlanSectionExerciseInstructionMoveCommand";
 export * from "./handlePlanSectionExerciseInstructionRemoveCommand";
 export * from "./handlePlanSectionExerciseInstructionUpdateCommand";
 export * from "./handlePlanSectionMovementAddCommand";

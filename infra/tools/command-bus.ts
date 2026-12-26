@@ -31,10 +31,8 @@ type AcceptedCommand =
   | PlansCommands.PlanEditingEnableCommandType
   | PlansCommands.PlanRenameCommandType
   | PlansCommands.PlanDescriptionSetCommandType
-  | PlansCommands.PlanSectionExerciseInstructionAddCommandType
   | PlansCommands.PlanSectionExerciseInstructionRemoveCommandType
   | PlansCommands.PlanSectionExerciseInstructionUpdateCommandType
-  | PlansCommands.PlanSectionExerciseInstructionMoveCommandType
   | PlansCommands.PlanSectionMovementExerciseInstructionMoveCommandType
   | PlansCommands.PlanSectionMovementExerciseInstructionAddCommandType
   | PlansCommands.PlanSectionMovementRemoveCommandType

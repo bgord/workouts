@@ -62,7 +62,6 @@ export const beyondMovementPosition = v.parse(Plans.VO.MovementPosition, 5);
 
 export const exerciseInstructionPosition = v.parse(Plans.VO.ExerciseInstructionPosition, 0);
 export const anotherExerciseInstructionPosition = v.parse(Plans.VO.ExerciseInstructionPosition, 1);
-export const beyondExerciseInstructionPosition = v.parse(Plans.VO.ExerciseInstructionPosition, 5);
 
 export const sets = v.parse(Plans.VO.Sets, 3);
 export const anotherSets = v.parse(Plans.VO.Sets, 4);
@@ -134,11 +133,6 @@ export const movement: Plans.VO.Movement = { id: movementId, exerciseInstruction
 export const anotherMovement: Plans.VO.Movement = {
   id: anotherMovementId,
   exerciseInstructions: [otherExerciseInstruction],
-};
-
-export const anotherMovementWithAnotherExercise: Plans.VO.Movement = {
-  id: anotherMovementId,
-  exerciseInstructions: [otherExerciseInstructionWithAnotherExercise],
 };
 
 export const movementWithTwoExercises: Plans.VO.Movement = {

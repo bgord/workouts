@@ -173,6 +173,22 @@ describe("Plan.addSectionMovement", async () => {
     ]);
   });
 
+  test("happy path - amrap", async () => {
+    const plan = Plans.Aggregates.Plan.build(mocks.planId, mocks.planWithSectionHistory, deps);
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () =>
+      plan.addSectionMovement(
+        mocks.planSectionId,
+        mocks.movementId,
+        mocks.movementName,
+        mocks.amrapExerciseInstruction,
+        mocks.userId,
+      ),
+    );
+
+    expect(plan["sections"][0]?.movements[0]?.exerciseInstructions).toEqual([mocks.amrapExerciseInstruction]);
+  });
+
   test("happy path - next to an unnamed movement, at the limit", async () => {
     const plan = Plans.Aggregates.Plan.build(
       mocks.planId,

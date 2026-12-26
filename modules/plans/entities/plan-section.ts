@@ -57,11 +57,6 @@ export class PlanSection implements VO.PlanSection {
     });
   }
 
-  guardInstructionAdd(exerciseInstruction: VO.ExerciseInstructionType) {
-    Invariants.PlanSectionExerciseInstructionLimit.enforce({ planSection: this });
-    this.guardPrescription(exerciseInstruction);
-  }
-
   guardMovementInstructionAdd(
     movementId: VO.MovementIdType,
     exerciseInstruction: VO.ExerciseInstructionType,
@@ -88,19 +83,6 @@ export class PlanSection implements VO.PlanSection {
   guardInstructionRemove(exerciseInstructionId: VO.ExerciseInstructionIdType) {
     this.guardInstructionExists(exerciseInstructionId);
     this.movementOf(exerciseInstructionId)?.guardInstructionRemove();
-  }
-
-  guardInstructionMove(
-    exerciseInstructionId: VO.ExerciseInstructionIdType,
-    position: VO.ExerciseInstructionPositionType,
-  ) {
-    this.guardInstructionExists(exerciseInstructionId);
-    Invariants.PlanSectionExerciseInstructionPositionInRange.enforce({ planSection: this, position });
-    Invariants.PlanSectionExerciseInstructionPositionHasChanged.enforce({
-      planSection: this,
-      exerciseInstructionId,
-      position,
-    });
   }
 
   rename(name: VO.PlanSectionNameType) {

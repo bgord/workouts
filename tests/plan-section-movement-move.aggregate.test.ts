@@ -148,4 +148,17 @@ describe("Plan.moveSectionMovement", async () => {
       { ...mocks.anotherMovement, name: mocks.anotherMovementName },
     ]);
   });
+
+  test("replay - exercise instruction moved moves its movement", () => {
+    const plan = Plans.Aggregates.Plan.build(
+      mocks.planId,
+      [...mocks.planWithTwoMovementsHistory, mocks.GenericPlanSectionExerciseInstructionMovedEvent],
+      deps,
+    );
+
+    expect(plan["sections"][0]?.movements.map((movement) => movement.id)).toEqual([
+      mocks.anotherMovementId,
+      mocks.movementId,
+    ]);
+  });
 });

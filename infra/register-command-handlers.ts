@@ -173,14 +173,6 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     PlansCommandHandlers.handlePlanDescriptionSetCommand({ ...deps, repo: Adapters.Plans.PlanRepository }),
   );
   Tools.CommandBus.on(
-    PlansCommands.PLAN_SECTION_EXERCISE_INSTRUCTION_ADD_COMMAND,
-    PlansCommandHandlers.handlePlanSectionExerciseInstructionAddCommand({
-      ...deps,
-      repo: Adapters.Plans.PlanRepository,
-      GetExerciseOHQ: Adapters.Exercises.GetExerciseQuery,
-    }),
-  );
-  Tools.CommandBus.on(
     PlansCommands.PLAN_SECTION_EXERCISE_INSTRUCTION_REMOVE_COMMAND,
     PlansCommandHandlers.handlePlanSectionExerciseInstructionRemoveCommand({
       ...deps,
@@ -193,13 +185,6 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
       ...deps,
       repo: Adapters.Plans.PlanRepository,
       GetExerciseOHQ: Adapters.Exercises.GetExerciseQuery,
-    }),
-  );
-  Tools.CommandBus.on(
-    PlansCommands.PLAN_SECTION_EXERCISE_INSTRUCTION_MOVE_COMMAND,
-    PlansCommandHandlers.handlePlanSectionExerciseInstructionMoveCommand({
-      ...deps,
-      repo: Adapters.Plans.PlanRepository,
     }),
   );
   Tools.CommandBus.on(
