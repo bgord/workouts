@@ -15,29 +15,15 @@ class GetFinalizedPlanForOwnerQueryDrizzle implements Plans.Queries.GetFinalized
           orderBy: asc(Schema.planSections.createdAt),
           with: {
             movements: {
-              columns: {},
+              columns: { id: true, name: true },
               orderBy: asc(Schema.planSectionMovements.position),
-              with: {
-                exerciseInstructions: {
-                  columns: { id: true },
-                  orderBy: asc(Schema.planSectionExerciseInstructions.position),
-                  with: { exercise: { columns: { name: true } } },
-                },
-              },
             },
           },
         },
       },
     });
 
-    if (!plan) return null;
-
-    const sections = plan.sections.map(({ movements, ...section }) => ({
-      ...section,
-      exerciseInstructions: movements.flatMap((movement) => movement.exerciseInstructions),
-    }));
-
-    return { ...plan, sections };
+    return plan ?? null;
   }
 }
 

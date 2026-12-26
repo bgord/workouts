@@ -18,7 +18,6 @@ import {
 } from "./exercises";
 import {
   amrapRepsRange,
-  exerciseInstructionId,
   planId,
   planName,
   planSectionCooldown,
@@ -29,6 +28,7 @@ import {
   repsRange,
   rirTarget,
   sets,
+  movementId,
   movementName,
   anotherMovementName,
 } from "./plans";
@@ -99,7 +99,7 @@ export const workoutListPlan: Workouts.Queries.WorkoutListPlan = {
     {
       id: planSectionId,
       name: planSectionName,
-      exerciseInstructions: [{ id: exerciseInstructionId, exercise: { name: exerciseName } }],
+      movements: [{ id: movementId, name: movementName }],
     },
   ],
 };

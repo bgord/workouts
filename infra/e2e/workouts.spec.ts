@@ -162,6 +162,13 @@ test.describe("Workouts - athlete", () => {
 
     await expect(dialog.getByRole("radio")).toHaveCount(3);
     await expect(dialog.getByRole("radio", { name: fixtures.athlete.plan.sections.push.name })).toBeChecked();
+    await expect(
+      dialog.getByText(
+        fixtures.athlete.plan.sections.push.movements.map((movement) => movement.name).join(" · "),
+        { exact: true },
+      ),
+    ).toBeVisible();
+    await expect(dialog.getByText("6 movements", { exact: true })).toHaveCount(2);
     await expect(dialog.getByRole("textbox", { name: "Date" })).toBeHidden();
     await expect(dialog.getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "true");
 

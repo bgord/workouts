@@ -483,7 +483,6 @@
   "workout.draft.limit.for.owner": "Start or discard a scheduled workout first",
   "workout.plan.ready": "Finalize a plan first",
   "workout.create.cta": "Schedule",
-  "workout.create.section.exercises": "{{count}} {{count|one=exercise|other=exercises}}",
   "workout.create.when.label": "Date",
   "workout.create.when.custom": "Other",
   "workout.create.error": "Could not schedule the workout",
