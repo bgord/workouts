@@ -77,7 +77,11 @@ test.describe("Plan - builder", () => {
     await page.getByRole("menuitem", { name: "History" }).click();
     await dialog.getByRole("button", { name: "Show older" }).click();
 
-    await expect(dialog.getByRole("listitem")).toHaveCount(27);
+    await expect(dialog.getByRole("listitem")).toHaveCount(40);
+
+    await dialog.getByRole("button", { name: "Show older" }).click();
+
+    await expect(dialog.getByRole("listitem")).toHaveCount(46);
     await expect(dialog.getByText(`Created ${fixtures.builder.plan.name}`, { exact: true })).toBeVisible();
     await expect(dialog.getByRole("button", { name: "Show older" })).toBeHidden();
   });
