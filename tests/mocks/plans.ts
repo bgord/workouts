@@ -243,22 +243,19 @@ const anotherPlanSection: Plans.VO.PlanSectionSnapshot = {
   movements: [anotherMovementSnapshot],
 };
 
-const planSectionAtInstructionLimit: Plans.VO.PlanSectionSnapshot = {
+const planSectionAtLimit: Plans.VO.PlanSectionSnapshot = {
   id: planSectionId,
   name: planSectionName,
   warmup: null,
   cooldown: null,
-  movements: Array.from({ length: Plans.VO.PlanSectionExerciseInstructionLimitMax }, () => {
-    const id = crypto.randomUUID();
-
-    return {
-      id: v.parse(Plans.VO.MovementId, id),
-      name: movementName,
-      exerciseInstructions: [
-        { ...exerciseInstructionSnapshot, id: v.parse(Plans.VO.ExerciseInstructionId, id) },
-      ],
-    };
-  }),
+  movements: Array.from({ length: Plans.VO.PlanSectionMovementLimitMax }, () => ({
+    id: v.parse(Plans.VO.MovementId, crypto.randomUUID()),
+    name: movementName,
+    exerciseInstructions: Array.from({ length: Plans.VO.MovementExerciseInstructionLimitMax }, () => ({
+      ...exerciseInstructionSnapshot,
+      id: v.parse(Plans.VO.ExerciseInstructionId, crypto.randomUUID()),
+    })),
+  })),
 };
 
 export const planSectionEmpty: Plans.VO.PlanSectionSnapshot = {
@@ -296,9 +293,9 @@ export const planWithRir: Plans.VO.PlanSnapshot = {
   ],
 };
 
-export const planAtInstructionLimit: Plans.VO.PlanSnapshot = {
+export const planWithSectionAtLimit: Plans.VO.PlanSnapshot = {
   ...plan,
-  sections: [planSectionAtInstructionLimit],
+  sections: [planSectionAtLimit],
 };
 
 export const planWithSectionActions: Plans.Queries.PlanGetResponse["data"] = {
