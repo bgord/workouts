@@ -32,4 +32,5 @@ DROP TABLE `planSectionExerciseInstructions`;--> statement-breakpoint
 ALTER TABLE `__new_planSectionExerciseInstructions` RENAME TO `planSectionExerciseInstructions`;--> statement-breakpoint
 CREATE INDEX `planSectionExerciseInstructions_planSectionId_idx` ON `planSectionExerciseInstructions` (`planSectionId`);--> statement-breakpoint
 CREATE INDEX `planSectionExerciseInstructions_movementId_idx` ON `planSectionExerciseInstructions` (`movementId`);--> statement-breakpoint
-CREATE INDEX `planSectionExerciseInstructions_exerciseId_idx` ON `planSectionExerciseInstructions` (`exerciseId`);
+CREATE INDEX `planSectionExerciseInstructions_exerciseId_idx` ON `planSectionExerciseInstructions` (`exerciseId`);--> statement-breakpoint
+ALTER TABLE `workoutExercises` ADD `movementName` text;

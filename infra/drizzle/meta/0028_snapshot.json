@@ -1490,6 +1490,13 @@
           "notNull": false,
           "autoincrement": false
         },
+        "movementName": {
+          "name": "movementName",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "position": {
           "name": "position",
           "type": "integer",
