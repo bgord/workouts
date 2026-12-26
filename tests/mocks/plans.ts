@@ -336,8 +336,18 @@ export const planWithSectionActions: Plans.Queries.PlanGetResponse["data"] = {
           remove: { available: true, enabled: true, hints: [] },
         },
       })),
+      actions: {
+        rename: { available: true, enabled: true, hints: [] },
+        moveUp: { available: true, enabled: true, hints: [] },
+        moveDown: { available: true, enabled: true, hints: [] },
+        remove: { available: true, enabled: true, hints: [] },
+        exerciseInstructionAdd: { available: true, enabled: true, hints: [] },
+      },
     })),
-    actions: { exerciseInstructionAdd: { available: true, enabled: true, hints: [] } },
+    actions: {
+      movementAdd: { available: true, enabled: true, hints: [] },
+      exerciseInstructionAdd: { available: true, enabled: true, hints: [] },
+    },
   })),
 };
 

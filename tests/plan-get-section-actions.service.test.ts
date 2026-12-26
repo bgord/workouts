@@ -7,19 +7,26 @@ describe("PlanGetSectionActions", () => {
   test("draft", () => {
     const actions = new Plans.Services.PlanGetSectionActions({
       status: Plans.VO.PlanStatusEnum.draft,
-      section: { exerciseInstructions: [] },
+      section: { movements: [mocks.movement], exerciseInstructions: [] },
     });
 
-    expect(actions.calculate()).toEqual({ exerciseInstructionAdd: mocks.actionAvailable });
+    expect(actions.calculate()).toEqual({
+      movementAdd: mocks.actionAvailable,
+      exerciseInstructionAdd: mocks.actionAvailable,
+    });
   });
 
   test("draft - exercise instruction limit", () => {
     const actions = new Plans.Services.PlanGetSectionActions({
       status: Plans.VO.PlanStatusEnum.draft,
-      section: { exerciseInstructions: tools.repeat(mocks.exerciseInstruction, 20) },
+      section: {
+        movements: [mocks.movement],
+        exerciseInstructions: tools.repeat(mocks.exerciseInstruction, 20),
+      },
     });
 
     expect(actions.calculate()).toEqual({
+      movementAdd: mocks.actionAvailable,
       exerciseInstructionAdd: {
         available: true,
         enabled: false,
@@ -28,12 +35,31 @@ describe("PlanGetSectionActions", () => {
     });
   });
 
+  test("draft - movement limit", () => {
+    const actions = new Plans.Services.PlanGetSectionActions({
+      status: Plans.VO.PlanStatusEnum.draft,
+      section: { movements: tools.repeat(mocks.movement, 20), exerciseInstructions: [] },
+    });
+
+    expect(actions.calculate().movementAdd).toEqual({
+      available: true,
+      enabled: false,
+      hints: ["plan.section.movement.limit"],
+    });
+  });
+
   test("finalized", () => {
     const actions = new Plans.Services.PlanGetSectionActions({
       status: Plans.VO.PlanStatusEnum.finalized,
-      section: { exerciseInstructions: tools.repeat(mocks.exerciseInstruction, 20) },
+      section: {
+        movements: [mocks.movement],
+        exerciseInstructions: tools.repeat(mocks.exerciseInstruction, 20),
+      },
     });
 
-    expect(actions.calculate()).toEqual({ exerciseInstructionAdd: mocks.actionUnavailable });
+    expect(actions.calculate()).toEqual({
+      movementAdd: mocks.actionUnavailable,
+      exerciseInstructionAdd: mocks.actionUnavailable,
+    });
   });
 });

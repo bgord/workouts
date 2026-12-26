@@ -2,7 +2,15 @@ import type * as bg from "@bgord/bun";
 import type * as Auth from "+auth";
 import type * as VO from "+plans/value-objects";
 
-export type PlanSectionActions = { exerciseInstructionAdd: bg.ActionState };
+export type PlanSectionActions = { exerciseInstructionAdd: bg.ActionState; movementAdd: bg.ActionState };
+
+export type MovementActions = {
+  rename: bg.ActionState;
+  moveUp: bg.ActionState;
+  moveDown: bg.ActionState;
+  remove: bg.ActionState;
+  exerciseInstructionAdd: bg.ActionState;
+};
 
 export type ExerciseInstructionActions = {
   update: bg.ActionState;
@@ -18,6 +26,7 @@ export type PlanExerciseInstruction = Omit<VO.ExerciseInstructionSnapshot, "exer
 
 export type PlanMovement = Omit<VO.MovementSnapshot, "exerciseInstructions"> & {
   exerciseInstructions: Array<PlanExerciseInstruction>;
+  actions: MovementActions;
 };
 
 export type PlanSection = Omit<VO.PlanSectionSnapshot, "movements"> & {

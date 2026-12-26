@@ -5,6 +5,7 @@ import * as VO from "+plans/value-objects";
 import { PlanCategoryCoverage } from "./plan-category-coverage";
 import { PlanGetActions } from "./plan-get-actions";
 import { PlanGetExerciseInstructionActions } from "./plan-get-exercise-instruction-actions";
+import { PlanGetMovementActions } from "./plan-get-movement-actions";
 import { PlanGetSectionActions } from "./plan-get-section-actions";
 
 type PlanGetViewExerciseInstruction = Omit<VO.ExerciseInstructionSnapshot, "exercise"> & {
@@ -61,10 +62,15 @@ export class PlanGetView {
                 }).calculate(),
               };
             }),
+            actions: new PlanGetMovementActions({
+              status: plan.status,
+              movements: section.movements,
+              movement,
+            }).calculate(),
           })),
           actions: new PlanGetSectionActions({
             status: plan.status,
-            section: { exerciseInstructions },
+            section: { movements: section.movements, exerciseInstructions },
           }).calculate(),
         };
       }),

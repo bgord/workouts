@@ -497,6 +497,7 @@ modules/
 │   │   ├── plan-category-coverage.ts
 │   │   ├── plan-get-actions.ts
 │   │   ├── plan-get-exercise-instruction-actions.ts
+│   │   ├── plan-get-movement-actions.ts
 │   │   ├── plan-get-section-actions.ts
 │   │   ├── plan-get-view.ts
 │   │   ├── plan-history.ts
