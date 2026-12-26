@@ -35,6 +35,7 @@ type AcceptedCommand =
   | PlansCommands.PlanSectionExerciseInstructionRemoveCommandType
   | PlansCommands.PlanSectionExerciseInstructionUpdateCommandType
   | PlansCommands.PlanSectionExerciseInstructionMoveCommandType
+  | PlansCommands.PlanSectionMovementExerciseInstructionMoveCommandType
   | PlansCommands.PlanSectionMovementExerciseInstructionAddCommandType
   | PlansCommands.PlanSectionMovementRemoveCommandType
   | PlansCommands.PlanSectionMovementMoveCommandType

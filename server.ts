@@ -203,6 +203,11 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.ShieldCaptcha.handle(),
     bg.EndpointHonoAdapter.adapt(HTTP.Plans.PlanSectionMovementExerciseInstructionAdd(deps)),
   );
+  plans.patch(
+    "/:planId/section/:planSectionId/movement/:movementId/exercise-instruction/:exerciseInstructionId/position",
+    Tools.ShieldCaptcha.handle(),
+    bg.EndpointHonoAdapter.adapt(HTTP.Plans.PlanSectionMovementExerciseInstructionMove(deps)),
+  );
   plans.post(
     "/:planId/section/:planSectionId/exercise-instruction",
     Tools.ShieldCaptcha.handle(),
