@@ -186,4 +186,30 @@ describe("PATCH /api/workouts/:workoutId/start", async () => {
     expect(response.status).toEqual(200);
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericWorkoutStartedEvent]);
   });
+
+  test("happy path - rescheduled to today in the user time zone", async () => {
+    const events = mocks.workoutWithTargetHistory;
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.EventStore, "find")).mockResolvedValue(events);
+    spies
+      .use(spyOn(di.Adapters.Workouts.GetWorkoutStatusForOwnerCountQuery, "execute"))
+      .mockResolvedValue(tools.Int.nonNegative(0));
+
+    const response = await server.request(
+      url,
+      {
+        method: "PATCH",
+        headers: { ...mocks.headers(events.length), ...mocks.timeZoneOffsetHeaders },
+      },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(eventStoreSave).toHaveBeenCalledWith([
+      mocks.GenericWorkoutRescheduledEventPast,
+      mocks.GenericWorkoutStartedEvent,
+    ]);
+  });
 });

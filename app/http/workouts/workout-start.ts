@@ -14,11 +14,15 @@ export const WorkoutStart =
     const params = context.request.params();
 
     const requesterId = context.identity.authenticatedUserId();
+    const timeZoneOffset = context.middleware.timeZoneOffset();
     const workoutId = v.parse(Workouts.VO.WorkoutId, params["workoutId"]);
 
     const command = bg.command(
       Workouts.Commands.WorkoutStartCommand,
-      { revision: context.middleware.revision.fromWeakETag(), payload: { workoutId, requesterId } },
+      {
+        revision: context.middleware.revision.fromWeakETag(),
+        payload: { workoutId, requesterId, timeZoneOffset },
+      },
       deps,
     );
 

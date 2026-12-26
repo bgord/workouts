@@ -20,7 +20,9 @@ describe("Workout.start", async () => {
       deps,
     );
 
-    expect(() => workout.start(mocks.userId)).toThrow(Workouts.Invariants.WorkoutIsDraft.error);
+    expect(() => workout.start(mocks.workoutScheduledFor, mocks.userId)).toThrow(
+      Workouts.Invariants.WorkoutIsDraft.error,
+    );
   });
 
   test("WorkoutBelongsToUser", async () => {
@@ -34,7 +36,9 @@ describe("Workout.start", async () => {
       deps,
     );
 
-    expect(() => workout.start(mocks.anotherUserId)).toThrow(Workouts.Invariants.WorkoutBelongsToUser.error);
+    expect(() => workout.start(mocks.workoutScheduledFor, mocks.anotherUserId)).toThrow(
+      Workouts.Invariants.WorkoutBelongsToUser.error,
+    );
   });
 
   test("WorkoutHasExercises", async () => {
@@ -44,7 +48,9 @@ describe("Workout.start", async () => {
       deps,
     );
 
-    expect(() => workout.start(mocks.userId)).toThrow(Workouts.Invariants.WorkoutHasExercises.error);
+    expect(() => workout.start(mocks.workoutScheduledFor, mocks.userId)).toThrow(
+      Workouts.Invariants.WorkoutHasExercises.error,
+    );
   });
 
   test("WorkoutExercisesHaveTargets", async () => {
@@ -59,7 +65,9 @@ describe("Workout.start", async () => {
       deps,
     );
 
-    expect(() => workout.start(mocks.userId)).toThrow(Workouts.Invariants.WorkoutExercisesHaveTargets.error);
+    expect(() => workout.start(mocks.workoutScheduledFor, mocks.userId)).toThrow(
+      Workouts.Invariants.WorkoutExercisesHaveTargets.error,
+    );
   });
 
   test("happy path", async () => {
@@ -73,8 +81,36 @@ describe("Workout.start", async () => {
       deps,
     );
 
-    await bg.CorrelationStorage.run(mocks.correlationId, () => workout.start(mocks.userId));
+    await bg.CorrelationStorage.run(mocks.correlationId, () =>
+      workout.start(mocks.workoutScheduledFor, mocks.userId),
+    );
 
     expect(workout.pullEvents()).toEqual([mocks.GenericWorkoutStartedEvent]);
+  });
+
+  test("happy path - late", async () => {
+    const workout = Workouts.Aggregates.Workout.build(mocks.workoutId, mocks.workoutWithTargetHistory, deps);
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () =>
+      workout.start(mocks.anotherWorkoutScheduledFor, mocks.userId),
+    );
+
+    expect(workout.pullEvents()).toEqual([
+      mocks.GenericWorkoutRescheduledEvent,
+      mocks.GenericWorkoutStartedEvent,
+    ]);
+  });
+
+  test("happy path - early", async () => {
+    const workout = Workouts.Aggregates.Workout.build(mocks.workoutId, mocks.workoutWithTargetHistory, deps);
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () =>
+      workout.start(mocks.pastWorkoutScheduledFor, mocks.userId),
+    );
+
+    expect(workout.pullEvents()).toEqual([
+      mocks.GenericWorkoutRescheduledEventPast,
+      mocks.GenericWorkoutStartedEvent,
+    ]);
   });
 });

@@ -127,7 +127,7 @@ export async function startWorkout(
     Workouts.Commands.WorkoutStartCommand,
     {
       revision: (await di.Adapters.Workouts.WorkoutRepository.load(workoutId)).revision,
-      payload: { workoutId, requesterId: userId },
+      payload: { workoutId, requesterId: userId, timeZoneOffset: tools.Duration.ZERO },
     },
     deps,
   );

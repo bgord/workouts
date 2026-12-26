@@ -10,7 +10,11 @@ export const WorkoutStartCommand = v.object({
   ...bg.CommandEnvelopeSchema,
   revision: v.instance(tools.Revision),
   name: v.literal(WORKOUT_START_COMMAND),
-  payload: v.object({ workoutId: WorkoutId, requesterId: Auth.VO.UserId }),
+  payload: v.object({
+    workoutId: WorkoutId,
+    requesterId: Auth.VO.UserId,
+    timeZoneOffset: v.instance(tools.Duration),
+  }),
 });
 
 export type WorkoutStartCommandType = v.InferOutput<typeof WorkoutStartCommand>;

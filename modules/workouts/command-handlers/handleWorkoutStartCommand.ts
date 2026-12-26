@@ -1,6 +1,9 @@
 import type * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
+import * as v from "valibot";
 import type * as Workouts from "+workouts";
 import { WorkoutInProgressLimitForOwner } from "../invariants/workout-in-progress-limit-for-owner";
+import { WorkoutScheduledFor } from "../value-objects/workout-scheduled-for";
 import { WorkoutStatusEnum } from "../value-objects/workout-status";
 
 type Dependencies = {
@@ -22,6 +25,11 @@ export const handleWorkoutStartCommand =
 
     WorkoutInProgressLimitForOwner.enforce({ count });
 
-    workout.start(command.payload.requesterId);
+    const today = v.parse(
+      WorkoutScheduledFor,
+      tools.Day.fromTimestamp(deps.Clock.now().subtract(command.payload.timeZoneOffset)).toIsoId(),
+    );
+
+    workout.start(today, command.payload.requesterId);
     await deps.repo.save(workout);
   };

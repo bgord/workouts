@@ -213,11 +213,13 @@ export class Workout {
     this.record(event);
   }
 
-  start(requesterId: Auth.VO.UserIdType) {
+  start(today: VO.WorkoutScheduledForType, requesterId: Auth.VO.UserIdType) {
     Invariants.WorkoutIsDraft.enforce({ status: this.status });
     Invariants.WorkoutBelongsToUser.enforce({ userId: this.userId, requesterId });
     Invariants.WorkoutHasExercises.enforce({ workoutExercises: this.exercises });
     Invariants.WorkoutExercisesHaveTargets.enforce({ workoutExercises: this.exercises });
+
+    if (this.scheduledFor !== today) this.reschedule(today, requesterId);
 
     const event = bg.event(
       Events.WorkoutStartedEvent,

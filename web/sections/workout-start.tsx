@@ -14,7 +14,7 @@ export function WorkoutStart() {
       fetch(`/api/workouts/${workout.data.id}/start`, {
         method: "PATCH",
         credentials: "include",
-        headers: bg.WeakETag.fromRevision(workout.data.revision),
+        headers: { ...bg.WeakETag.fromRevision(workout.data.revision), ...bg.TimeZoneOffset.get() },
       }),
     onSuccess: () => router.invalidate({ filter: (match) => match.routeId === workoutRoute.id, sync: true }),
   });
