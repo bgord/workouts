@@ -552,10 +552,10 @@ export const GenericPlanSectionExerciseInstructionAddedEvent = {
   correlationId,
   createdAt: T0.ms,
   stream: planStream,
-  version: 2,
+  version: 3,
   commit,
   name: "PLAN_SECTION_EXERCISE_INSTRUCTION_ADDED_EVENT",
-  payload: { planId, planSectionId, exerciseInstruction, requesterId: userId },
+  payload: { planId, planSectionId, movementId, exerciseInstruction, requesterId: userId },
 } satisfies Plans.Events.PlanSectionExerciseInstructionAddedEventType;
 
 export const GenericPlanSectionExerciseInstructionAddedEventSecond = {
@@ -563,12 +563,13 @@ export const GenericPlanSectionExerciseInstructionAddedEventSecond = {
   correlationId,
   createdAt: T0.ms,
   stream: planStream,
-  version: 2,
+  version: 3,
   commit,
   name: "PLAN_SECTION_EXERCISE_INSTRUCTION_ADDED_EVENT",
   payload: {
     planId,
     planSectionId,
+    movementId: anotherMovementId,
     exerciseInstruction: otherExerciseInstructionWithAnotherExercise,
     requesterId: userId,
   },
@@ -579,12 +580,13 @@ export const GenericPlanSectionExerciseInstructionAddedEventThird = {
   correlationId,
   createdAt: T0.ms,
   stream: planStream,
-  version: 2,
+  version: 3,
   commit,
   name: "PLAN_SECTION_EXERCISE_INSTRUCTION_ADDED_EVENT",
   payload: {
     planId,
     planSectionId,
+    movementId: anotherMovementId,
     exerciseInstruction: otherExerciseInstruction,
     requesterId: userId,
   },
@@ -595,12 +597,13 @@ export const GenericPlanSectionExerciseInstructionAddedEventAnother = {
   correlationId,
   createdAt: T0.ms,
   stream: planStream,
-  version: 2,
+  version: 3,
   commit,
   name: "PLAN_SECTION_EXERCISE_INSTRUCTION_ADDED_EVENT",
   payload: {
     planId,
     planSectionId: anotherPlanSectionId,
+    movementId,
     exerciseInstruction,
     requesterId: userId,
   },
@@ -611,10 +614,16 @@ const GenericPlanSectionExerciseInstructionAddedEventLinear = {
   correlationId,
   createdAt: T0.ms,
   stream: planStream,
-  version: 2,
+  version: 3,
   commit,
   name: "PLAN_SECTION_EXERCISE_INSTRUCTION_ADDED_EVENT",
-  payload: { planId, planSectionId, exerciseInstruction: linearExerciseInstruction, requesterId: userId },
+  payload: {
+    planId,
+    planSectionId,
+    movementId,
+    exerciseInstruction: linearExerciseInstruction,
+    requesterId: userId,
+  },
 } satisfies Plans.Events.PlanSectionExerciseInstructionAddedEventType;
 
 export const GenericPlanSectionExerciseInstructionAddedEventRir = {
@@ -622,10 +631,16 @@ export const GenericPlanSectionExerciseInstructionAddedEventRir = {
   correlationId,
   createdAt: T0.ms,
   stream: planStream,
-  version: 2,
+  version: 3,
   commit,
   name: "PLAN_SECTION_EXERCISE_INSTRUCTION_ADDED_EVENT",
-  payload: { planId, planSectionId, exerciseInstruction: rirExerciseInstruction, requesterId: userId },
+  payload: {
+    planId,
+    planSectionId,
+    movementId,
+    exerciseInstruction: rirExerciseInstruction,
+    requesterId: userId,
+  },
 } satisfies Plans.Events.PlanSectionExerciseInstructionAddedEventType;
 
 export const GenericPlanSectionExerciseInstructionRemovedEvent = {

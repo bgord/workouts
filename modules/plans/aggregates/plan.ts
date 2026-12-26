@@ -317,7 +317,13 @@ export class Plan {
     const event = bg.event(
       Events.PlanSectionExerciseInstructionAddedEvent,
       Plan.getStream(this.id),
-      { planId: this.id, planSectionId, exerciseInstruction, requesterId },
+      {
+        planId: this.id,
+        planSectionId,
+        movementId: v.parse(VO.MovementId, exerciseInstruction.id),
+        exerciseInstruction,
+        requesterId,
+      },
       this.deps,
     );
 
@@ -506,10 +512,7 @@ export class Plan {
       case Events.PLAN_SECTION_EXERCISE_INSTRUCTION_ADDED_EVENT: {
         this.sections
           .find((section) => section.id === event.payload.planSectionId)
-          ?.addInstruction(
-            v.parse(VO.MovementId, event.payload.exerciseInstruction.id),
-            event.payload.exerciseInstruction,
-          );
+          ?.addInstruction(event.payload.movementId, event.payload.exerciseInstruction);
         break;
       }
 

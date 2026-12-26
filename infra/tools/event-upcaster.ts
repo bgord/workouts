@@ -45,6 +45,11 @@ export const EventUpcaster = new bg.EventUpcasterChainAdapter({
         exerciseInstruction: { ...payload.exerciseInstruction, progression },
       }),
     }),
+    new bg.EventUpcasterStep({
+      fromVersion: 2,
+      toVersion: 3,
+      upcast: (payload) => ({ ...payload, movementId: payload.exerciseInstruction.id }),
+    }),
   ],
   [Plans.Events.PLAN_SECTION_EXERCISE_INSTRUCTION_UPDATED_EVENT]: [
     new bg.EventUpcasterStep({
