@@ -179,6 +179,11 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     bg.EndpointHonoAdapter.adapt(HTTP.Plans.PlanSectionRemove(deps)),
   );
   plans.post(
+    "/:planId/section/:planSectionId/movement",
+    Tools.ShieldCaptcha.handle(),
+    bg.EndpointHonoAdapter.adapt(HTTP.Plans.PlanSectionMovementAdd(deps)),
+  );
+  plans.post(
     "/:planId/section/:planSectionId/exercise-instruction",
     Tools.ShieldCaptcha.handle(),
     bg.EndpointHonoAdapter.adapt(HTTP.Plans.PlanSectionExerciseInstructionAdd(deps)),

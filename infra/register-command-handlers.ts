@@ -202,6 +202,14 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
       repo: Adapters.Plans.PlanRepository,
     }),
   );
+  Tools.CommandBus.on(
+    PlansCommands.PLAN_SECTION_MOVEMENT_ADD_COMMAND,
+    PlansCommandHandlers.handlePlanSectionMovementAddCommand({
+      ...deps,
+      repo: Adapters.Plans.PlanRepository,
+      GetExerciseOHQ: Adapters.Exercises.GetExerciseQuery,
+    }),
+  );
 
   // Preferences ============================================================
   Tools.CommandBus.on(

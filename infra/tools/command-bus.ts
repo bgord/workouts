@@ -35,6 +35,7 @@ type AcceptedCommand =
   | PlansCommands.PlanSectionExerciseInstructionRemoveCommandType
   | PlansCommands.PlanSectionExerciseInstructionUpdateCommandType
   | PlansCommands.PlanSectionExerciseInstructionMoveCommandType
+  | PlansCommands.PlanSectionMovementAddCommandType
   | bg.Preferences.Commands.SetUserLanguageCommandType
   | bg.Preferences.Commands.UpdateProfileAvatarCommandType
   | bg.Preferences.Commands.RemoveProfileAvatarCommandType
