@@ -28,7 +28,8 @@ export type PlanEventType =
   | Events.PlanSectionExerciseInstructionMovedEventType
   | Events.PlanSectionMovementAddedEventType
   | Events.PlanSectionMovementRenamedEventType
-  | Events.PlanSectionMovementMovedEventType;
+  | Events.PlanSectionMovementMovedEventType
+  | Events.PlanSectionMovementRemovedEventType;
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -62,6 +63,7 @@ export class Plan {
     [Events.PLAN_SECTION_MOVEMENT_ADDED_EVENT]: Events.PlanSectionMovementAddedEvent,
     [Events.PLAN_SECTION_MOVEMENT_RENAMED_EVENT]: Events.PlanSectionMovementRenamedEvent,
     [Events.PLAN_SECTION_MOVEMENT_MOVED_EVENT]: Events.PlanSectionMovementMovedEvent,
+    [Events.PLAN_SECTION_MOVEMENT_REMOVED_EVENT]: Events.PlanSectionMovementRemovedEvent,
   });
 
   readonly id: VO.PlanIdType;
@@ -487,6 +489,25 @@ export class Plan {
     this.record(event);
   }
 
+  removeSectionMovement(
+    planSectionId: VO.PlanSectionIdType,
+    movementId: VO.MovementIdType,
+    requesterId: Auth.VO.UserIdType,
+  ) {
+    Invariants.PlanIsEditable.enforce({ status: this.status });
+    Invariants.PlanBelongsToUser.enforce({ userId: this.userId, requesterId });
+    this.section(planSectionId).guardMovementExists(movementId);
+
+    const event = bg.event(
+      Events.PlanSectionMovementRemovedEvent,
+      Plan.getStream(this.id),
+      { planId: this.id, planSectionId, movementId, requesterId },
+      this.deps,
+    );
+
+    this.record(event);
+  }
+
   pullEvents(): ReadonlyArray<PlanEventType> {
     const events = [...this.pending];
 
@@ -641,6 +662,13 @@ export class Plan {
         this.sections
           .find((section) => section.id === event.payload.planSectionId)
           ?.moveMovement(event.payload.movementId, event.payload.position);
+        break;
+      }
+
+      case Events.PLAN_SECTION_MOVEMENT_REMOVED_EVENT: {
+        this.sections
+          .find((section) => section.id === event.payload.planSectionId)
+          ?.removeMovement(event.payload.movementId);
         break;
       }
     }

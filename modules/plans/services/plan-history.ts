@@ -127,6 +127,7 @@ export class PlanHistory {
         };
       case Events.PLAN_SECTION_MOVEMENT_ADDED_EVENT:
       case Events.PLAN_SECTION_MOVEMENT_RENAMED_EVENT:
+      case Events.PLAN_SECTION_MOVEMENT_REMOVED_EVENT:
         return {
           sectionName: state.sections.get(event.payload.planSectionId),
           movementName: state.movements.get(event.payload.movementId),

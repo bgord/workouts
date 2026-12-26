@@ -118,6 +118,10 @@ export class PlanSection implements VO.PlanSection {
     this.movements = others;
   }
 
+  removeMovement(movementId: VO.MovementIdType) {
+    this.movements = this.movements.filter((movement) => movement.id !== movementId);
+  }
+
   addInstruction(movementId: VO.MovementIdType, exerciseInstruction: VO.ExerciseInstructionType) {
     if (!this.movement(movementId)) this.addMovement(movementId);
 
