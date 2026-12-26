@@ -19,25 +19,31 @@ class GetPlanQueryDrizzle implements Plans.Queries.GetPlan {
             columns: { id: true, name: true, warmup: true, cooldown: true },
             orderBy: asc(Schema.planSections.createdAt),
             with: {
-              exerciseInstructions: {
-                columns: { id: true, sets: true, reps: true, progression: true, rir: true },
-                orderBy: asc(Schema.planSectionExerciseInstructions.position),
+              movements: {
+                columns: {},
+                orderBy: asc(Schema.planSectionMovements.position),
                 with: {
-                  exercise: {
-                    columns: {
-                      id: true,
-                      name: true,
-                      description: true,
-                      resistance: true,
-                      laterality: true,
-                      loadStep: true,
-                      image: true,
-                      imageEtag: true,
-                    },
+                  exerciseInstructions: {
+                    columns: { id: true, sets: true, reps: true, progression: true, rir: true },
+                    orderBy: asc(Schema.planSectionExerciseInstructions.position),
                     with: {
-                      categoryAssignments: {
-                        columns: { role: true },
-                        with: { category: { columns: { id: true, name: true } } },
+                      exercise: {
+                        columns: {
+                          id: true,
+                          name: true,
+                          description: true,
+                          resistance: true,
+                          laterality: true,
+                          loadStep: true,
+                          image: true,
+                          imageEtag: true,
+                        },
+                        with: {
+                          categoryAssignments: {
+                            columns: { role: true },
+                            with: { category: { columns: { id: true, name: true } } },
+                          },
+                        },
                       },
                     },
                   },
@@ -56,7 +62,16 @@ class GetPlanQueryDrizzle implements Plans.Queries.GetPlan {
 
     if (!plan) return null;
 
-    return new Plans.Services.PlanGetView({ plan, activeCount, categories }).calculate();
+    const sections = plan.sections.map(({ movements, ...section }) => ({
+      ...section,
+      exerciseInstructions: movements.flatMap((movement) => movement.exerciseInstructions),
+    }));
+
+    return new Plans.Services.PlanGetView({
+      plan: { ...plan, sections },
+      activeCount,
+      categories,
+    }).calculate();
   }
 }
 

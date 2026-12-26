@@ -35,6 +35,9 @@ import { StepsSourceOptions } from "../modules/measurements/value-objects/steps-
 import { WeeklySummaryStatusEnum } from "../modules/notifications/value-objects/weekly-summary-status";
 import type { ExerciseInstructionIdType } from "../modules/plans/value-objects/exercise-instruction-id";
 import type { ExerciseInstructionPositionType } from "../modules/plans/value-objects/exercise-instruction-position";
+import type { MovementIdType } from "../modules/plans/value-objects/movement-id";
+import type { MovementNameType } from "../modules/plans/value-objects/movement-name";
+import type { MovementPositionType } from "../modules/plans/value-objects/movement-position";
 import type { PlanDescriptionType } from "../modules/plans/value-objects/plan-description";
 import type { PlanIdType } from "../modules/plans/value-objects/plan-id";
 import type { PlanNameType } from "../modules/plans/value-objects/plan-name";
@@ -304,12 +307,28 @@ export const planSections = sqliteTable(
   (table) => [index("planSections_planId_idx").on(table.planId)],
 );
 
+export const planSectionMovements = sqliteTable(
+  "planSectionMovements",
+  {
+    id: identifier<MovementIdType>(),
+    planId: text("planId", { length: 36 }).notNull().$type<PlanIdType>(),
+    planSectionId: text("planSectionId", { length: 36 }).notNull().$type<PlanSectionIdType>(),
+    name: text("name").notNull().$type<MovementNameType>(),
+    position: integer("position", { mode: "number" }).notNull().$type<MovementPositionType>(),
+    userId: text("userId", { length: 36 }).notNull().$type<UserIdType>(),
+    createdAt: timestamp("createdAt").notNull(),
+    updatedAt: timestamp("updatedAt").notNull(),
+  },
+  (table) => [index("planSectionMovements_planSectionId_idx").on(table.planSectionId)],
+);
+
 export const planSectionExerciseInstructions = sqliteTable(
   "planSectionExerciseInstructions",
   {
     id: identifier<ExerciseInstructionIdType>(),
     planId: text("planId", { length: 36 }).notNull().$type<PlanIdType>(),
     planSectionId: text("planSectionId", { length: 36 }).notNull().$type<PlanSectionIdType>(),
+    movementId: text("movementId", { length: 36 }).notNull().$type<MovementIdType>(),
     exerciseId: text("exerciseId", { length: 36 }).notNull().$type<ExerciseIdType>(),
     sets: integer("sets", { mode: "number" }).notNull().$type<SetsType>(),
     reps: text("reps", { mode: "json" }).notNull().$type<RepsRangeType>(),
@@ -328,6 +347,7 @@ export const planSectionExerciseInstructions = sqliteTable(
   },
   (table) => [
     index("planSectionExerciseInstructions_planSectionId_idx").on(table.planSectionId),
+    index("planSectionExerciseInstructions_movementId_idx").on(table.movementId),
     index("planSectionExerciseInstructions_exerciseId_idx").on(table.exerciseId),
   ],
 );
@@ -338,15 +358,23 @@ export const plansRelations = relations(plans, ({ many }) => ({
 
 export const planSectionsRelations = relations(planSections, ({ one, many }) => ({
   plan: one(plans, { fields: [planSections.planId], references: [plans.id] }),
+  movements: many(planSectionMovements),
+}));
+
+export const planSectionMovementsRelations = relations(planSectionMovements, ({ one, many }) => ({
+  planSection: one(planSections, {
+    fields: [planSectionMovements.planSectionId],
+    references: [planSections.id],
+  }),
   exerciseInstructions: many(planSectionExerciseInstructions),
 }));
 
 export const planSectionExerciseInstructionsRelations = relations(
   planSectionExerciseInstructions,
   ({ one }) => ({
-    planSection: one(planSections, {
-      fields: [planSectionExerciseInstructions.planSectionId],
-      references: [planSections.id],
+    movement: one(planSectionMovements, {
+      fields: [planSectionExerciseInstructions.movementId],
+      references: [planSectionMovements.id],
     }),
     exercise: one(exercises, {
       fields: [planSectionExerciseInstructions.exerciseId],

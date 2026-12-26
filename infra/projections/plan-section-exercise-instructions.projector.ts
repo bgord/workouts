@@ -13,7 +13,8 @@ type Dependencies = {
     | Plans.Events.PlanSectionExerciseInstructionRemovedEventType
     | Plans.Events.PlanSectionExerciseInstructionUpdatedEventType
     | Plans.Events.PlanSectionExerciseInstructionExerciseChangedEventType
-    | Plans.Events.PlanSectionExerciseInstructionMovedEventType
+    | Plans.Events.PlanSectionMovementExerciseInstructionMovedEventType
+    | Plans.Events.PlanSectionMovementRemovedEventType
     | Plans.Events.PlanSectionRemovedEventType
     | Plans.Events.PlanRemovedEventType
     | Auth.Events.AccountDeletedEventType
@@ -40,8 +41,12 @@ export class PlanSectionExerciseInstructionProjector {
       deps.EventHandler.handle(this.onPlanSectionExerciseInstructionExerciseChangedEvent.bind(this)),
     );
     deps.EventBus.on(
-      Plans.Events.PLAN_SECTION_EXERCISE_INSTRUCTION_MOVED_EVENT,
-      deps.EventHandler.handle(this.onPlanSectionExerciseInstructionMovedEvent.bind(this)),
+      Plans.Events.PLAN_SECTION_MOVEMENT_EXERCISE_INSTRUCTION_MOVED_EVENT,
+      deps.EventHandler.handle(this.onPlanSectionMovementExerciseInstructionMovedEvent.bind(this)),
+    );
+    deps.EventBus.on(
+      Plans.Events.PLAN_SECTION_MOVEMENT_REMOVED_EVENT,
+      deps.EventHandler.handle(this.onPlanSectionMovementRemovedEvent.bind(this)),
     );
     deps.EventBus.on(
       Plans.Events.PLAN_SECTION_REMOVED_EVENT,
@@ -60,12 +65,13 @@ export class PlanSectionExerciseInstructionProjector {
   async onPlanSectionExerciseInstructionAddedEvent(
     event: Plans.Events.PlanSectionExerciseInstructionAddedEventType,
   ) {
-    const siblings = await this.siblings(event.payload.planSectionId);
+    const siblings = await this.siblings(event.payload.movementId);
 
     await db.insert(Schema.planSectionExerciseInstructions).values({
       id: event.payload.exerciseInstruction.id,
       planId: event.payload.planId,
       planSectionId: event.payload.planSectionId,
+      movementId: event.payload.movementId,
       exerciseId: event.payload.exerciseInstruction.exerciseId,
       sets: event.payload.exerciseInstruction.sets,
       reps: event.payload.exerciseInstruction.reps,
@@ -81,13 +87,12 @@ export class PlanSectionExerciseInstructionProjector {
   async onPlanSectionExerciseInstructionRemovedEvent(
     event: Plans.Events.PlanSectionExerciseInstructionRemovedEventType,
   ) {
-    await db
+    const [removed] = await db
       .delete(Schema.planSectionExerciseInstructions)
-      .where(eq(Schema.planSectionExerciseInstructions.id, event.payload.exerciseInstructionId));
+      .where(eq(Schema.planSectionExerciseInstructions.id, event.payload.exerciseInstructionId))
+      .returning({ movementId: Schema.planSectionExerciseInstructions.movementId });
 
-    const siblings = await this.siblings(event.payload.planSectionId);
-
-    await this.reposition(siblings, event.createdAt);
+    if (removed) await this.reposition(await this.siblings(removed.movementId), event.createdAt);
   }
 
   async onPlanSectionExerciseInstructionUpdatedEvent(
@@ -114,15 +119,21 @@ export class PlanSectionExerciseInstructionProjector {
       .where(eq(Schema.planSectionExerciseInstructions.id, event.payload.exerciseInstruction.id));
   }
 
-  async onPlanSectionExerciseInstructionMovedEvent(
-    event: Plans.Events.PlanSectionExerciseInstructionMovedEventType,
+  async onPlanSectionMovementExerciseInstructionMovedEvent(
+    event: Plans.Events.PlanSectionMovementExerciseInstructionMovedEventType,
   ) {
-    const siblings = await this.siblings(event.payload.planSectionId);
+    const siblings = await this.siblings(event.payload.movementId);
     const others = siblings.filter((id) => id !== event.payload.exerciseInstructionId);
 
     others.splice(event.payload.position, 0, event.payload.exerciseInstructionId);
 
     await this.reposition(others, event.createdAt);
+  }
+
+  async onPlanSectionMovementRemovedEvent(event: Plans.Events.PlanSectionMovementRemovedEventType) {
+    await db
+      .delete(Schema.planSectionExerciseInstructions)
+      .where(eq(Schema.planSectionExerciseInstructions.movementId, event.payload.movementId));
   }
 
   async onPlanSectionRemovedEvent(event: Plans.Events.PlanSectionRemovedEventType) {
@@ -143,11 +154,11 @@ export class PlanSectionExerciseInstructionProjector {
       .where(eq(Schema.planSectionExerciseInstructions.userId, event.payload.userId));
   }
 
-  private async siblings(planSectionId: Plans.VO.PlanSectionIdType) {
+  private async siblings(movementId: Plans.VO.MovementIdType) {
     const rows = await db
       .select({ id: Schema.planSectionExerciseInstructions.id })
       .from(Schema.planSectionExerciseInstructions)
-      .where(eq(Schema.planSectionExerciseInstructions.planSectionId, planSectionId))
+      .where(eq(Schema.planSectionExerciseInstructions.movementId, movementId))
       .orderBy(asc(Schema.planSectionExerciseInstructions.position));
 
     return rows.map((row) => row.id);

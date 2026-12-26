@@ -991,6 +991,7 @@ infra/
 │   ├── exercise-category-assignments.projector.ts
 │   ├── exercises.projector.ts
 │   ├── plan-section-exercise-instructions.projector.ts
+│   ├── plan-section-movements.projector.ts
 │   ├── plan-sections.projector.ts
 │   ├── plans.projector.ts
 │   ├── preferences.projector.ts
