@@ -14,6 +14,7 @@ export * from "./handlePlanSectionExerciseInstructionRemoveCommand";
 export * from "./handlePlanSectionExerciseInstructionUpdateCommand";
 export * from "./handlePlanSectionMovementAddCommand";
 export * from "./handlePlanSectionMovementMoveCommand";
+export * from "./handlePlanSectionMovementRemoveCommand";
 export * from "./handlePlanSectionMovementRenameCommand";
 export * from "./handlePlanSectionRemoveCommand";
 export * from "./handlePlanSectionRenameCommand";

@@ -224,6 +224,13 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
       repo: Adapters.Plans.PlanRepository,
     }),
   );
+  Tools.CommandBus.on(
+    PlansCommands.PLAN_SECTION_MOVEMENT_REMOVE_COMMAND,
+    PlansCommandHandlers.handlePlanSectionMovementRemoveCommand({
+      ...deps,
+      repo: Adapters.Plans.PlanRepository,
+    }),
+  );
 
   // Preferences ============================================================
   Tools.CommandBus.on(
