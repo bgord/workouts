@@ -36,7 +36,7 @@ test.describe("Workout - athlete", () => {
   test("shows the recent sessions of the stalled exercise after opening the history", async ({ page }) => {
     const row = page.getByRole("listitem", { name: fixtures.athlete.stalledExercise.name, exact: true });
     const history = row.getByRole("button", { name: "History", exact: true });
-    const note = row.getByRole("note", { name: "Last 3 sessions in this section", exact: true });
+    const note = row.getByRole("note", { name: "Last 3 sessions", exact: true });
 
     await page.goto(`/workouts/${fixtures.athlete.scheduledWorkout.id}`);
 
@@ -57,7 +57,7 @@ test.describe("Workout - athlete", () => {
 
   test("links the recent sessions to their workouts", async ({ page }) => {
     const row = page.getByRole("listitem", { name: fixtures.exercises.pullUp.name, exact: true });
-    const note = row.getByRole("note", { name: "Last 3 sessions in this section", exact: true });
+    const note = row.getByRole("note", { name: "Last 3 sessions", exact: true });
 
     await page.goto(`/workouts/${fixtures.athlete.scheduledWorkout.id}`);
 
@@ -92,7 +92,7 @@ test.describe("Workout - athlete", () => {
 
   test("marks the skipped sessions after opening the history", async ({ page }) => {
     const row = page.getByRole("listitem", { name: fixtures.athlete.skippedExercise.name, exact: true });
-    const note = row.getByRole("note", { name: "Last 3 sessions in this section", exact: true });
+    const note = row.getByRole("note", { name: "Last 3 sessions", exact: true });
 
     await page.goto(`/workouts/${fixtures.athlete.scheduledWorkout.id}`);
 

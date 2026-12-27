@@ -27,7 +27,6 @@ class ListExerciseRecentPerformancesQueryDrizzle implements Workouts.Queries.Lis
           eq(Schema.workoutExercises.userId, userId),
           eq(Schema.workoutExercises.exerciseId, exerciseId),
           eq(Schema.workouts.status, Workouts.VO.WorkoutStatusEnum.completed),
-          eq(Schema.workouts.planSectionId, workout.planSectionId),
           or(
             lt(Schema.workouts.scheduledFor, workout.scheduledFor),
             and(

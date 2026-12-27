@@ -554,7 +554,7 @@
   "workout.recent_performances.hit": "Prescription met",
   "workout.recent_performances.missed": "Prescription missed",
   "workout.recent_performances.skipped": "skipped",
-  "workout.recent_performances.title": "Last {{sessions}} sessions in this section",
+  "workout.recent_performances.title": "Last {{sessions}} sessions",
   "workout.recent_performances.toggle": "History",
   "workout.reschedule.cta": "Change date: {{date}}",
   "workout.reschedule.error": "Could not change the date",
