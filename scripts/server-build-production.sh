@@ -53,10 +53,6 @@ step_start "App compile"
 bun compile ./index.ts --no-compile-function-source --outfile "$OUTPUT_DIRECTORY/server"
 step_end "App compile"
 
-step_start "Plan movement names backfill compile"
-bun compile ./scripts/plan-movement-names-backfill.ts --outfile "$OUTPUT_DIRECTORY/plan-movement-names-backfill"
-step_end "Plan movement names backfill compile"
-
 ./bgord-scripts/css-purge.sh
 
 step_start "Copy public"
