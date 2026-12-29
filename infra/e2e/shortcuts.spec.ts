@@ -4,7 +4,7 @@ import { expect, test } from "./test";
 test.describe("Shortcuts - athlete", () => {
   test.use({ storageState: ".auth/athlete.json" });
 
-  test("toggles the shortcuts help", async ({ page }) => {
+  test("shows the shortcuts help", async ({ page }) => {
     await page.goto("/workouts");
 
     await page.keyboard.press("Shift+?");
@@ -19,6 +19,17 @@ test.describe("Shortcuts - athlete", () => {
     await page.keyboard.press("Escape");
 
     await expect(help).toBeHidden();
+  });
+
+  test("ignores the global shortcuts while the shortcuts help is open", async ({ page }) => {
+    await page.goto("/workouts");
+
+    await page.keyboard.press("Shift+?");
+    await page.keyboard.press("g");
+    await page.keyboard.press("c");
+
+    await expect(page.getByRole("dialog", { name: "Keyboard shortcuts" })).toBeVisible();
+    await expect(page).toHaveURL("/workouts");
   });
 
   test("opens the shortcuts help with the button", async ({ page }) => {

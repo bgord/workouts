@@ -7,8 +7,7 @@ export const GoToWorkouts: ShortcutType = { keys: "g w", trigger: "g w", label: 
 export const GoToCatalog: ShortcutType = { keys: "g c", trigger: "g c", label: "app.catalog" };
 export const GoToPlans: ShortcutType = { keys: "g p", trigger: "g p", label: "app.plans" };
 export const GoToMeasurements: ShortcutType = { keys: "g m", trigger: "g m", label: "app.measurements" };
-export const ToggleHelp: ShortcutType = { keys: "?", trigger: "[Shift]+?", label: "app.shortcuts.help" };
-export const CloseHelp: ShortcutType = { keys: "Esc", trigger: "Escape", label: "app.shortcuts.close" };
+export const ShowHelp: ShortcutType = { keys: "?", trigger: "[Shift]+?", label: "app.shortcuts.help" };
 
 export const OpenUpcomingWorkout: ShortcutType = {
   keys: "o",
@@ -52,7 +51,7 @@ export const GlobalGroup: Array<ShortcutType> = [
   GoToCatalog,
   GoToPlans,
   GoToMeasurements,
-  ToggleHelp,
+  ShowHelp,
 ];
 
 export const DashboardGroup: Array<ShortcutType> = [OpenUpcomingWorkout];

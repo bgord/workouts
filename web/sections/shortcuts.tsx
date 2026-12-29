@@ -19,8 +19,7 @@ export function Shortcuts() {
     [ShortcutDefinitions.GoToCatalog.trigger]: () => navigate({ to: "/catalog" }),
     [ShortcutDefinitions.GoToPlans.trigger]: () => navigate({ to: "/plans" }),
     [ShortcutDefinitions.GoToMeasurements.trigger]: () => navigate({ to: "/measurements" }),
-    [ShortcutDefinitions.ToggleHelp.trigger]: shortcuts.toggle,
-    [ShortcutDefinitions.CloseHelp.trigger]: shortcuts.disable,
+    [ShortcutDefinitions.ShowHelp.trigger]: shortcuts.enable,
   });
 
   if (!width || width <= 768) return null;
