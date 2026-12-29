@@ -1,6 +1,7 @@
 import * as bg from "@bgord/ui";
 import * as ui from "../components";
 import { catalogRoute } from "../router";
+import { ExerciseNameSearch } from "../services/exercise-name-search";
 import * as ShortcutDefinitions from "../services/shortcuts";
 import { ExerciseCatalogEmpty } from "./exercise-catalog-empty";
 import { ExerciseCatalogFilters } from "./exercise-catalog-filters";
@@ -15,7 +16,7 @@ export function ExerciseCatalog() {
     const byCategory =
       !search.category || exercise.categories.some((category) => category.id === search.category);
 
-    const byName = exercise.name.toLowerCase().includes((search.name ?? "").trim().toLowerCase());
+    const byName = ExerciseNameSearch.matches(exercise.name, search.name);
 
     return byCategory && byName;
   });

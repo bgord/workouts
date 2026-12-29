@@ -7,6 +7,7 @@ import type {
 import { Check, Search } from "../icons";
 import { LateralityKit } from "../kits/laterality.kit";
 import { ResistanceKit } from "../kits/resistance.kit";
+import { ExerciseNameSearch } from "../services/exercise-name-search";
 import { ButtonCancel } from "./button-cancel";
 import { ExerciseImage, ExerciseImageSize } from "./exercise-image";
 import { ExercisePickerLoading } from "./exercise-picker-loading";
@@ -70,7 +71,7 @@ function ExercisePickerOptions(props: ExercisePickerOptionsProps) {
   const exercises = use(props.exercises);
 
   const matching = exercises.data.filter((exercise) =>
-    exercise.name.toLowerCase().includes((props.query.value ?? "").trim().toLowerCase()),
+    ExerciseNameSearch.matches(exercise.name, props.query.value),
   );
 
   return (

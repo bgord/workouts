@@ -70,6 +70,15 @@ test.describe("Catalog - athlete", () => {
     await expect(page.getByText("33 of 33")).toBeVisible();
   });
 
+  test("searches by the words of a name in any order", async ({ page }) => {
+    await page.goto("/catalog");
+
+    await page.getByRole("textbox", { name: "Search by name" }).fill("curl hammer");
+
+    await expect(page.getByText("Hammer curl dumbbells", { exact: true })).toBeVisible();
+    await expect(page.getByText("Face pull", { exact: true })).toBeHidden();
+  });
+
   test("combines the search and the category", async ({ page }) => {
     await page.goto("/catalog");
 
