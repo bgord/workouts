@@ -6,7 +6,7 @@
       "name": "workouts",
       "dependencies": {
         "@bgord/bun": "1.26.2",
-        "@bgord/design": "2.1.15",
+        "@bgord/design": "2.1.16",
         "@bgord/ui": "0.11.2",
         "@tanstack/react-router": "1.172.1",
         "better-auth": "1.7.32",
@@ -52,7 +52,7 @@
 
     "@bgord/bun": ["@bgord/bun@1.26.2", "", { "dependencies": { "@bgord/tools": "1.8.2", "@hono/bun": "1.0.3", "hono": "5.0.6" }, "peerDependencies": { "better-auth": "1.7.32", "nodemailer": "11.1.0" }, "optionalPeers": ["better-auth", "nodemailer"] }, "sha512-RZhgEMhjVjJXmPmGoDY3VgNQOEnsZevvZG4ksfEj5SzzbG+cLeRZ5pYpT6x4kLTKtmgG4HF3dGEVQ8gaTexaGw=="],
 
-    "@bgord/design": ["@bgord/design@2.1.15", "", { "bin": { "bgord-css-purge": "dist/css-purge.js" } }, "sha512-3qECAWwcyFCGBTq/feAoXWlnlz+7TRKy/h6kpfKe/E/ROYnmGz1HrEDOeRcmKU6t2dE8JlSZIzic8k0t/FenSw=="],
+    "@bgord/design": ["@bgord/design@2.1.16", "", { "bin": { "bgord-css-purge": "dist/css-purge.js" } }, "sha512-DwDCDeMi62G7Af1ecK9ASqz/TAtzhvq9zozF2K/aYuQWYs45f+inun2vEO8ryzNw3knlG52zNus7atyiVGBKOg=="],
 
     "@bgord/tools": ["@bgord/tools@1.8.2", "", { "dependencies": { "valibot": "1.6.0" } }, "sha512-8u2Wh5sGnIBlxRJBQTrBrXAok2B0sVhUDHr/R9l0I7ffeSmCYymBz2v/WBHm+4S1KDIs5jVzyYStHFKVdtdy3Q=="],
 
