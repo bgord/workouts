@@ -71,7 +71,7 @@ export function ExerciseCategoryRename(props: ExerciseCategory & bg.UseToggleRet
         />
 
         <ui.InlineEditActions
-          disabled={name.unchanged || mutation.isLoading}
+          disabled={name.empty || name.unchanged || mutation.isLoading}
           onCancel={bg.exec([name.clear, mutation.reset, toggle.disable])}
         />
       </div>

@@ -84,7 +84,7 @@ export function PlanSectionMovementRename(
         />
 
         <ui.InlineEditActions
-          disabled={movementName.unchanged || mutation.isLoading}
+          disabled={movementName.empty || movementName.unchanged || mutation.isLoading}
           onCancel={bg.exec([movementName.clear, mutation.reset, toggle.disable])}
         />
       </div>

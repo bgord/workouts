@@ -85,7 +85,10 @@ export function PlanName(props: bg.UseToggleReturnType) {
           {...planName.input.props}
         />
 
-        <ui.InlineEditActions disabled={planName.unchanged || mutation.isLoading} onCancel={cancel} />
+        <ui.InlineEditActions
+          disabled={planName.empty || planName.unchanged || mutation.isLoading}
+          onCancel={cancel}
+        />
       </div>
 
       {mutation.isError && (

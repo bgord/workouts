@@ -78,7 +78,7 @@ export function ExerciseName(props: bg.UseToggleReturnType) {
         />
 
         <ui.InlineEditActions
-          disabled={name.unchanged || mutation.isLoading}
+          disabled={name.empty || name.unchanged || mutation.isLoading}
           onCancel={bg.exec([name.clear, mutation.reset, toggle.disable])}
         />
       </div>

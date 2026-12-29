@@ -82,7 +82,7 @@ export function PlanSectionRename(props: { section: PlanSection } & bg.UseToggle
         />
 
         <ui.InlineEditActions
-          disabled={planSectionName.unchanged || mutation.isLoading}
+          disabled={planSectionName.empty || planSectionName.unchanged || mutation.isLoading}
           onCancel={bg.exec([planSectionName.clear, mutation.reset, toggle.disable])}
         />
       </div>

@@ -96,7 +96,7 @@ export function BodyPartRename(props: BodyPart & bg.UseToggleReturnType) {
 
       <ui.InlineEditActions
         data-self="end"
-        disabled={bg.Fields.allUnchanged([name, description]) || mutation.isLoading}
+        disabled={name.empty || bg.Fields.allUnchanged([name, description]) || mutation.isLoading}
         onCancel={bg.exec([name.clear, description.clear, mutation.reset, toggle.disable])}
       />
 
