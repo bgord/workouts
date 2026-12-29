@@ -33,7 +33,6 @@ export * from "./gap";
 export * from "./hairline";
 export * from "./icon-button";
 export * from "./inline-edit-actions";
-export * from "./language-selector";
 export * from "./length-delta";
 export * from "./length-value";
 export * from "./line-chart";
