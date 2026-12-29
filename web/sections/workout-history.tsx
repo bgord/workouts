@@ -1,6 +1,7 @@
 import * as bg from "@bgord/ui";
 import type { WorkoutListResponse } from "../../app/http/workouts/workout-list";
 import * as ui from "../components";
+import { useHistoryEntry } from "../hooks/use-history-entry";
 import { workoutsRoute } from "../router";
 import * as ShortcutDefinitions from "../services/shortcuts";
 import { WorkoutHistoryEmpty } from "./workout-history-empty";
@@ -11,6 +12,7 @@ export function WorkoutHistory() {
   const { workouts } = workoutsRoute.useLoaderData();
   const navigate = workoutsRoute.useNavigate();
   const search = workoutsRoute.useSearch();
+  const entry = useHistoryEntry();
 
   const list = bg.useLoadMore({
     key: search,
@@ -28,6 +30,7 @@ export function WorkoutHistory() {
 
       return page.data;
     },
+    memory: entry,
   });
 
   bg.useShortcuts({

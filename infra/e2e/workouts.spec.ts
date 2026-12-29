@@ -78,6 +78,20 @@ test.describe("Workouts - athlete", () => {
     await expect(page.getByRole("button", { name: "Show older" })).toBeHidden();
   });
 
+  test("keeps the loaded workouts when going back", async ({ page }) => {
+    const list = page.getByRole("list", { name: "Workouts" });
+
+    await page.goto("/workouts?filter=all_time");
+    await page.getByRole("button", { name: "Show older" }).click();
+    await expect(list.getByTestId(/^workout-/)).toHaveCount(25);
+
+    await page.getByRole("link", { name: "Plans", exact: true }).first().click();
+    await expect(page).toHaveURL("/plans");
+    await page.goBack();
+
+    await expect(list.getByTestId(/^workout-/)).toHaveCount(25);
+  });
+
   test("shows the error when loading older workouts fails", async ({ page }) => {
     const list = page.getByRole("list", { name: "Workouts" });
 
