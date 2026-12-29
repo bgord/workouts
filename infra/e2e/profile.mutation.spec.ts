@@ -75,6 +75,6 @@ test.describe("Profile - disposable", () => {
     await page.getByLabel("Password").fill(fixtures.password);
     await page.getByRole("button", { name: "Sign in" }).click();
 
-    await expect(page.getByText("Something went wrong")).toBeVisible();
+    await expect(page.getByText("Invalid email or password")).toBeVisible();
   });
 });
