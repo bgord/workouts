@@ -51,7 +51,7 @@ test.describe("Workout - athlete", () => {
     await expect(note.getByRole("img", { name: "Prescription missed", exact: true })).toHaveCount(3);
     await expect(note.getByRole("link")).toHaveCount(3);
     await expect(note).toHaveText(
-      /^[A-Z][a-z]{2} \d{1,2}9\/9\/7×27\.5 kg›[A-Z][a-z]{2} \d{1,2}8\/8\/7×27\.5 kg›[A-Z][a-z]{2} \d{1,2}8\/8\/7×27\.5 kg$/,
+      /^[A-Z][a-z]{2} \d{1,2}(?:, \d{4})?9\/9\/7×27\.5 kg›[A-Z][a-z]{2} \d{1,2}(?:, \d{4})?8\/8\/7×27\.5 kg›[A-Z][a-z]{2} \d{1,2}(?:, \d{4})?8\/8\/7×27\.5 kg$/,
     );
   });
 
