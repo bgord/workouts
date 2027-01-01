@@ -32,6 +32,23 @@ test.describe("Shortcuts - athlete", () => {
     await expect(page).toHaveURL("/workouts");
   });
 
+  test("keeps the close button in view while scrolling the shortcuts help", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 300 });
+    await page.goto("/");
+
+    await page.keyboard.press("Shift+?");
+
+    const help = page.getByRole("dialog", { name: "Keyboard shortcuts" });
+
+    await help.evaluate((element) => element.scrollTo({ top: element.scrollHeight, behavior: "instant" }));
+    await expect.poll(() => help.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+    await expect(help.getByRole("button", { name: "Close" })).toBeInViewport({ ratio: 1 });
+
+    await help.getByRole("button", { name: "Close" }).click();
+
+    await expect(help).toBeHidden();
+  });
+
   test("opens the shortcuts help with the button", async ({ page }) => {
     await page.goto("/");
 

@@ -1,10 +1,11 @@
 import * as bg from "@bgord/ui";
 import { createContext, useContext } from "react";
 import { createPortal } from "react-dom";
-import { CircleAlert, RotateCcw } from "../icons";
+import { CircleAlert, RotateCcw, X } from "../icons";
 import { ButtonCancel } from "./button-cancel";
 import { ButtonClose } from "./button-close";
 import { Gap } from "./gap";
+import { IconButton } from "./icon-button";
 
 const DialogContext = createContext<{ header: string; swipe: bg.UseSwipeDismissReturnType } | undefined>(
   undefined,
@@ -75,6 +76,38 @@ export function DialogHeader(props: React.JSX.IntrinsicElements["strong"]) {
       {...dialog?.swipe}
       {...props}
     />
+  );
+}
+
+export function DialogStickyHeader(props: { children: React.ReactNode; onDismiss: () => void }) {
+  const t = bg.useTranslations();
+
+  return (
+    <div
+      data-bcb="alpha-subtle"
+      data-bg="neutral-900"
+      data-bsb="solid"
+      data-bwb="hairline"
+      data-cross="center"
+      data-main="between"
+      data-position="sticky"
+      data-px="5"
+      data-py="3"
+      data-shrink="0"
+      data-stack="x"
+      data-z="1"
+      style={{
+        top: "calc(-1 * var(--spacing-5))",
+        margin: "calc(-1 * var(--spacing-5)) calc(-1 * var(--spacing-5)) 0",
+      }}
+      {...Gap.cluster}
+    >
+      <DialogHeader>{props.children}</DialogHeader>
+
+      <IconButton aria-label={t("app.close")} onClick={props.onDismiss} title={t("app.close")}>
+        <X data-size="sm" />
+      </IconButton>
+    </div>
   );
 }
 

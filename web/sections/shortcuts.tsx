@@ -59,18 +59,16 @@ export function Shortcuts() {
       </button>
 
       <ui.Dialog {...shortcuts}>
-        <ui.DialogHeader>
+        <ui.DialogStickyHeader onDismiss={shortcuts.disable}>
           <span data-stack="x" {...ui.Gap.cluster}>
             <Keyboard data-size="sm" />
             {t("app.shortcuts.header")}
           </span>
-        </ui.DialogHeader>
+        </ui.DialogStickyHeader>
 
         {group && <ShortcutGroup {...group} />}
 
         <ShortcutGroup header={t("app.shortcuts.global")} shortcuts={ShortcutDefinitions.GlobalGroup} />
-
-        <ui.DialogDismiss onClick={shortcuts.disable} />
       </ui.Dialog>
     </>
   );
