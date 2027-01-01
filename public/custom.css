@@ -150,7 +150,6 @@ body:has([data-log-panel]) {
 }
 
 [data-rail] {
-  overflow-x: auto;
   scrollbar-width: none;
 }
 [data-rail]::-webkit-scrollbar {
@@ -180,11 +179,8 @@ body:has([data-log-panel]) {
   gap: var(--spacing-1) var(--spacing-2);
 }
 .line-chart-axis > [data-sizer] {
-  display: block;
   height: 0;
-  overflow: hidden;
   visibility: hidden;
-  white-space: nowrap;
 }
 .line-chart-axis > [data-tick] {
   translate: 0 -50%;

@@ -9,7 +9,9 @@ export function LineChart(
   return (
     <div className="line-chart" data-color="neutral-500" data-fs="xs" data-transform="font-variant-numeric">
       <div aria-hidden className="line-chart-axis" data-position="relative">
-        <span data-sizer>{widest.text}</span>
+        <span data-disp="block" data-overflow="hidden" data-sizer data-transform="nowrap">
+          {widest.text}
+        </span>
 
         {layout.gridLines.map((gridLine) => (
           <span

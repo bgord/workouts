@@ -45,6 +45,7 @@ export function WorkoutLogPanelRail() {
       data-bst="solid"
       data-bwt="hairline"
       data-minw="0"
+      data-overflow="auto"
       data-pt="3"
       data-rail
       data-stack="x"
