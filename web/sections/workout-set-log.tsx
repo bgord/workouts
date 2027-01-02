@@ -18,17 +18,16 @@ export function WorkoutSetLog(props: {
   const { workout } = workoutRoute.useLoaderData();
   const action = props.exercise.actions.setLog;
   const Resistance = ResistanceKit[props.exercise.resistance];
+  const target = props.exercise.target ?? props.exercise.targetProgression?.last;
 
   const reps = bg.useNumberField<number>({
     name: `logged-reps-${props.exercise.id}`,
-    defaultValue: props.exercise.target?.reps,
+    defaultValue: target?.reps ?? props.exercise.prescription.reps.min,
   });
 
   const load = bg.useNumberField<number>({
     name: `logged-load-${props.exercise.id}`,
-    defaultValue: props.exercise.target
-      ? WeightFormat.kilograms(props.exercise.target.load)
-      : bg.NumberField.EMPTY,
+    defaultValue: target ? WeightFormat.kilograms(target.load) : bg.NumberField.EMPTY,
   });
 
   const rir = useRef<number | undefined>(undefined);

@@ -960,6 +960,22 @@ test.describe("Workouts - active-mutation", () => {
     await expect(row.getByText("3×12+", { exact: true })).toBeVisible();
   });
 
+  test("prefills the log form of an exercise without a target with its prescription", async ({ page }) => {
+    const row = page.getByRole("listitem", { name: fixtures.exercises.facePull.name, exact: true });
+
+    await page.goto(`/workouts/${fixtures.activeMutation.workout.id}`);
+    await row.getByRole("button", { name: /^Details: / }).click();
+
+    await expect(row.getByRole("button", { name: "Set target", exact: true })).toBeVisible();
+    await expect(row.getByRole("spinbutton", { name: "Reps", exact: true })).toHaveValue("12");
+    await expect(row.getByRole("spinbutton", { name: "Load (kg)", exact: true })).toHaveValue("");
+    await expect(row.getByRole("button", { name: "Log set", exact: true })).toBeDisabled();
+
+    await row.getByRole("spinbutton", { name: "Load (kg)", exact: true }).fill("20");
+
+    await expect(row.getByRole("button", { name: "Log set", exact: true })).toBeEnabled();
+  });
+
   test("shows the target RIR in the log panel head and marks a set below it", async ({ page }) => {
     const panel = page.getByRole("dialog", { name: "Logging panel" });
     const head = panel.getByRole("group", { name: fixtures.exercises.pecDeck.name, exact: true });
