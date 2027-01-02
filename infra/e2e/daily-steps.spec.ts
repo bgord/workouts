@@ -162,12 +162,13 @@ test.describe("Daily steps - athlete", () => {
   test("marks the days below the daily goal", async ({ page }) => {
     const below = page
       .getByRole("listitem")
-      .filter({ has: page.getByRole("button", { name: "8,200 steps", exact: true }) });
+      .filter({ has: page.getByRole("button", { name: "8,200 steps", exact: true }) })
+      .first();
     const above = page
       .getByRole("listitem")
       .filter({ has: page.getByRole("button", { name: "10,200 steps", exact: true }) });
 
-    await page.goto("/measurements/daily-steps");
+    await page.goto("/measurements/daily-steps?month=all");
 
     await expect(below.getByRole("img", { name: "Below goal of 10,000", exact: true })).toBeVisible();
     await expect(above.getByRole("img", { name: "Below goal of 10,000", exact: true })).toBeHidden();
