@@ -11,11 +11,16 @@ import { WeightFormat } from "../services/weight-format";
 import { WorkoutExerciseRecentPerformances } from "./workout-exercise-recent-performances";
 import { WorkoutExerciseTargetProgression } from "./workout-exercise-target-progression";
 
-export function WorkoutExerciseTargetSet(props: { exercise: WorkoutExercise } & bg.UseToggleReturnType) {
+export function WorkoutExerciseTargetSet(
+  props: React.JSX.IntrinsicElements["div"] & { exercise: WorkoutExercise } & bg.UseToggleReturnType,
+) {
   const t = bg.useTranslations();
   const router = useRouter();
   const { workout } = workoutRoute.useLoaderData();
-  const { toggle } = bg.extractUseToggle(props);
+  const {
+    toggle,
+    rest: { exercise: _, ...rest },
+  } = bg.extractUseToggle(props);
   const action = props.exercise.actions.targetSet;
   const progression = props.exercise.targetProgression;
   const Resistance = ResistanceKit[props.exercise.resistance];
@@ -68,13 +73,10 @@ export function WorkoutExerciseTargetSet(props: { exercise: WorkoutExercise } & 
   if (!action.available || toggle.off) return null;
 
   return (
-    <>
+    <div data-stack="y" {...ui.Gap.cluster} {...rest}>
       <form
         aria-busy={mutation.isLoading}
         aria-label={t("workout.target.cta")}
-        data-md-ml="1"
-        data-md-pl="8"
-        data-pl="12"
         data-stack="x"
         data-wrap="wrap"
         onSubmit={mutation.handleSubmit}
@@ -151,6 +153,6 @@ export function WorkoutExerciseTargetSet(props: { exercise: WorkoutExercise } & 
       )}
 
       <WorkoutExerciseRecentPerformances exercise={props.exercise} {...history} />
-    </>
+    </div>
   );
 }

@@ -52,9 +52,6 @@ export function WorkoutExerciseTargetProgression(
   return (
     <fieldset
       aria-label={title}
-      data-md-ml="1"
-      data-md-pl="8"
-      data-pl="12"
       data-stack="x"
       data-transform="font-variant-numeric"
       data-wrap="wrap"

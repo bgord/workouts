@@ -20,10 +20,7 @@ export function WorkoutExerciseRecentPerformances(
     <small
       aria-label={title}
       data-md-cross="stretch"
-      data-md-ml="1"
-      data-md-pl="8"
       data-md-stack="y"
-      data-pl="12"
       data-stack="x"
       data-wrap="wrap"
       role="note"

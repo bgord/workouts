@@ -219,7 +219,13 @@ export function WorkoutExerciseRow(props: {
         </div>
       )}
 
-      <WorkoutExerciseTargetSet exercise={props.exercise} {...workoutExerciseTarget} />
+      <WorkoutExerciseTargetSet
+        data-md-ml="1"
+        data-md-pl="8"
+        data-pl="12"
+        exercise={props.exercise}
+        {...workoutExerciseTarget}
+      />
 
       {isExpandable && workoutExerciseVisibility.on && !isInLogPanel && (
         <div data-stack="y" {...ui.Spacing.inset} {...workoutExerciseVisibility.props.target}>
